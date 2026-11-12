@@ -96,12 +96,14 @@ type AnvizDevice struct {
 }
 
 var (
-	configuredDevices []AnvizDevice
-	activeDevices     []AnvizDevice
-	manualSyncStateMu sync.Mutex
-	manualSyncRunning bool
-	manualSyncScope   string
-	manualSyncStarted time.Time
+	configuredDevices   []AnvizDevice
+	activeDevices       []AnvizDevice
+	manualSyncStateMu   sync.Mutex
+	manualSyncRunning   bool
+	manualSyncScope     string
+	manualSyncStarted   time.Time
+	manualSyncCompleted time.Time
+	manualSyncErrors    int
 )
 
 func anvizSyncEnabled() bool {
@@ -352,6 +354,8 @@ func handleSyncNow(w http.ResponseWriter, r *http.Request) {
 	manualSyncRunning = true
 	manualSyncScope = scopeLabel
 	manualSyncStarted = time.Now()
+	manualSyncCompleted = time.Time{}
+	manualSyncErrors = 0
 	manualSyncStateMu.Unlock()
 
 	go func(devices []AnvizDevice, scope string, doStaff bool, doAttendance bool, attendanceModeOverride *byte) {
@@ -377,6 +381,10 @@ func handleSyncNow(w http.ResponseWriter, r *http.Request) {
 				if err != nil {
 					results[ip] = "ERRORE: " + err.Error()
 				} else {
+					if stats.Errors > 0 {
+						results[ip] = fmt.Sprintf("ERRORE: sincronizzazione parziale (%d errori)", stats.Errors)
+						return
+					}
 					switch scope {
 					case "staff":
 						results[ip] = "OK (staff sync completata)"
@@ -400,6 +408,10 @@ func handleSyncNow(w http.ResponseWriter, r *http.Request) {
 		}
 
 		log.Printf("Manuale: Sync completata scope=%s successi=%d/%d dettagli=%q", scope, successCount, len(devices), summary)
+		manualSyncStateMu.Lock()
+		manualSyncCompleted = time.Now()
+		manualSyncErrors = len(devices) - successCount
+		manualSyncStateMu.Unlock()
 	}(devices, scopeLabel, syncStaff, syncAttendance, attendanceModeOverride)
 
 	w.Header().Set("Content-Type", "application/json")
@@ -430,15 +442,21 @@ func handleSyncStatus(w http.ResponseWriter, r *http.Request) {
 	running := manualSyncRunning
 	scope := manualSyncScope
 	started := manualSyncStarted
+	completed := manualSyncCompleted
+	errorCount := manualSyncErrors
 	manualSyncStateMu.Unlock()
 
 	response := map[string]interface{}{
 		"success": true,
 		"running": running,
 		"scope":   scope,
+		"errors":  errorCount,
 	}
 	if !started.IsZero() {
 		response["startedAt"] = started.Format(time.RFC3339)
+	}
+	if !completed.IsZero() {
+		response["completedAt"] = completed.Format(time.RFC3339)
 	}
 
 	w.Header().Set("Content-Type", "application/json")
@@ -458,11 +476,11 @@ func handleClock(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Simple check, in un caso reale il PIN viaggia criptato o in token JWT
-	if !VerifyPIN(data.EmployeeID, data.PIN) {
-		http.Error(w, "Credenziali o PIN errati", http.StatusUnauthorized)
+	employeeID, authenticated := authenticateClockEmployee(w, r, data)
+	if !authenticated {
 		return
 	}
+	data.EmployeeID = employeeID
 
 	// Per le timbrature da web, mappiamo "in"->0, "out"->1
 	statusCode := 0
@@ -538,6 +556,7 @@ func handleLogin(w http.ResponseWriter, r *http.Request) {
 
 	log.Printf("[DEBUG] Tentativo login ID: %d", data.EmployeeID)
 	if VerifyPIN(data.EmployeeID, data.PIN) {
+		clearRequestSession(w, r)
 		if err := createEmployeeSession(w, data.EmployeeID); err != nil {
 			log.Printf("[ERROR] Creazione sessione dipendente fallita: %v", err)
 			http.Error(w, "Errore creazione sessione", http.StatusInternalServerError)
@@ -570,6 +589,7 @@ func handleAdminLogin(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if VerifyAdminPIN(data.EmployeeID, data.PIN) {
+		clearRequestSession(w, r)
 		if err := createEmployeeSession(w, data.EmployeeID); err != nil {
 			log.Printf("[ERROR] Creazione sessione admin fallita: %v", err)
 			http.Error(w, "Errore creazione sessione", http.StatusInternalServerError)
@@ -610,6 +630,7 @@ func handleSystemLogin(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if VerifySystemAdmin(data.Username, data.Password) {
+		clearRequestSession(w, r)
 		if err := createSystemAdminSession(w, data.Username); err != nil {
 			log.Printf("[ERROR] Creazione sessione system admin fallita: %v", err)
 			http.Error(w, "Errore creazione sessione", http.StatusInternalServerError)
@@ -1452,9 +1473,19 @@ func main() {
 
 	// 1. Inizializzazione Database
 	InitDB()
+	if err := initOIDC(); err != nil {
+		log.Fatalf("Configurazione accesso aziendale non valida: %v", err)
+	}
 
 	// 1b. Carica la configurazione device della sede dal runtime locale
 	initAnvizDeviceConfig()
+	if err := initPeopleOnboarding(); err != nil {
+		log.Fatalf("Configurazione gestione persone non valida: %v", err)
+	}
+	integrationHandler, err := initIntegration()
+	if err != nil {
+		log.Fatalf("Configurazione API di integrazione non valida: %v", err)
+	}
 	initDeviceHealthMonitor(configuredAnvizDevices(), activeAnvizDevices())
 
 	// 2. Avvia il sistema di backup periodico del database
@@ -1477,10 +1508,20 @@ func main() {
 	}
 
 	// 4. Registrazione API Endpoints
+	http.Handle("/api/integration/v1/", integrationHandler)
+	http.HandleFunc("/api/system/people-onboarding/", handlePeopleOnboarding)
+	http.HandleFunc("/people-admin", func(w http.ResponseWriter, r *http.Request) { http.ServeFile(w, r, "people_admin.html") })
+	http.HandleFunc("/people-admin.js", func(w http.ResponseWriter, r *http.Request) { http.ServeFile(w, r, "people_admin.js") })
+	http.HandleFunc("/people-admin.css", func(w http.ResponseWriter, r *http.Request) { http.ServeFile(w, r, "people_admin.css") })
 	http.HandleFunc("/api/clock", handleClock)
 	http.HandleFunc("/api/login", handleLogin)
 	http.HandleFunc("/api/auth/logout", handleLogout)
 	http.HandleFunc("/api/auth/session", handleSessionInfo)
+	http.HandleFunc("/api/auth/config", handleAuthConfig)
+	http.HandleFunc("/api/auth/openapi.yaml", handleAuthContract)
+	http.HandleFunc("/auth/oidc/login", handleOIDCLogin)
+	http.HandleFunc("/auth/oidc/callback", handleOIDCCallback)
+	http.HandleFunc("/auth/oidc/backchannel-logout", handleOIDCBackchannelLogout)
 	http.HandleFunc("/api/admin/login", handleAdminLogin)
 	http.HandleFunc("/api/employee/attendances", handleEmployeeAttendances)
 	http.HandleFunc("/api/employee/monthly-attendances", handleEmployeeMonthlyAttendances)
@@ -1546,7 +1587,7 @@ func main() {
 	}
 
 	log.Printf("Server in ascolto sulla porta %s", port)
-	if err := http.ListenAndServe(":"+port, nil); err != nil {
+	if err := http.ListenAndServe(":"+port, oidcOriginGuard(http.DefaultServeMux)); err != nil {
 		log.Fatal(err)
 	}
 }

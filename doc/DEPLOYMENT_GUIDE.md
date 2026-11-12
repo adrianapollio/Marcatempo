@@ -1,166 +1,166 @@
-# Guida Al Deploy Di Marcatempo
+# Deploy, backup e ripristino
 
-Questa guida descrive il deploy dopo la separazione tra:
+Aggiornato al **12 novembre 2026**. Procedura comune alle istanze esistenti
+e al candidato centrale. Fusione e passaggio definitivo seguono la
+[roadmap](ARCHITETTURA_E_ROADMAP.md); creare un DB vuoto non unifica le sedi.
+I comandi di questa guida sono per la shell Linux del server.
 
-- codice della repository
-- dati runtime
-- certificati
-- configurazione locale di sede
+## Layout e configurazione
 
-Il principio e semplice: `git clone` deve portare solo codice e file di esempio, non database reali, backup o certificati di produzione.
-
-## 1. Struttura raccomandata
-
-Repository:
-
-- contiene codice, documentazione, `docker-compose.yml`, `nginx.conf`, `.env.example`
-
-Directory runtime della macchina:
-
-- contiene `data/`
-- contiene `data/backups/`
-- contiene `certs/`
-- non viene versionata in Git
-
-Esempio:
+Codice e configurazioni pubbliche restano nel repository. Dati, certificati
+e secret sono artefatti di istanza, esclusi da Git:
 
 ```text
-/opt/marcatempo/
-  docker-compose.yml
-  ...
-
-/opt/marcatempo-runtime/
-  data/
-  data/backups/
-  certs/
-    server.crt
-    server.key
+Marcatempo/
+  .env
+  docker-compose*.yml
+  runtime/
+    data/attendance.db
+    data/backups/
+    certs/server.crt
+    certs/server.key
+    imports/
+    validation/
+    releases/
 ```
 
-Nel `docker-compose.yml` la directory runtime viene montata tramite `MARCATEMPO_RUNTIME_DIR`.
+`MARCATEMPO_RUNTIME_DIR=./runtime` è il default; può essere un percorso
+assoluto esterno al checkout. Il DB nel container è
+`/app/data/attendance.db`, i certificati nginx sono in `/etc/nginx/certs`.
+I vecchi `data/` e `certs/` alla radice non sono la destinazione standard:
+verificare il mount effettivo prima di spostare o modificare dati.
 
-## 2. File `.env`
+Ogni server usa un `.env` attivo, derivato da [`.env.example`](../.env.example).
+I file locali `.env.napoli`/`.env.ferrara` sono configurazioni riservate da
+selezionare esplicitamente, non esempi versionati. Usare soltanto i terminali
+effettivi della fonte: ID 1/2 Napoli, ID 3 Ferrara; confermare gli IP dalla
+configurazione operativa, senza ricopiarli da vecchie procedure.
 
-Ogni server deve avere un solo file attivo chiamato `.env`.
+| Stack | File base |
+|---|---|
+| Rete Docker ordinaria | [docker-compose.yml](../docker-compose.yml) e [nginx.conf](../nginx.conf) |
+| Rete host sul server Linux | [docker-compose.host.yml](../docker-compose.host.yml) e [nginx.host.conf](../nginx.host.conf) |
 
-Esempio operativo:
+Scegliere uno stack base e usare gli stessi `-f` anche per stop,
+ricreazione e rollback. I proxy puntano oggi a 8080: cambiare `PORT`
+richiede l'adeguamento degli upstream nginx. Per il collaudo parallelo
+cambiare anche porte e nomi container, oggi fissi nei Compose.
 
-- server Napoli -> `.env` con configurazione Napoli
-- server Ferrara -> `.env` con configurazione Ferrara
+## Nuova installazione o candidato isolato
 
-In locale puoi tenere piu file con nomi diversi, per esempio:
+1. Preparare Git, Docker e Compose; scegliere la revisione applicativa
+   concordata, senza assumere che l'ultimo commit di sviluppo sia una release.
+2. Creare le directory del layout predefinito:
 
-- `.env.napoli`
-- `.env.ferrara`
+   ```sh
+   mkdir -p runtime/data/backups runtime/certs runtime/imports runtime/validation
+   ```
 
-e copiarne uno alla volta come `.env` sul server corretto.
+   Se `MARCATEMPO_RUNTIME_DIR` è esterno, crearle sotto quel percorso.
+   Copiare `server.crt`/`server.key` nel percorso montato, con certificati
+   attendibili per il nome/IP del portale.
+3. Preparare `.env` con `ANVIZ_SYNC_ENABLED=false`, `ANVIZ_DEVICES=` vuoto
+   per il collaudo isolato, e password bootstrap riservata. Lasciare moduli
+   OIDC/API/persone disabilitati finché i rispettivi schemi non sono pronti.
+4. Dalla root, validare e avviare lo stack scelto. Esempio ordinario:
 
-## 3. Primo deploy su una nuova sede
+   ```sh
+   docker compose config --quiet
+   docker compose up -d --build
+   docker compose ps
+   docker logs --tail 100 marcatempo_app
+   docker logs --tail 50 marcatempo_proxy
+   ```
 
-1. Clona la repository.
-2. Crea la directory runtime della sede.
-3. Copia nella directory runtime i certificati reali:
-   - `server.crt`
-   - `server.key`
-4. Prepara il file `.env` della sede.
-   Imposta in particolare:
-   - `ANVIZ_SYNC_ENABLED=false` al primo avvio
-   - `ANVIZ_DEVICES=` con i soli device della sede corrente
-   - opzionalmente `ANVIZ_ACTIVE_DEVICE_IDS=` se vuoi attivarne solo un sottoinsieme
-5. Lascia `ANVIZ_SYNC_ENABLED=false` al primo avvio.
-6. Avvia lo stack:
+5. Verificare HTTPS, mount dati, archivio atteso, login System Admin e
+   diagnostica device. Per una nuova installazione il backend crea lo schema
+   base; persone/badge, proiezione ERP e API richiedono migrazioni esplicite.
+6. Configurare i device verificati e abilitare l'acquisizione soltanto quando
+   questa istanza è l'unico lettore dei terminali. Il worker tenta uno
+   scarico immediato all'avvio. Vedere la [sincronizzazione](DETTAGLI_SINCRONIZZAZIONE.md).
 
-```bash
-docker compose up -d --build
-```
+`ANVIZ_SYNC_ENABLED=false` ferma il polling, non il comando manuale: una
+copia di collaudo deve anche avere device vuoti o isolamento di rete.
+Un errore nginx `cannot load certificate` richiede verifica dei file nella
+directory runtime effettivamente montata.
 
-7. Verifica che il database venga creato pulito nella directory runtime.
-8. Verifica l'accesso system admin.
-9. Se il bootstrap non e sufficiente o serve recovery password, usa:
+## System Admin e recovery
 
-```bash
+Il bootstrap usa username fisso `admin` e `DEFAULT_SYSTEM_ADMIN_PASSWORD`:
+crea l'account se non esiste, senza sovrascriverne la password. Non usare il
+valore segnaposto dell'esempio come credenziale operativa. Il pannello è
+`/system-admin`; la diagnostica bootstrap non espone la password.
+
+Per recovery il tool incluso accetta username e nuova password:
+
+```sh
 docker exec -it marcatempo_app ./make_system_admin admin '<nuova_password>'
 ```
 
-10. Solo dopo le verifiche, abilita la sync dei device della sede corretta.
+Il tool usa argomenti di processo: eseguirlo in una sessione amministrativa
+riservata, evitando di conservare la password nella cronologia o nei log.
+Il login tecnico locale esiste ancora nel codice; la sua rimozione dal
+flusso ordinario fa parte del passaggio finale a SSO.
 
-## 4. Aggiornamento di una sede esistente
+## Aggiornamento e migrazioni
 
-1. Aggiorna il codice:
+Prima del rilascio identificare immagine/revisione precedente, salvare
+configurazione e backup consistente, e provare l'aggiornamento su copia.
+Preferire tag immutabili tramite `MARCATEMPO_IMAGE`. Aggiornare alla revisione
+concordata, applicare solo le migrazioni richieste e ricreare lo stack.
+Verificare log, HTTPS, login, campioni di storico e ciclo acquisizione.
+Il primo avvio può normalizzare/backfillare dati: confrontare prima/dopo.
 
-```bash
-git pull --ff-only origin dev
+| Funzione opzionale | Preparazione e attivazione |
+|---|---|
+| Storico badge | Manifest/migrazione, verifica shadow, poi active; [persone e badge](GESTIONE_PERSONE_BADGE.md) |
+| Nuovi profili | Migrazione e validazione con `people_schema`; `BADGE_HISTORY_MODE=active` e `PEOPLE_ONBOARDING_ENABLED=true` |
+| SSO | Proiezione identità, client/CA/ERP, overlay OIDC; [guida SSO](AUTENTICAZIONE_SSO.md) |
+| Export ERP | Migrazione e validazione con `integration_schema`; `BADGE_HISTORY_MODE=active`, client/CA/chiave e overlay integration; [guida API](API_INTEGRAZIONE.md) |
+
+I comandi per gli schemi sono inclusi nell'immagine principale; i tool badge
+hanno immagini separate. Gli overlay si aggiungono al file base scelto e
+devono essere presenti anche nella successiva ricreazione dei container.
+Una variabile aggiunta al `.env` deve essere trasmessa dal Compose per
+raggiungere il processo: controllare solo i valori non segreti necessari.
+
+Gli esempi che iniziano con `/app/...` o `./people_schema` nelle guide dei
+moduli sono comandi **dentro il container**, con il DB candidato montato.
+Dal server si può eseguire il solo tool senza avviare il backend; esempio
+di validazione, dalla root e con il Compose ordinario:
+
+```sh
+docker compose -f docker-compose.yml run --rm --no-deps marcatempo \
+  ./people_schema -db /app/data/attendance.db -operation validate
 ```
 
-2. Verifica che il file `.env` della sede sia ancora corretto.
-3. Riapplica lo stack:
+Usare l'immagine appena costruita e i file Compose del candidato. Sostituire
+tool e argomenti con quelli della migrazione richiesta; questo comando non
+ferma un backend già avviato. Una migrazione che richiede gli scrittori fermi
+va eseguita nella finestra di manutenzione prevista. I binari eseguiti
+direttamente sul server usano invece percorsi host, non `/app/data`.
 
-```bash
-docker compose up -d --build
-```
+## Backup e ripristino
 
-Poiche i dati stanno fuori dalla repository, l'aggiornamento del codice non deve sostituire il database o i certificati della sede.
+L'applicazione esegue backup SQLite tramite `VACUUM INTO`, anche dal pannello
+amministrativo; il default è 23:59, con conservazione di 7 file. Il Compose
+espone orario e backup all'avvio; eventuali ulteriori opzioni del backend
+richiedono un override esplicito. I tool badge creano un backup nuovo prima
+dell'apply. Verificare integrità, hash e ripristino su un'istanza isolata e
+conservare copie esterne: la rotazione locale non protegge dal guasto server.
 
-## 5. Certificati
+Non copiare il solo `.db` mentre è in uso: il WAL può contenere scritture
+non ancora nel file principale. Per trasferire un layout legacy, identificare
+prima mount e file attivi, fermare tutti gli scrittori e copiare un insieme
+coerente DB/WAL/SHM, backup e certificati nella nuova directory vuota;
+aggiornare `MARCATEMPO_RUNTIME_DIR`, ricreare e verificare mount/contenuti.
+Archiviare il vecchio layout solo dopo collaudo, senza mescolare i due insiemi.
 
-I certificati di produzione non devono stare nella repository.
-
-La procedura corretta e:
-
-1. conservare i certificati in un archivio sicuro aziendale o nel sistema di gestione certificati scelto
-2. copiarli sul server nella directory runtime
-3. montarli nel container nginx
-
-Non e consigliato committare in Git:
-
-- `server.key`
-- `server.crt` di produzione
-
-## 6. Dati e backup
-
-Il database SQLite e i backup:
-
-- non devono stare nella repository
-- devono vivere nella directory runtime della sede
-- devono essere trattati come dati locali di istanza
-
-Se il file DB viene cancellato e l'applicazione viene riavviata:
-
-- SQLite ricrea il file
-- l'app ricrea automaticamente le tabelle di base
-
-Questo permette di far partire una nuova sede con database pulito, a condizione che la sync device resti disattivata finche la configurazione non e pronta.
-
-## 7. Bootstrap system admin
-
-Il system admin usa username fisso:
-
-- `admin`
-
-Il comportamento raccomandato e:
-
-- se il DB e vuoto e `DEFAULT_SYSTEM_ADMIN_PASSWORD` e presente, il bootstrap crea l'utente `admin`
-- se `admin` esiste gia, il bootstrap non sovrascrive automaticamente la password
-- in caso di recovery si usa il tool `make_system_admin`
-
-Per la diagnostica bootstrap fai riferimento a:
-
-- log applicativi
-- comportamento del login
-- recovery esplicita tramite `make_system_admin`
-
-## 8. Nota operativa per Napoli e Ferrara
-
-Convenzione consigliata in locale:
-
-- `.env.napoli`
-- `.env.ferrara`
-
-Convenzione sui server:
-
-- un solo `.env` attivo per server
-
-Risultato atteso:
-
-- Napoli continua a usare solo la propria configurazione
-- Ferrara puo partire con DB vuoto e senza ereditare dati o device della sede originaria
+Per restore fermare gli scrittori, conservare il dataset corrente, preparare
+una directory dati nuova con il backup verificato e puntarvi lo stack.
+Non associare un backup `.db` al WAL/SHM residuo di un altro dataset.
+Per le API già migrate usare `integration_schema -operation rotate-epoch`
+con l'ambito corretto prima di riaprire l'export; vedere la guida API.
+Riconciliare nuove scritture web e decisioni prima di tornare a uno snapshot
+precedente. Il rollback del solo binario compatibile non richiede di
+eliminare schemi additivi, ricevute o audit.

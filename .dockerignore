@@ -1,4 +1,12 @@
 .git
+doc/
+README.md
+scripts/README.md
+marcatempo*.tar
+marcatempo*.tar.sha256
+.gocache/
+.gomodcache/
+.gotmp/
 .env
 .env.*
 !.env.example

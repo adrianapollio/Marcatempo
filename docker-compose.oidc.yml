@@ -1,0 +1,23 @@
+# Opt-in overlay: add to the existing normal OR host-network Compose stack.
+# The default stack does not enable OIDC or require these files.
+services:
+  marcatempo:
+    environment:
+      OIDC_ENABLED: "true"
+      OIDC_ENVIRONMENT: ${OIDC_ENVIRONMENT:?Set OIDC_ENVIRONMENT}
+      OIDC_SOURCE_ID: ${OIDC_SOURCE_ID:?Set OIDC_SOURCE_ID}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:?Set the exact corporate issuer}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:?Set the instance client ID}
+      OIDC_REDIRECT_URL: ${OIDC_REDIRECT_URL:?Set the exact HTTPS callback URL}
+      OIDC_ERP_CANONICAL_CONTEXT_URL: ${OIDC_ERP_CANONICAL_CONTEXT_URL:?Set the authorized ERP endpoint}
+      OIDC_CLIENT_SECRET_FILE: /run/secrets/marcatempo_oidc_client_secret
+      OIDC_CA_CERT_FILE: /run/secrets/marcatempo_oidc_ca
+      COOKIE_SECURE: "true"
+    secrets:
+      - marcatempo_oidc_client_secret
+      - marcatempo_oidc_ca
+secrets:
+  marcatempo_oidc_client_secret:
+    file: ${OIDC_CLIENT_SECRET_PATH:?Set the path of the instance secret file}
+  marcatempo_oidc_ca:
+    file: ${OIDC_CA_CERT_PATH:?Set the trusted corporate CA PEM bundle path}

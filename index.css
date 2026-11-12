@@ -976,6 +976,20 @@ button:active {
     min-height: 24px;
 }
 
+.company-login-divider {
+    display: block;
+    margin: 16px 0;
+    color: var(--text-light);
+    text-align: center;
+}
+
+.company-login-button {
+    display: block;
+    box-sizing: border-box;
+    text-decoration: none;
+    text-align: center;
+}
+
 #loginScreen .btn-primary {
     display: block;
     margin: 4px auto 0;

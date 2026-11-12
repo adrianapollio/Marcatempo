@@ -1,197 +1,173 @@
-Scripts operativi del repository.
+# Strumenti operativi
 
-Tool usati dal build/runtime:
-- `make_admin.go`
-- `make_system_admin.go`
-- `insert_device_record.go`
-- `import_anviz_extract.go`
-- `fix_anviz_extract_dst.go`
+Aggiornato al **12 novembre 2026**. Ogni file Go operativo è un comando autonomo:
+non eseguire `go run .` o `go test ./...` dentro questa cartella, che contiene
+più `main` e helper omonimi. Il modulo separato conserva le dipendenze degli
+strumenti, incluso Excelize per il riallineamento da Excel.
 
-Tool operativi manuali:
-- `audit_badge_migration.go` (audit read-only preliminare dei DB di deploy)
-- `reassign_badge.go` (riassegnazione temporale con dry-run, backup e audit)
-- `replace_device_from_extract.go`
-- `shift_device_records.go`
-- `dump_user_records.go`
-- `check_missing.go`
-- `recover_from_excel.go`
-- `debug_excel.go`
+Gli esempi seguenti partono dalla **root del repository**, salvo indicazione;
+i comandi Docker usano shell Linux e percorsi runtime di esempio. Indicare
+sempre il DB effettivo, senza affidarsi ai fallback legacy degli script.
+Per scritture: prova su copia, applicazione e altri scrittori fermi, backup
+consistente verificato e confronto prima/dopo. Non eseguire su produzione
+una correzione ricavata soltanto da un vecchio esempio.
 
-Note di pulizia:
-- binari compilati, cache Go e file temporanei non vanno versionati
-- gli script storici one-off di manutenzione DB sono stati rimossi dal percorso operativo
+## Inventario
 
-Audit preliminare migrazione badge:
+| Tool | Funzione e disponibilità |
+|---|---|
+| `make_admin.go`, `make_system_admin.go` | Privilegi HR legacy e recovery tecnico; inclusi nell'immagine principale, usano `DB_PATH` |
+| `insert_device_record.go` | Inserimento manutentivo di marcature device-like; incluso nell'immagine, scrive senza dry-run |
+| `import_anviz_extract.go` | Import estratti xlsx/csv/txt/tsv con metadati device; incluso, richiede `-dry-run` per non scrivere |
+| `fix_anviz_extract_dst.go` | Rettifica timestamp/ora legale guidata da estratto; incluso, richiede `-dry-run` per non scrivere |
+| `audit_badge_migration.go` | Inventario read-only e CSV storico; immagine separata `Dockerfile.audit` |
+| `migrate_badge_history.go` | Schema/manifest storico badge con preflight e backup; `Dockerfile.badge-migration` |
+| `reassign_badge.go` | Inventario, sostituzione/riuso temporale con audit e backup; `Dockerfile.badge-admin` |
+| `replace_device_from_extract.go` | Sostituisce raw e finali di un device nel range Excel; modulo `scripts`, dry-run salvo `-apply` |
+| `shift_device_records.go` | Correzione mirata timestamp e metadati; manuale, usare `-dry-run` |
+| `generate_self_signed_certs.sh` | Certificati locali di prova; specificare `runtime/certs` come output |
 
-```bash
-go run audit_badge_migration.go -db ../runtime/data/attendance.db -label locale
+Gli strumenti inclusi si compilano nel [Dockerfile principale](../Dockerfile).
+I comandi `identity_links`, `oidc_check`, `integration_schema` e
+`people_schema` provengono invece da [cmd/](../cmd): vedere le guide
+[SSO](../doc/AUTENTICAZIONE_SSO.md), [API](../doc/API_INTEGRAZIONE.md) e
+[persone/badge](../doc/GESTIONE_PERSONE_BADGE.md).
+
+## Audit e prima migrazione badge
+
+L'audit apre con `mode=ro` e `query_only`, senza PIN/password o migrazioni:
+
+```sh
+go run scripts/audit_badge_migration.go -db runtime/data/attendance.db -label candidato
 ```
 
-Per il deploy viene costruita un'immagine di audit separata, senza modificare
-l'immagine o il container dell'applicazione:
+Per lavorare in Docker, costruire un'immagine locale separata:
 
-```bash
-docker build -f Dockerfile.audit \
-  -t zibola/marcatempo-audit:20260720-v2 .
-
+```sh
+docker build -f Dockerfile.audit -t marcatempo-audit:local .
+mkdir -p runtime/validation
 docker run --rm --read-only --network none \
   -v "$PWD/runtime/data:/data:ro" \
-  zibola/marcatempo-audit:20260720-v2 \
-  -db /data/attendance.db -label Napoli
+  marcatempo-audit:local \
+  -db /data/attendance.db -export-csv > runtime/validation/badge-inventory.csv
 ```
 
-Export CSV read-only per costruire il prospetto storico (contiene nomi ma non
-PIN o password):
+Il CSV esportato è un **inventario**, non il manifest approvato. Il manifest
+di migrazione deve contenere tutte queste colonne:
 
-```bash
-docker run --rm --read-only --network none \
-  -v "$PWD/runtime/data:/data:ro" \
-  zibola/marcatempo-audit:20260720-v2 \
-  -db /data/attendance.db -export-csv > badge-inventory.csv
+```csv
+person_key,display_name,is_active,anviz_employee_id,card_serial,valid_from,valid_to,boundary_quality,reason
 ```
 
-Il database viene aperto con `mode=ro` e `query_only`; il tool non stampa PIN
-o password e non applica migrazioni.
+Persona e intervalli devono essere verificati. `card_serial` deve essere un
+intero positivo a 32 bit; `valid_from`/`valid_to` sono RFC3339, con fine
+facoltativa e intervallo `[inizio,fine)`: la decorrenza iniziale appartiene
+al titolare, quella finale è esclusa. `boundary_quality` accetta `exact`,
+`inferred`, `unknown`; `reason` accetta `initial`, `replacement`, `found`,
+`reassigned`, `legacy_import`, `correction`. Documentare l'evidenza delle
+date, senza inventarle per far passare il preflight. Il controllo completo
+è in [migrate_badge_history.go](migrate_badge_history.go).
 
-Migrazione badge (tool separato dall'applicazione):
-
-```bash
-docker build -f Dockerfile.badge-migration \
-  -t zibola/marcatempo-badge-migration:20260720 .
-```
-
-Senza `-apply` il comando esegue esclusivamente il preflight:
-
-```bash
+```sh
+docker build -f Dockerfile.badge-migration -t marcatempo-badge-migration:local .
 docker run --rm --network none \
   -v "$PWD/runtime/data:/data" \
   -v "$PWD/runtime/imports:/imports:ro" \
-  zibola/marcatempo-badge-migration:20260720 \
-  -db /data/attendance.db \
-  -file /imports/badge-history-approved.csv
+  marcatempo-badge-migration:local \
+  -db /data/attendance.db -file /imports/badge-history-approved.csv
 ```
 
-L'apply richiede sempre un percorso di backup nuovo e crea il backup con
-`VACUUM INTO` prima di aprire la transazione di migrazione.
+Senza `-apply` è solo preflight. ID mancanti, intervalli scoperti o conflitti
+bloccano l'apply. Dopo prova e stop degli scrittori, aggiungere `-apply`,
+`-actor <operatore>` e un percorso backup nuovo, ad esempio
+`-backup /data/backups/manual/prima-migrazione.db`. Il file non deve esistere;
+il tool crea la directory se mancante e richiede permessi di scrittura. Usa
+`VACUUM INTO` prima della migrazione e verifica integrità/riferimenti e
+invarianza dei conteggi finali/raw. Schema storico versione 1, poi verifica
+shadow/active come descritto nella guida persone/badge.
 
-Modalita shadow nell'applicazione:
+## Assegnazione e riuso badge
 
-Dopo aver applicato e verificato la migrazione DB versione 1, impostare nel
-file `.env` del deploy:
+Il pannello persone è il flusso ordinario quando attivo. Il tool separato
+resta disponibile per manutenzione e installazioni senza quel pannello:
 
-```bash
-BADGE_HISTORY_MODE=shadow
-```
-
-Al successivo avvio l'applicazione legge `people` e
-`person_badge_history`, confronta la risoluzione temporale di ogni riga con
-gli alias correnti e scrive solo un riepilogo nei log. Non modifica record,
-risposte API, login o filtri. `BADGE_HISTORY_MODE=off` disabilita il controllo.
-
-```bash
-docker logs --since 10m marcatempo_app 2>&1 | grep BADGE_HISTORY_SHADOW
-```
-
-Risultati attesi dopo l'import approvato:
-
-- Napoli: `records` 37296 coerenti e 40 non gestiti; raw 43147 coerenti e 42
-  non gestiti.
-- Ferrara: `records` 4397 coerenti e 2 non gestiti; raw 4332 coerenti e 2
-  non gestiti.
-- In entrambi i casi: zero differenze, intervalli assenti, ambiguita e
-  timestamp invalidi. Le righe non gestite appartengono all'ID test 156.
-
-Gli alias devono rimanere attivi durante tutta la fase shadow.
-
-Modalita active nell'applicazione:
-
-`BADGE_HISTORY_MODE=active` risolve ogni timbratura senza modificarla, usando
-`records.employee_id` e il suo timestamp sull'intervallo semiaperto
-`[valid_from_utc, valid_to_utc)`. Le API espongono anche `person_id`,
-`person_key` e `anviz_employee_id`: l'interfaccia raggruppa e filtra con la
-`person_key` stabile, mentre `anviz_employee_id` conserva l'ID presente nel
-record originale.
-
-Il passaggio ad active deve avvenire prima con gli alias ancora configurati,
-cosi il rollback consiste nel ripristinare `BADGE_HISTORY_MODE=shadow` e
-ricreare il solo container applicativo. In active, schema mancante o intervalli
-sovrapposti impediscono l'avvio; gli ID completamente assenti dal manifest
-restano disponibili come record legacy non gestiti.
-
-Gestione futura di sostituzioni e riuso badge:
-
-L'immagine dedicata non contiene l'applicazione web e non partecipa al normale
-deploy:
-
-```bash
-docker build -f Dockerfile.badge-admin \
-  -t zibola/marcatempo-badge-admin:20260720 .
-```
-
-Inventario delle assegnazioni correnti, senza PIN o password:
-
-```bash
+```sh
+docker build -f Dockerfile.badge-admin -t marcatempo-badge-admin:local .
 docker run --rm --read-only --network none \
   --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
   -v "$PWD/runtime/data:/data:ro" \
-  zibola/marcatempo-badge-admin:20260720 \
-  -db /data/attendance.db -list-current > badge-current.csv
+  marcatempo-badge-admin:local -db /data/attendance.db -list-current
 ```
 
-Il dry-run richiede persona, ID Anviz, seriale, decorrenza RFC3339, motivo e
-operatore. Non scrive sul DB:
+Esempio sintetico di dry-run, da sostituire con dati e decorrenza verificati:
 
-```bash
+```sh
 docker run --rm --read-only --network none \
   --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
   -v "$PWD/runtime/data:/data:ro" \
-  zibola/marcatempo-badge-admin:20260720 \
-  -db /data/attendance.db \
-  -person-key P-000001 \
-  -anviz-id 126 \
-  -card-serial 1234567 \
-  -effective-at 2026-07-21T09:00:00+02:00 \
-  -reason reassigned \
-  -actor operatore
+  marcatempo-badge-admin:local \
+  -db /data/attendance.db -person-key P-000001 \
+  -anviz-id 126 -card-serial 1234567 \
+  -effective-at 2026-11-12T09:00:00+01:00 \
+  -reason reassigned -actor operatore
 ```
 
-Per una persona nuova aggiungere `-create-person -display-name "Nome Cognome"`.
-Per il rientro reale di una persona inattiva usare esplicitamente
-`-reactivate-person`. Il tool chiude alla stessa decorrenza l'assegnazione del
-vecchio proprietario del seriale, l'eventuale badge precedente della persona e
-l'eventuale assegnazione precedente dell'ID Anviz. Intervalli futuri
-conflittuali bloccano l'operazione.
+Per persona nuova aggiungere `-create-person -display-name "Nome Cognome"`;
+per riattivare una persona usare `-reactivate-person`. Motivi ammessi:
+`replacement`, `found`, `reassigned`, `correction`. Il tool chiude alla
+decorrenza le assegnazioni precedenti interessate; conflitti futuri bloccano
+l'operazione. Audit in `badge_assignment_audit`, senza riscrivere presenze.
 
-L'apply deve essere eseguito con l'applicazione ferma, mount dati in
-lettura/scrittura, `/tmp` scrivibile e un percorso backup nuovo:
+L'apply richiede modalità active verificata, dry-run immediatamente precedente,
+scrittori fermi, mount dati scrivibile e backup nuovo. Riutilizzare gli stessi
+argomenti aggiungendo `-apply -backup /data/backups/manual/prima-riassegnazione.db`,
+scegliendo un nome ancora inesistente per ogni nuova operazione. Sostituire
+il mount `-v "$PWD/runtime/data:/data:ro"` con
+`-v "$PWD/runtime/data:/data"`, mantenendo tmpfs scrivibile. Controllare
+l'esito e l'audit prima del riavvio. La ripetizione identica è idempotente.
 
-```bash
-docker stop marcatempo_app
+## Import e rettifiche
 
-docker run --rm --read-only --network none \
-  --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
-  -v "$PWD/runtime/data:/data" \
-  zibola/marcatempo-badge-admin:20260720 \
-  -db /data/attendance.db \
-  -person-key P-000001 \
-  -anviz-id 126 \
-  -card-serial 1234567 \
-  -effective-at 2026-07-21T09:00:00+02:00 \
-  -reason reassigned \
-  -actor operatore \
-  -apply \
-  -backup /data/backups/manual/badge-reassign-20260721_090000.db
+L'importatore attuale sostituisce il vecchio recupero Excel, che scriveva
+soltanto finali senza metadati device. Prima validare il file:
 
-RC=$?
-docker start marcatempo_app
-echo "Codice riassegnazione: $RC"
+```sh
+go run scripts/import_anviz_extract.go -file runtime/imports/estratto.xlsx -device-id 3 -db runtime/data/attendance.db -dry-run
 ```
 
-Ogni chiusura/creazione viene registrata in `badge_assignment_audit`; il tool
-verifica integrita, foreign key e invarianza dei conteggi di `records` e
-`device_raw_records`. La riesecuzione della stessa operazione e idempotente.
+Il dry-run dell'importatore legge il file ma non riconcilia da solo tutti i
+contenuti con il DB. Senza `-dry-run` scrive; il backup resta a carico
+dell'operazione. Per correzioni DST o shift usare sempre i rispettivi filtri
+espliciti e `-dry-run`: non applicare automaticamente una seconda correzione.
 
-Finche entrambi i deploy non sono stati verificati in modalita active, usare in
-produzione soltanto `-list-current` e il dry-run. L'apply di un riuso reale va
-eseguito solo dopo tale verifica, mantenendo sempre stop applicazione, backup e
-dry-run immediatamente precedente.
+Il riallineamento da estratto è una procedura diversa: converte stati
+legacy in raw semplificati, ricostruisce i finali e **sostituisce** il solo
+device nel range del file. Richiede il modulo scripts con Excelize:
+
+```sh
+cd scripts
+go run replace_device_from_extract.go -file ../runtime/imports/estratto.xlsx -device-id 3 -db ../runtime/data/attendance.db
+```
+
+Senza `-apply` mostra il piano. Prima dell'apply confrontare range,
+dipendenti, raw e finali su copia, poi fermare l'applicazione e fare backup.
+Ripetere il dry-run dopo la scrittura e controllare giornate campione,
+trasferte legacy e prima sync. Nessun conteggio storico fisso è un criterio
+universale. Per ripristino seguire la [guida deploy](../doc/DEPLOYMENT_GUIDE.md).
+
+## Verifiche di sviluppo
+
+Dalla root, i test dei tool si eseguono per elenco di file, senza includere
+gli altri comandi omonimi:
+
+```sh
+go test ./scripts/migrate_badge_history.go ./scripts/migrate_badge_history_test.go
+go test ./scripts/reassign_badge.go ./scripts/reassign_badge_test.go
+node --test scripts/people_admin_test.cjs
+```
+
+L'ultimo comando richiede `jsdom` risolvibile dall'ambiente Node, eventualmente
+tramite `NODE_PATH`; non è una dipendenza vendorizzata nel repository.
+I test usano dati sintetici; non sostituiscono il collaudo dell'immagine
+e dei dataset delle sedi. Non versionare binari, cache, CSV con dati reali
+o output delle manutenzioni.

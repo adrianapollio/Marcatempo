@@ -106,6 +106,10 @@
                         </div>
                     </div>
                     <button class="btn-primary" onclick="login()">Accedi</button>
+                    <div id="companyLogin" class="company-login" hidden>
+                        <span class="company-login-divider">oppure</span>
+                        <a class="btn-primary company-login-button" href="/auth/oidc/login">Accedi con account aziendale</a>
+                    </div>
                     <div class="login-link-wrap">
                         <a href="/system-admin" class="login-system-link">Accesso Amministratore di Sistema</a>
                     </div>
@@ -442,6 +446,42 @@
         }
 
         // --- Login ---
+        async function configureCompanyLogin() {
+            try {
+                const response = await fetch('/api/auth/config', { cache: 'no-store' });
+                if (!response.ok) throw new Error('Configurazione accesso non disponibile');
+                const config = await response.json();
+                document.getElementById('companyLogin').hidden = config.oidcEnabled !== true;
+            } catch (error) {
+                console.error('Configurazione accesso aziendale non disponibile', error);
+                document.getElementById('companyLogin').hidden = true;
+            }
+        }
+
+        async function restoreAuthenticatedSession() {
+            try {
+                const response = await fetch('/api/auth/session', { cache: 'no-store' });
+                if (response.status === 401) return false;
+                if (!response.ok) throw new Error('Sessione non disponibile');
+                const session = await response.json();
+                if (!session.authenticated || session.isSystemAdmin || !session.employeeId) return false;
+                currentEmpId = String(session.employeeId);
+                currentName = session.name || 'Utente';
+                isAdmin = session.isAdmin === true;
+                if (session.authMethod === 'oidc') {
+                    currentPin = null;
+                    localStorage.removeItem('empPin');
+                }
+                localStorage.setItem('empId', currentEmpId);
+                localStorage.setItem('empName', currentName);
+                localStorage.setItem('isAdmin', isAdmin ? 'true' : 'false');
+                return true;
+            } catch (error) {
+                console.error('Ripristino sessione non disponibile', error);
+                return false;
+            }
+        }
+
         async function login() {
             const idVal = document.getElementById('loginId').value.trim();
             const pinVal = document.getElementById('loginPin').value;
@@ -1426,7 +1466,23 @@
 
             await fetchCustomHolidays(); // Load custom holidays before doing anything else that relies on calculations
 
-            if (currentEmpId && currentPin) {
+            await configureCompanyLogin();
+            const parameters = new URLSearchParams(window.location.search);
+            const ssoError = parameters.get('sso_error');
+            if (ssoError) {
+                const messages = {
+                    unavailable: 'Accesso aziendale temporaneamente non disponibile. Riprova tra poco.',
+                    invalid_login: 'Accesso aziendale non completato. Avvia un nuovo tentativo.',
+                    identity_unlinked: 'Il tuo account aziendale deve essere collegato alla tua anagrafica. Contatta il responsabile.',
+                    identity_conflict: 'Il collegamento alla tua anagrafica richiede una verifica del responsabile.',
+                    identity_unavailable: 'Verifica dell’account aziendale temporaneamente non disponibile.'
+                };
+                showLogin();
+                document.getElementById('loginStatus').textContent = messages[ssoError] || messages.invalid_login;
+                const cleanURL = new URL(window.location.href);
+                cleanURL.searchParams.delete('sso_error');
+                window.history.replaceState(null, '', cleanURL.pathname + cleanURL.search + cleanURL.hash);
+            } else if (await restoreAuthenticatedSession()) {
                 showDashboard();
             } else {
                 showLogin();

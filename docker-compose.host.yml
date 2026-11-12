@@ -41,6 +41,7 @@ services:
       - EMPLOYEE_ALIAS_REPLACE=${EMPLOYEE_ALIAS_REPLACE:-false}
       # off: alias legacy; shadow: sola verifica; active: risoluzione temporale per persona
       - BADGE_HISTORY_MODE=${BADGE_HISTORY_MODE:-off}
+      - PEOPLE_ONBOARDING_ENABLED=${PEOPLE_ONBOARDING_ENABLED:-false}
       - DEFAULT_SYSTEM_ADMIN_PASSWORD=${DEFAULT_SYSTEM_ADMIN_PASSWORD:-}
 
   nginx:

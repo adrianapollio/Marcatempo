@@ -4,6 +4,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"os"
 	"strconv"
@@ -15,19 +16,22 @@ import (
 type sessionRole string
 
 const (
-	sessionCookieName   = "marcatempo_session"
-	sessionLifetime     = 12 * time.Hour
+	sessionCookieName               = "marcatempo_session"
+	sessionLifetime                 = 12 * time.Hour
 	sessionRoleEmployee sessionRole = "employee"
 	sessionRoleAdmin    sessionRole = "admin"
 	sessionRoleSystem   sessionRole = "system_admin"
 )
 
 type sessionData struct {
-	Token      string
-	Role       sessionRole
-	EmployeeID int
-	Username   string
-	ExpiresAt  time.Time
+	Token          string
+	Role           sessionRole
+	EmployeeID     int
+	Username       string
+	ExpiresAt      time.Time
+	AuthMethod     string
+	OIDC           *oidcSession
+	LocalPersonKey string
 }
 
 type sessionStore struct {
@@ -62,6 +66,7 @@ func (store *sessionStore) create(role sessionRole, employeeID int, username str
 		EmployeeID: employeeID,
 		Username:   username,
 		ExpiresAt:  time.Now().Add(sessionLifetime),
+		AuthMethod: "local",
 	}
 
 	store.mu.Lock()
@@ -94,15 +99,20 @@ func (store *sessionStore) delete(token string) {
 }
 
 func writeSessionCookie(w http.ResponseWriter, session sessionData) {
+	cookieName := sessionCookieName
+	secure := cookieShouldBeSecure()
+	if session.AuthMethod == "oidc" && oidcAuth != nil {
+		cookieName, secure = oidcAuth.sessionCookieName(), true
+	}
 	http.SetCookie(w, &http.Cookie{
-		Name:     sessionCookieName,
+		Name:     cookieName,
 		Value:    session.Token,
 		Path:     "/",
 		HttpOnly: true,
 		SameSite: http.SameSiteLaxMode,
-		Secure:   cookieShouldBeSecure(),
+		Secure:   secure,
 		Expires:  session.ExpiresAt,
-		MaxAge:   int(sessionLifetime.Seconds()),
+		MaxAge:   int(time.Until(session.ExpiresAt).Seconds()),
 	})
 }
 
@@ -120,6 +130,10 @@ func clearSessionCookie(w http.ResponseWriter) {
 }
 
 func createEmployeeSession(w http.ResponseWriter, employeeID int) error {
+	personKey, valid := localPeopleBinding(employeeID)
+	if !valid {
+		return fmt.Errorf("identità locale non valida per il badge corrente")
+	}
 	role := sessionRoleEmployee
 	if IsEmployeeAdmin(employeeID) {
 		role = sessionRoleAdmin
@@ -130,6 +144,10 @@ func createEmployeeSession(w http.ResponseWriter, employeeID int) error {
 		return err
 	}
 
+	session.LocalPersonKey = personKey
+	authSessions.mu.Lock()
+	authSessions.sessions[session.Token] = session
+	authSessions.mu.Unlock()
 	writeSessionCookie(w, session)
 	return nil
 }
@@ -145,12 +163,31 @@ func createSystemAdminSession(w http.ResponseWriter, username string) error {
 }
 
 func getRequestSession(r *http.Request) (sessionData, bool) {
+	if hasOIDCCookie(r) {
+		cookie, _ := r.Cookie(oidcAuth.sessionCookieName())
+		session, ok := authSessions.get(cookie.Value)
+		if !ok || session.AuthMethod != "oidc" {
+			return sessionData{}, false
+		}
+		return oidcAuth.validateSession(r, session)
+	}
 	cookie, err := r.Cookie(sessionCookieName)
 	if err != nil || strings.TrimSpace(cookie.Value) == "" {
 		return sessionData{}, false
 	}
 
-	return authSessions.get(cookie.Value)
+	session, ok := authSessions.get(cookie.Value)
+	if !ok || session.AuthMethod == "oidc" || session.OIDC != nil {
+		return sessionData{}, false
+	}
+	if session.Role != sessionRoleSystem {
+		key, valid := localPeopleBinding(session.EmployeeID)
+		if !valid || key != session.LocalPersonKey {
+			authSessions.delete(session.Token)
+			return sessionData{}, false
+		}
+	}
+	return session, true
 }
 
 func clearRequestSession(w http.ResponseWriter, r *http.Request) {
@@ -158,6 +195,16 @@ func clearRequestSession(w http.ResponseWriter, r *http.Request) {
 		authSessions.delete(cookie.Value)
 	}
 	clearSessionCookie(w)
+	if oidcAuth != nil {
+		if cookie, err := r.Cookie(oidcAuth.sessionCookieName()); err == nil {
+			authSessions.delete(cookie.Value)
+		}
+		http.SetCookie(w, &http.Cookie{
+			Name: oidcAuth.sessionCookieName(), Path: "/", HttpOnly: true,
+			Secure: true, SameSite: http.SameSiteLaxMode,
+			MaxAge: -1, Expires: time.Unix(0, 0),
+		})
+	}
 }
 
 func unauthorizedJSON(w http.ResponseWriter, message string, status int) {
@@ -219,6 +266,9 @@ func authenticatedEmployeeID(r *http.Request) (int, bool) {
 			return session.EmployeeID, true
 		}
 	}
+	if hasOIDCCookie(r) {
+		return 0, false
+	}
 
 	empIDStr := r.Header.Get("X-Employee-ID")
 	pin := r.Header.Get("X-Employee-PIN")
@@ -248,6 +298,7 @@ func handleLogout(w http.ResponseWriter, r *http.Request) {
 }
 
 func handleSessionInfo(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "no-store")
 	if r.Method != http.MethodGet {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
 		return
@@ -266,6 +317,11 @@ func handleSessionInfo(w http.ResponseWriter, r *http.Request) {
 		"username":      session.Username,
 		"isAdmin":       session.Role == sessionRoleAdmin,
 		"isSystemAdmin": session.Role == sessionRoleSystem,
+		"authMethod":    session.AuthMethod,
+	}
+	if session.OIDC != nil {
+		response["personKey"] = session.OIDC.Link.PersonKey
+		response["appUserUuid"] = session.OIDC.Link.AppUserUUID
 	}
 
 	if session.Role == sessionRoleSystem {

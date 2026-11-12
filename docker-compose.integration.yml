@@ -1,0 +1,20 @@
+# Optional overlay for the ordinary OR host stack. It does not enable web SSO.
+services:
+  marcatempo:
+    environment:
+      INTEGRATION_ENABLED: "true"
+      INTEGRATION_ENVIRONMENT: ${INTEGRATION_ENVIRONMENT:?Set the environment}
+      INTEGRATION_SOURCE_ID: ${INTEGRATION_SOURCE_ID:?Set the stable source identity}
+      INTEGRATION_ISSUER_URL: ${INTEGRATION_ISSUER_URL:?Set the exact HTTPS issuer}
+      INTEGRATION_AUDIENCE: ${INTEGRATION_AUDIENCE:?Set the API audience}
+      INTEGRATION_ALLOWED_CLIENT_IDS: ${INTEGRATION_ALLOWED_CLIENT_IDS:?Set the technical client allowlist}
+      INTEGRATION_CURSOR_KEY_FILE: /run/secrets/integration_cursor_key
+      INTEGRATION_CA_CERT_FILE: /run/secrets/integration_ca
+    secrets:
+      - integration_cursor_key
+      - integration_ca
+secrets:
+  integration_cursor_key:
+    file: ${INTEGRATION_CURSOR_KEY_PATH:?Set the cursor key file path}
+  integration_ca:
+    file: ${INTEGRATION_CA_CERT_PATH:?Set the trusted CA file path}

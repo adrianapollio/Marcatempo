@@ -692,7 +692,9 @@ func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 		for i := 0; i < recordCount; i++ {
 			// Per Anviz standard, Download Staff invia packet chunk di circa 40 byte
 			// Byte 0-4: ID, Byte 12-14 o 8-11: PIN, etc (struttura variabile, usiamo approccio prudente su 40 byte)
-			if idx+30 > len(data) {
+			if idx+40 > len(data) {
+				stats.Errors++
+				log.Printf("TCP Worker: profilo staff troncato device=%d", deviceID)
 				break
 			}
 			profileBytes := data[idx : idx+40]
@@ -701,6 +703,11 @@ func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 			// ID (5 byte: 0 a 4) - Di solito i primi 4 bastano per ID < 4,294,967,295, ma l'Anviz legge 5
 			// Prendo gli ultimi 4 byte per l'intero e lo sommo
 			userID := (uint64(profileBytes[0]) << 32) | (uint64(profileBytes[1]) << 24) | (uint64(profileBytes[2]) << 16) | (uint64(profileBytes[3]) << 8) | uint64(profileBytes[4])
+			if int(userID) <= 0 || uint64(int(userID)) != userID {
+				stats.Errors++
+				log.Printf("TCP Worker: ID profilo staff non valido device=%d", deviceID)
+				continue
+			}
 
 			// PIN (3 byte: 5 a 7)
 			var pinStr string
@@ -737,9 +744,14 @@ func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 
 			err := SyncEmployee(int(userID), nameStr, pinStr)
 			if err != nil {
+				stats.Errors++
 				log.Printf("TCP Worker: Errore sincronizzazione dipendente ID %d: %v", userID, err)
 			} else {
-				log.Printf("TCP Worker: Dipendente ID %d salvato. PIN: %s, Card: %d, Nome: %s", userID, pinStr, cardID, nameStr)
+				if err := observePeopleProfile(deviceID, int(userID), nameStr, cardID); err != nil {
+					stats.Errors++
+					log.Printf("TCP Worker: osservazione profilo non salvata device=%d employee=%d", deviceID, userID)
+				}
+				log.Printf("TCP Worker: profilo dipendente salvato device=%d employee=%d", deviceID, userID)
 			}
 		}
 	}
@@ -942,6 +954,7 @@ func syncFromDeviceWithOptionsAndMode(ip string, deviceID uint32, manual bool, s
 
 			_ = conn.SetWriteDeadline(time.Now().Add(cfg.WriteTimeout))
 			if _, err := conn.Write(staffPacket); err != nil {
+				stats.Errors++
 				cfg.logf("staff write error chunk=%d err=%v", cfg.StaffChunks, err)
 				break
 			}
@@ -949,7 +962,7 @@ func syncFromDeviceWithOptionsAndMode(ip string, deviceID uint32, manual bool, s
 			staffRes := readFullAnvizPacket(conn, cfg.ReadTimeout)
 			if staffRes != nil && staffRes[6] == 0x00 {
 				count := int(staffRes[9])
-				_ = parseAnvizResponse(staffRes, ip, deviceID)
+				stats.Add(parseAnvizResponse(staffRes, ip, deviceID))
 				cfg.logf("staff chunk ack chunk=%d count=%d ret=0x%X", cfg.StaffChunks, count, staffRes[6])
 				pauseBetweenAnvizCommands(cfg.CommandDelay)
 
@@ -959,9 +972,11 @@ func syncFromDeviceWithOptionsAndMode(ip string, deviceID uint32, manual bool, s
 				staffMode = 0x00
 			} else {
 				if staffRes != nil {
+					stats.Errors++
 					cfg.logf("staff chunk failed chunk=%d ret=0x%X", cfg.StaffChunks, staffRes[6])
 				} else {
 					cfg.logf("staff chunk timeout/corrupted packet chunk=%d", cfg.StaffChunks)
+					stats.Errors++
 				}
 				break
 			}

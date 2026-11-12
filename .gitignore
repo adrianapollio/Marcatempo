@@ -26,6 +26,10 @@ debug_156_output.txt
 tmp_audit_out.txt
 scripts/docker-out/
 
+# Offline release archives belong under runtime/releases/.
+/marcatempo*.tar
+/marcatempo*.tar.sha256
+
 # Environment variables
 .env
 .env.*
@@ -33,3 +37,4 @@ scripts/docker-out/
 
 **/.gocache/
 **/.gotmp/
+**/.gomodcache/

@@ -1,0 +1,6 @@
+{
+  "environment": "prod",
+  "sourceId": "napoli-prod",
+  "issuer": "https://auth.brtnet.local/realms/BRT",
+  "decisions": []
+}

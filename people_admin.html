@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Persone e badge · Marcatempo</title><link rel="stylesheet" href="/people-admin.css"><script src="/people-admin.js" defer></script></head>
+<body>
+<header><div><span class="eyebrow">MARCATEMPO</span><h1>Persone e badge</h1></div><a href="/system-admin">Torna a System Admin</a></header>
+<main>
+<p class="intro">Completa l'identità delle persone rilevate su Anviz e conserva lo storico quando un badge cambia titolare. L'identità personale resta la stessa quando cambia il badge.</p>
+<div id="message" role="status" aria-live="polite">Verifica della sessione…</div>
+<p id="access" hidden><a href="/system-admin">Accedi come System Admin</a></p>
+<section id="workspace" hidden>
+<div class="toolbar"><form id="candidate-search"><label for="candidate-query">Cerca un profilo da completare</label><div class="inline"><input id="candidate-query" maxlength="100" placeholder="Nome o ID Anviz"><button type="submit">Cerca</button></div></form><button id="sync-profiles" type="button" class="secondary">Acquisisci profili Anviz</button></div>
+<div class="layout">
+<section class="card"><div class="card-head"><h2>Identità da completare</h2><span id="candidate-count"></span></div><div id="candidates" class="candidate-list"></div><button id="more-candidates" type="button" class="secondary full" hidden>Scorri altri profili</button></section>
+<section class="card"><div id="selection-empty" class="empty">Seleziona un profilo per registrare o verificare la persona.</div>
+<div id="selection" hidden><div class="card-head"><h2 id="selected-name"></h2><span id="selected-id" class="tag"></span></div><div id="observations" class="observations"></div><details><summary>Assegnazioni già registrate</summary><div id="badge-history"></div></details>
+<form id="person-form">
+<fieldset><legend>Come vuoi registrare il profilo?</legend><label class="radio"><input type="radio" name="mode" value="new" checked> Nuova persona</label><label class="radio"><input type="radio" name="mode" value="existing"> Persona esistente</label></fieldset>
+<div id="new-person-fields"><label for="display-name">Nome della persona</label><input id="display-name" maxlength="160" autocomplete="off"><p class="hint">L'identificativo personale viene generato automaticamente alla conferma.</p></div>
+<div id="existing-person-fields" hidden><label for="person-query">Cerca una persona già registrata</label><div class="inline"><input id="person-query" maxlength="100" placeholder="Nome della persona"><button id="search-people" type="button" class="secondary">Cerca</button></div><label for="person-key">Persona</label><select id="person-key"><option value="">Seleziona una persona</option></select><p id="people-more" class="hint" hidden>Ci sono altri risultati: specifica meglio il nome.</p><label class="radio"><input id="reactivate" type="checkbox"> Confermo la riattivazione se la persona è inattiva</label></div>
+<label for="card-serial">Seriale numerico del badge</label><input id="card-serial" inputmode="numeric" pattern="[0-9]+" maxlength="10" required><p class="hint">Verifica il seriale sul terminale o sul badge. Gli ID discordanti tra terminali devono essere prima allineati.</p>
+<label for="effective-at">Da quando appartiene alla persona?</label><div class="inline"><input id="effective-at" type="datetime-local" step="1" required><select id="effective-offset" aria-label="Fuso dell'ora indicata"><option value="+01:00">Ora solare · +01:00</option><option value="+02:00">Ora legale · +02:00</option></select></div><p class="hint">Data e ora di assegnazione in Italia. La prima sincronizzazione non prova l'inizio dell'assegnazione.</p>
+<label for="note">Nota facoltativa</label><textarea id="note" maxlength="500" rows="2"></textarea><button id="preview-button" type="submit">Verifica e mostra anteprima</button>
+</form></div></section>
+</div>
+<section class="card audit"><div class="card-head"><h2>Operazioni recenti</h2><span>Ultime 20 registrazioni</span></div><div id="audit-list"></div></section>
+</section>
+</main>
+<dialog id="preview-dialog" aria-labelledby="preview-title"><h2 id="preview-title">Conferma la registrazione</h2><div id="preview-content"></div><div class="dialog-actions"><button id="cancel-preview" type="button" class="secondary">Annulla</button><button id="confirm-button" type="button">Conferma registrazione</button></div></dialog>
+</body></html>

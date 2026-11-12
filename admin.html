@@ -522,10 +522,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
 
-    <!-- jsPDF e AutoTable -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
-
     <script>
         console.log("--- [DEBUG] PAGE LOAD: PANNELLO ADMIN ---");
         let adminName = '';
@@ -863,6 +859,7 @@
         // --- Custom Multi-Select Logic ---
         let selectedEmployees = new Set();
         let allEmployeesData = [];
+        let selectableEmployeesData = [];
 
         function employeeIdentity(employee) {
             return employee && employee.person_key
@@ -878,6 +875,10 @@
 
         function normalizeEmployeeName(name) {
             return typeof name === 'string' ? name.replace(/\s+/g, ' ').trim() : '';
+        }
+
+        function isFormerEmployeeName(name) {
+            return normalizeEmployeeName(name).toLowerCase().startsWith('ex');
         }
 
         function isPlaceholderEmployeeName(name, employeeId = null) {
@@ -1010,7 +1011,7 @@
             if (selectedEmployees.size === 0) {
                 textEl.textContent = "Tutti i dipendenti";
                 hiddenInput.value = "";
-            } else if (selectedEmployees.size === allEmployeesData.length && allEmployeesData.length > 0) {
+            } else if (selectedEmployees.size === selectableEmployeesData.length && selectableEmployeesData.length > 0) {
                 textEl.textContent = "Tutti i dipendenti";
                 hiddenInput.value = Array.from(selectedEmployees).join(',');
             } else if (selectedEmployees.size === 1) {
@@ -1034,11 +1035,16 @@
                 allEmployeesData = employees.filter(e => {
 					return !isPlaceholderEmployeeName(e?.name, employeeIdentity(e));
                 });
+                selectableEmployeesData = allEmployeesData.filter(e => !isFormerEmployeeName(e.name));
+                const selectableIdentities = new Set(selectableEmployeesData.map(employeeIdentity));
+                for (const identity of selectedEmployees) {
+                    if (!selectableIdentities.has(identity)) selectedEmployees.delete(identity);
+                }
 
                 const optionsContainer = document.getElementById('empMultiSelectOptions');
                 optionsContainer.innerHTML = '';
 
-                allEmployeesData.forEach(e => {
+                selectableEmployeesData.forEach(e => {
                     const displayName = normalizeEmployeeName(e.name);
                     const identity = employeeIdentity(e);
 					const employeeLabel = Number(e.id) > 0
@@ -1221,7 +1227,7 @@
             placeholderOpt.selected = true;
             mcEmployee.appendChild(placeholderOpt);
 
-            allEmployeesData.forEach(e => {
+            selectableEmployeesData.forEach(e => {
                 if (!e.id || e.id <= 0 || e.is_active === false) return;
                 const opt = document.createElement('option');
                 opt.value = e.id;

@@ -1,0 +1,179 @@
+openapi: 3.1.2
+info:
+  title: Marcatempo authentication
+  version: 1.0.0
+  description: >
+    Additional corporate OIDC login. Local ID/PIN login remains available.
+    User tokens stay in the backend and local employee IDs are preserved.
+    SSO requires a confirmed local projection of the canonical ERP identity.
+servers:
+  - url: /
+paths:
+  /api/auth/config:
+    get:
+      operationId: getAuthenticationConfig
+      security: []
+      responses:
+        '200':
+          description: Public login availability without secrets
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [oidcEnabled, loginPath]
+                properties:
+                  oidcEnabled: {type: boolean}
+                  loginPath: {type: string, const: /auth/oidc/login}
+        '405': {$ref: '#/components/responses/Problem'}
+  /auth/oidc/login:
+    get:
+      operationId: startCorporateLogin
+      security: []
+      description: >
+        Creates a five minute, single use login transaction with state, nonce and
+        S256 PKCE. Sets an HttpOnly Secure SameSite=Lax host-only transaction
+        cookie. Each configured source has its own cookie name.
+      responses:
+        '303':
+          description: Redirect to Keycloak, or to the portal with a fixed error code
+          headers:
+            Location: {schema: {type: string}}
+            Set-Cookie: {schema: {type: string}}
+        '404': {$ref: '#/components/responses/Problem'}
+        '405': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/Problem'}
+  /auth/oidc/callback:
+    get:
+      operationId: completeCorporateLogin
+      security: []
+      description: >
+        Requires the login transaction cookie and matching state. Exchanges
+        the authorization code, verifies the RS256 ID token and nonce, resolves
+        the current human principal at the ERP canonical context endpoint, and
+        authorizes only its confirmed local person. A successful session is
+        bounded by ID token, access token and role snapshot expiry.
+      parameters:
+        - {name: state, in: query, required: true, schema: {type: string, minLength: 64, maxLength: 64}}
+        - {name: code, in: query, schema: {type: string}}
+        - {name: error, in: query, schema: {type: string}}
+      responses:
+        '303':
+          description: Portal redirect; errors use fixed sso_error codes, without tokens or provider messages
+          headers:
+            Location: {schema: {type: string}}
+            Set-Cookie: {schema: {type: string}}
+        '404': {$ref: '#/components/responses/Problem'}
+        '405': {$ref: '#/components/responses/Problem'}
+  /auth/oidc/backchannel-logout:
+    post:
+      operationId: receiveCorporateLogout
+      security: []
+      description: >
+        The signed logout JWT authenticates this provider request. Verifies
+        issuer, audience, signature, expiry, event, recent iat and replay jti.
+        Revokes only matching SSO sessions; local PIN sessions remain separate.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [logout_token]
+              additionalProperties: false
+              properties:
+                logout_token: {type: string, minLength: 1}
+      responses:
+        '200': {description: Logout processed or duplicate delivery already processed}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '405': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
+  /api/auth/session:
+    get:
+      operationId: getCurrentSession
+      description: >
+        Uses the opaque local or source-specific SSO cookie. Conflicting
+        cookies prefer SSO and never fall back from rejected SSO to local PIN.
+        Each SSO request rechecks the local link, person and badge assignment.
+      security:
+        - localSession: []
+        - napoliSSOSession: []
+        - ferraraSSOSession: []
+      responses:
+        '200':
+          description: Current application session
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [authenticated, role, employeeId, name, isAdmin, isSystemAdmin, authMethod]
+                properties:
+                  authenticated: {type: boolean, const: true}
+                  role: {type: string, enum: [employee, admin, system_admin]}
+                  employeeId: {type: integer}
+                  name: {type: string}
+                  username: {type: string}
+                  isAdmin: {type: boolean}
+                  isSystemAdmin: {type: boolean}
+                  authMethod: {type: string, enum: [local, oidc]}
+                  personKey: {type: string}
+                  appUserUuid: {type: string, format: uuid}
+        '401':
+          description: Existing session endpoint rejects unauthenticated requests
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/LegacyError'}
+        '405': {description: Method not allowed}
+  /api/auth/logout:
+    post:
+      operationId: endApplicationSession
+      description: >
+        Ends this portal session. It does not end the company SSO session in
+        other applications. SSO cookie requests require an Origin matching the
+        configured callback origin.
+      security:
+        - localSession: []
+        - napoliSSOSession: []
+        - ferraraSSOSession: []
+      responses:
+        '200':
+          description: Local session cookies cleared
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success]
+                properties:
+                  success: {type: boolean, const: true}
+        '403': {$ref: '#/components/responses/Problem'}
+        '405': {description: Method not allowed}
+components:
+  securitySchemes:
+    localSession: {type: apiKey, in: cookie, name: marcatempo_session}
+    napoliSSOSession: {type: apiKey, in: cookie, name: __Host-marcatempo_sso_napoli-prod}
+    ferraraSSOSession: {type: apiKey, in: cookie, name: __Host-marcatempo_sso_ferrara-prod}
+  responses:
+    Problem:
+      description: Authentication problem
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+  schemas:
+    Problem:
+      type: object
+      required: [type, title, status, detail, service, code, requestId]
+      properties:
+        type: {type: string}
+        title: {type: string}
+        status: {type: integer}
+        detail: {type: string}
+        service: {type: string, const: marcatempo}
+        code: {type: string}
+        requestId: {type: string, format: uuid}
+    LegacyError:
+      type: object
+      required: [success, message]
+      properties:
+        success: {type: boolean, const: false}
+        message: {type: string}

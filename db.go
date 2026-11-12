@@ -1283,7 +1283,8 @@ func VerifyPIN(employeeID int, pin string) bool {
 		return false // Dipendente non trovato o senza PIN
 	}
 	// Permettiamo il login solo se la password esiste e coincide
-	return dbPin != "" && dbPin == pin
+	_, valid := localPeopleBinding(employeeID)
+	return dbPin != "" && dbPin == pin && valid
 }
 
 // VerifyAdminPIN controlla se il PIN fornito corrisponde e se l'utente ha privilegi di admin
@@ -1318,7 +1319,8 @@ func VerifyAdminPIN(employeeID int, pin string) bool {
 	if err != nil {
 		return false // Dipendente non trovato
 	}
-	return dbPin != "" && dbPin == pin && isAdmin == 1
+	_, valid := localPeopleBinding(employeeID)
+	return dbPin != "" && dbPin == pin && isAdmin == 1 && valid
 }
 
 // IsEmployeeAdmin verifica se un dipendente ha privilegi di admin
