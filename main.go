@@ -14,34 +14,28 @@ import (
 	"time"
 )
 
-// Nessuna API Key statica - rimosso segreto hardcoded
-
-// ClockData è la struttura della request in arrivo dal frontend (Web/Browser)
 type ClockData struct {
 	EmployeeID int      `json:"employeeId"`
-	PIN        string   `json:"pin,omitempty"` // Aggiunto per autenticazione
-	Action     string   `json:"action"`        // "in" o "out"
+	PIN        string   `json:"pin,omitempty"`
+	Action     string   `json:"action"`
 	Latitude   *float64 `json:"latitude"`
 	Longitude  *float64 `json:"longitude"`
 }
 
-// ManualClockData è la struttura per l'inserimento manuale da admin
 type ManualClockData struct {
 	AdminID    int    `json:"adminId"`
 	EmployeeID int    `json:"employeeId"`
 	PersonKey  string `json:"personKey,omitempty"`
-	Date       string `json:"date"` // YYYY-MM-DD
-	Time       string `json:"time"` // HH:MM
+	Date       string `json:"date"`
+	Time       string `json:"time"`
 	Action     string `json:"action"`
 }
 
-// LoginData è la struttura per la richiesta di Login (Web)
 type LoginData struct {
 	EmployeeID int    `json:"employeeId"`
 	PIN        string `json:"pin"`
 }
 
-// SystemLoginData è la struttura per la richiesta di Login di Sistema
 type SystemLoginData struct {
 	Username string `json:"username"`
 	Password string `json:"password"`
@@ -89,7 +83,6 @@ type AdminUIConfig struct {
 	SyntheticAbsenceLookbackDays int `json:"synthetic_absence_lookback_days"`
 }
 
-// Device info for synchronization
 type AnvizDevice struct {
 	IP string
 	ID uint32
@@ -283,7 +276,6 @@ func parseAttendanceModeOverride(raw string) (*byte, error) {
 	return &mode, nil
 }
 
-// handleSyncNow triggers a manual synchronization with all configured Anviz devices
 func handleSyncNow(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -306,7 +298,6 @@ func handleSyncNow(w http.ResponseWriter, r *http.Request) {
 
 	switch scopeRaw {
 	case "", "full", "all":
-		// defaults already set
 	case "staff", "staff-only":
 		scopeLabel = "staff"
 		syncStaff = true
@@ -463,7 +454,6 @@ func handleSyncStatus(w http.ResponseWriter, r *http.Request) {
 	_ = json.NewEncoder(w).Encode(response)
 }
 
-// handleClock gestire le TIMBRATURE via Web (Frontend)
 func handleClock(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -482,7 +472,6 @@ func handleClock(w http.ResponseWriter, r *http.Request) {
 	}
 	data.EmployeeID = employeeID
 
-	// Per le timbrature da web, mappiamo "in"->0, "out"->1
 	statusCode := 0
 	if data.Action == "out" {
 		statusCode = 1
@@ -507,7 +496,6 @@ func handleClock(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// handleAttendances espone i dati salvati (web e device) per il gestionale esterno
 func handleAttendances(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -518,7 +506,6 @@ func handleAttendances(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Parametri di filtro opzionali dal Gestionale Esterno o Admin Dashboard
 	start := r.URL.Query().Get("start_date")
 	end := r.URL.Query().Get("end_date")
 	empID := r.URL.Query().Get("employee_id")
@@ -531,7 +518,6 @@ func handleAttendances(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Evita nil reference convertendo l'array in lista vuota se è nil
 	if records == nil {
 		records = []Record{}
 	}
@@ -540,7 +526,6 @@ func handleAttendances(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(records)
 }
 
-// handleLogin gestisce l'autenticazione dal frontend
 func handleLogin(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	if r.Method != http.MethodPost {
@@ -574,7 +559,6 @@ func handleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// handleAdminLogin gestisce l'autenticazione per l'area admin
 func handleAdminLogin(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	if r.Method != http.MethodPost {
@@ -597,7 +581,6 @@ func handleAdminLogin(w http.ResponseWriter, r *http.Request) {
 		}
 
 		name := GetEmployeeName(data.EmployeeID)
-		// Ritorna esito positivo
 		json.NewEncoder(w).Encode(map[string]interface{}{
 			"success": true,
 			"name":    name,
@@ -607,7 +590,6 @@ func handleAdminLogin(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// handleSystemLogin gestisce l'autenticazione per l'amministratore di sistema
 func handleSystemLogin(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	if r.Method != http.MethodPost {
@@ -648,7 +630,6 @@ func handleSystemLogin(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// handleSystemChangePassword permette al Super Admin di cambiare la propria password
 func handleSystemChangePassword(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	if r.Method != http.MethodPost {
@@ -688,7 +669,6 @@ func handleSystemChangePassword(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// handleSystemEmployees restituisce tutti i dipendenti con lo stato admin (solo Super Admin)
 func handleSystemEmployees(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -729,7 +709,6 @@ func handleSystemEmployees(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(employees)
 }
 
-// handleSystemToggleAdmin abilita/disabilita i privilegi di admin per un dipendente (solo Super Admin)
 func handleSystemToggleAdmin(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -922,7 +901,6 @@ func handleSystemBootstrapStatus(w http.ResponseWriter, r *http.Request) {
 	_ = json.NewEncoder(w).Encode(status)
 }
 
-// handleEmployees restituisce la lista di tutti i dipendenti (per i filtri dell'admin)
 func handleEmployees(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -964,7 +942,6 @@ func handleAdminUIConfig(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// handleEmployeeAttendances legge lo storico presenze per un solo dipendente (Dashboard Web)
 func handleEmployeeAttendances(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 
@@ -974,7 +951,7 @@ func handleEmployeeAttendances(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	limit := 10 // Paginazione base
+	limit := 10
 	records, err := GetEmployeeRecords(empID, limit)
 	if err != nil {
 		http.Error(w, "Errore lettura records", http.StatusInternalServerError)
@@ -984,7 +961,6 @@ func handleEmployeeAttendances(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(records)
 }
 
-// handleEmployeeMonthlyAttendances restituisce tutti i record di un dipendente per un dato mese
 func handleEmployeeMonthlyAttendances(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 
@@ -994,9 +970,8 @@ func handleEmployeeMonthlyAttendances(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	monthParam := r.URL.Query().Get("month") // formato: "2026-02"
+	monthParam := r.URL.Query().Get("month")
 	if monthParam == "" {
-		// Default al mese corrente
 		now := time.Now()
 		monthParam = now.Format("2006-01")
 	}
@@ -1020,7 +995,6 @@ func handleEmployeeMonthlyAttendances(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(records)
 }
 
-// handleEmployeeRangeAttendances restituisce tutti i record di un dipendente in un range di date
 func handleEmployeeRangeAttendances(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 
@@ -1051,7 +1025,6 @@ func handleEmployeeRangeAttendances(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(records)
 }
 
-// handlePendingValidations restituisce le richieste di validazione pendenti (o tutte se status non specificato)
 func handlePendingValidations(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -1062,7 +1035,7 @@ func handlePendingValidations(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	status := r.URL.Query().Get("status") // "pending", "approved", "rejected", o vuoto per tutte
+	status := r.URL.Query().Get("status")
 	validations, err := GetPendingValidations(status)
 	if err != nil {
 		log.Printf("Errore lettura validazioni: %v", err)
@@ -1078,13 +1051,11 @@ func handlePendingValidations(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(validations)
 }
 
-// ValidationAction è la struttura per approvare/rifiutare una validazione
 type ValidationAction struct {
 	ID      int `json:"id"`
 	AdminID int `json:"adminId"`
 }
 
-// handleApproveValidation approva una richiesta di validazione
 func handleApproveValidation(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -1112,7 +1083,6 @@ func handleApproveValidation(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(map[string]string{"status": "approved", "message": "Marcatura approvata e registrata"})
 }
 
-// handleRejectValidation rifiuta una richiesta di validazione
 func handleRejectValidation(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -1140,7 +1110,6 @@ func handleRejectValidation(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(map[string]string{"status": "rejected", "message": "Marcatura rifiutata"})
 }
 
-// handleAdminManualClock gestisce l'inserimento manuale di una marcatura da parte dell'admin
 func handleAdminManualClock(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -1160,7 +1129,6 @@ func handleAdminManualClock(w http.ResponseWriter, r *http.Request) {
 
 	log.Printf("MANUAL CLOCK REQ: %+v", data)
 
-	// Parse date and time
 	dateTimeStr := fmt.Sprintf("%s %s:00", data.Date, data.Time)
 	timestamp, err := time.ParseInLocation("2006-01-02 15:04:05", dateTimeStr, time.Local)
 	if err != nil {
@@ -1190,7 +1158,6 @@ func handleAdminManualClock(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Controllo duplicato dal dispositivo terminale
 	if GetRecordHasDeviceEquivalent(data.EmployeeID, timestamp, data.Action) {
 		log.Printf("MANUAL CLOCK BLOCKED: Dipendente %d ha già una marcatura dispositivo equivalente a %s", data.EmployeeID, timestamp.Format(time.RFC3339))
 		http.Error(w, "Esiste già una marcatura proveniente dal dispositivo per questa azione nella data indicata", http.StatusBadRequest)
@@ -1231,7 +1198,6 @@ func handleAdminManualClock(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// EditManualClockData struttura per aggiornare una marcatura esistente
 type EditManualClockData struct {
 	AdminID int    `json:"adminId"`
 	ID      int    `json:"id"`
@@ -1240,7 +1206,6 @@ type EditManualClockData struct {
 	Action  string `json:"action"`
 }
 
-// handleEditAdminManualClock modifica una marcatura ESCLUSIVAMENTE manual_web
 func handleEditAdminManualClock(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPut {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -1273,7 +1238,6 @@ func handleEditAdminManualClock(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Parse date and time
 	dateTimeStr := fmt.Sprintf("%s %s:00", data.Date, data.Time)
 	timestamp, err := time.ParseInLocation("2006-01-02 15:04:05", dateTimeStr, time.Local)
 	if err != nil {
@@ -1287,9 +1251,6 @@ func handleEditAdminManualClock(w http.ResponseWriter, r *http.Request) {
 		statusCode = 1
 	}
 
-	// Controllo duplicato dal dispositivo terminale (per il giorno impostato)
-	// Essendo un edit, se il record fosse manual_web non c'è rischio di collisione con se stesso,
-	// ma la GetRecordHasDeviceEquivalent verifica i log con source = 'device' e questo va bene.
 	if GetRecordHasDeviceEquivalent(record.EmployeeID, timestamp, data.Action) {
 		log.Printf("EDIT MANUAL CLOCK BLOCKED: Dipendente %d ha già una marcatura dispositivo equivalente a %s", record.EmployeeID, timestamp.Format(time.RFC3339))
 		http.Error(w, "Esiste già una marcatura proveniente dal dispositivo per questa azione nella data indicata", http.StatusBadRequest)
@@ -1311,7 +1272,6 @@ func handleEditAdminManualClock(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// handleCustomHolidays gestisce le festività aziendali personalizzate (GET, POST, DELETE)
 func handleCustomHolidays(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 
@@ -1335,7 +1295,7 @@ func handleCustomHolidays(w http.ResponseWriter, r *http.Request) {
 
 		var data struct {
 			AdminID     int    `json:"adminId"`
-			Date        string `json:"date"` // YYYY-MM-DD
+			Date        string `json:"date"`
 			Description string `json:"description"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&data); err != nil {
@@ -1378,7 +1338,6 @@ func handleCustomHolidays(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// handleAdminBackup esegue un backup manuale del database (solo admin)
 func handleAdminBackup(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -1404,7 +1363,6 @@ func handleAdminBackup(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// handleAdminBackupList restituisce la lista dei backup disponibili
 func handleAdminBackupList(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -1430,7 +1388,6 @@ func handleAdminBackupList(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(backups)
 }
 
-// handleAdminBackupDownload permette di scaricare un file di backup specifico
 func handleAdminBackupDownload(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -1447,7 +1404,6 @@ func handleAdminBackupDownload(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Sicurezza: previeni path traversal
 	cleanName := filepath.Base(filename)
 	if cleanName != filename || cleanName == "." || cleanName == ".." {
 		http.Error(w, "Nome file non valido", http.StatusBadRequest)
@@ -1457,7 +1413,6 @@ func handleAdminBackupDownload(w http.ResponseWriter, r *http.Request) {
 	config := getBackupConfig()
 	backupPath := filepath.Join(config.BackupDir, cleanName)
 
-	// Verifica che il file esista
 	if _, err := os.Stat(backupPath); os.IsNotExist(err) {
 		http.Error(w, "Backup non trovato", http.StatusNotFound)
 		return
@@ -1471,13 +1426,11 @@ func handleAdminBackupDownload(w http.ResponseWriter, r *http.Request) {
 func main() {
 	log.Println("Avvio Time & Attendance Microservice...")
 
-	// 1. Inizializzazione Database
 	InitDB()
 	if err := initOIDC(); err != nil {
 		log.Fatalf("Configurazione accesso aziendale non valida: %v", err)
 	}
 
-	// 1b. Carica la configurazione device della sede dal runtime locale
 	initAnvizDeviceConfig()
 	if err := initPeopleOnboarding(); err != nil {
 		log.Fatalf("Configurazione gestione persone non valida: %v", err)
@@ -1488,11 +1441,8 @@ func main() {
 	}
 	initDeviceHealthMonitor(configuredAnvizDevices(), activeAnvizDevices())
 
-	// 2. Avvia il sistema di backup periodico del database
 	StartBackupScheduler()
 
-	// 3. Avvia Goroutine lavoratore in background per Anviz (uno per ogni IP)
-	// NOTA: il DeviceID tipicamente di default è 1.	// Avvia i worker TCP per ciascun orologio fisico in Goroutine con DeviceID corretto
 	syncEnabled := anvizSyncEnabled()
 
 	if syncEnabled {
@@ -1507,7 +1457,7 @@ func main() {
 		log.Println("Anviz background sync disabilitato da ANVIZ_SYNC_ENABLED")
 	}
 
-	// 4. Registrazione API Endpoints
+	http.Handle("/vendor/", vendorAssetsHandler())
 	http.Handle("/api/integration/v1/", integrationHandler)
 	http.HandleFunc("/api/system/people-onboarding/", handlePeopleOnboarding)
 	http.HandleFunc("/people-admin", func(w http.ResponseWriter, r *http.Request) { http.ServeFile(w, r, "people_admin.html") })
@@ -1555,17 +1505,14 @@ func main() {
 	http.HandleFunc("/api/system/device-healthcheck", handleSystemDeviceHealthCheck)
 	http.HandleFunc("/api/system/bootstrap-status", handleSystemBootstrapStatus)
 
-	// Servire dashboard admin
 	http.HandleFunc("/admin", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "admin.html")
 	})
 
-	// Servire dashboard system admin
 	http.HandleFunc("/system-admin", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "system_admin.html")
 	})
 
-	// Servire i file CSS
 	http.HandleFunc("/admin.css", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "admin.css")
 	})
@@ -1576,7 +1523,6 @@ func main() {
 		http.ServeFile(w, r, "system_admin.css")
 	})
 
-	// Servire il frontend index.html
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "index.html")
 	})

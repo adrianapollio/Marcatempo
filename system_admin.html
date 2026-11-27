@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>System Administrator Dashboard</title>
-    <!-- Modern Tech Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
@@ -280,7 +279,6 @@
                                 <tbody id="adminListBody"></tbody>
                             </table>
                         </div>
-                        <!-- Pagination (DataGrid Style) -->
                         <div class="pagination">
                             <div class="page-size-selector">
                                 <label>Record per pagina:</label>
@@ -385,7 +383,6 @@
         </div>
     </div>
 
-    <!-- Custom Modal -->
     <div id="confirmModal" class="modal-overlay">
         <div class="modal-content">
             <div id="confirmModalTitle" class="modal-title">Conferma</div>
@@ -398,7 +395,6 @@
         </div>
     </div>
 
-    <!-- Row Detail Modal -->
     <div id="diagnosticRowModal" class="modal-overlay">
         <div class="modal-content daily-detail-modal diagnostic-modal-content">
             <button class="daily-detail-close diagnostic-modal-close" onclick="closeDiagnosticRowModal()">
@@ -436,7 +432,6 @@
         </div>
     </div>
 
-    <!-- Toast Container -->
     <div id="toastContainer" class="toast-container"></div>
 
     <script>
@@ -890,7 +885,6 @@
                 if (recentRaw.length === 0) {
                     body.innerHTML = '<tr><td colspan="8" class="table-placeholder">Nessun raw record disponibile</td></tr>';
                 } else {
-                    // Raggruppamento per evento fisico (key: device + employee + timestamp_raw)
                     const grouped = {};
                     recentRaw.forEach(row => {
                         const key = `${row.device_id}_${row.employee_id}_${row.raw_device_timestamp}`;
@@ -910,7 +904,6 @@
                             };
                         }
 
-                        // Distinguiamo tra azione grezza e risolta
                         const rawActions = ['in_out', 'pausa', 'i_break', 'f_break', 'u_trasf', 'r_trasf'];
                         const finalActions = ['In', 'Out', 'I_pausa', 'F_pausa'];
 
@@ -922,7 +915,6 @@
                             grouped[key].raw_status = row.status_code;
                         }
 
-                        // Teniamo il timestamp di import più recente
                         if (new Date(row.imported_at) > new Date(grouped[key].imported_at)) {
                             grouped[key].imported_at = row.imported_at;
                         }
@@ -983,7 +975,6 @@
 
             logsContainer.prepend(logEntry);
 
-            // Keep only last 20 logs
             if (logsContainer.children.length > 20) {
                 logsContainer.removeChild(logsContainer.lastChild);
             }
@@ -991,7 +982,6 @@
 
         async function updateSystemStats() {
             try {
-                // 1. Get last sync time from attendances
                 const resAtt = await fetch('/api/attendances?limit=50');
                 if (resAtt.ok) {
                     const records = await resAtt.json();
@@ -1004,7 +994,6 @@
                     addSystemLog(`Database check: ${totalRecords} records found in current batch.`, 'db');
                 }
 
-                // 2. Get last backup
                 const resBack = await fetch('/api/admin/backups');
                 if (resBack.ok) {
                     const backups = await resBack.json();
@@ -1015,7 +1004,6 @@
                     }
                 }
 
-                // 3. Get pending validations
                 const resVal = await fetch('/api/admin/pending-validations');
                 if (resVal.ok) {
                     const validations = await resVal.json();
@@ -1042,7 +1030,6 @@
             loadDeviceDiagnostics();
             updateSystemStats();
 
-            // Start uptime ticker
             const startStr = localStorage.getItem('serverStartTime') || new Date().toISOString();
             if (!localStorage.getItem('serverStartTime')) localStorage.setItem('serverStartTime', startStr);
 
@@ -1056,7 +1043,6 @@
                 document.getElementById('serverUptime').textContent = `${h}h ${m}m ${s}s`;
             }, 1000);
 
-            // Periodically refresh stats
             setInterval(updateSystemStats, 60000);
             setInterval(() => loadDeviceDiagnostics({ silent: true }), 60000);
         }
@@ -1173,7 +1159,6 @@
                     </li>
                 `).join('');
 
-                // Update first card with total size
                 if (backups[0]) document.getElementById('dbSize').textContent = formatSize(backups[0].size);
 
             } catch (e) {
@@ -1258,7 +1243,6 @@
                 </tr>
             `).join('');
 
-            // Update pagination UI
             document.getElementById('pageInfo').textContent = `Pagina ${currentPage} di ${totalPages}`;
             document.getElementById('prevPage').disabled = currentPage === 1;
             document.getElementById('nextPage').disabled = currentPage === totalPages;
@@ -1359,7 +1343,6 @@
             );
         }
 
-        // --- Custom Component Logic ---
 
         function showToast(message, type = 'info') {
             const container = document.getElementById('toastContainer');

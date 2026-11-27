@@ -1,7 +1,7 @@
 # Deploy, backup e ripristino
 
-Aggiornato al **12 novembre 2026**. Procedura comune alle istanze esistenti
-e al candidato centrale. Fusione e passaggio definitivo seguono la
+Procedura comune alle istanze esistenti e al candidato centrale.
+Fusione e passaggio definitivo seguono la
 [roadmap](ARCHITETTURA_E_ROADMAP.md); creare un DB vuoto non unifica le sedi.
 I comandi di questa guida sono per la shell Linux del server.
 
@@ -164,3 +164,47 @@ con l'ambito corretto prima di riaprire l'export; vedere la guida API.
 Riconciliare nuove scritture web e decisioni prima di tornare a uno snapshot
 precedente. Il rollback del solo binario compatibile non richiede di
 eliminare schemi additivi, ricevute o audit.
+
+## Manutenzione di sicurezza e host Alpine
+
+Operare su una sede alla volta: inventario, backup verificato con copia
+esterna, sostituzione delle immagini e collaudo; successivamente aggiornare
+l'host e verificare nuovamente dopo il riavvio. Wazuh è un intervento separato
+e rimandato. Il preflight di sola lettura è disponibile con:
+
+```sh
+sh scripts/maintenance_inventory.sh
+```
+
+Raccoglie release, architettura, kernel, spazio, versione Docker, container
+e mount, senza stampare le variabili d'ambiente. Aggiungere conferma
+dell'accesso alla console dell'hypervisor/server e la destinazione esterna
+del backup. Verificare anche se Alpine è su disco o diskless.
+
+Il backup completo deve includere progetto, Compose/overlay, `.env`,
+certificati, dati effettivamente montati (anche fuori dal checkout o in
+volumi Docker), DB/WAL/SHM, backup, import e altri file di runtime. Conservare
+gli ID delle immagini precedenti ed esportarle prima del fermo, per ridurre
+la durata della manutenzione. Registrare nomi, mount e rete dei container.
+Salvare configurazioni e segreti con permessi riservati.
+
+Fermare proxy e tutti gli scrittori durante la copia del dataset coerente,
+oppure usare il backup SQLite descritto sopra. Verificare hash, estrazione
+e DB su copia isolata. Per l'host serve un backup completo e ripristinabile
+della VM/disco, oltre a configurazioni e pacchetti: una cartella sullo stesso
+disco o uno snapshot temporaneo senza copia esterna non lo sostituisce.
+Riavviare soltanto i servizi che erano attivi prima del backup.
+
+La release applicativa deve usare tag nuovi, mantenendo i file base/overlay
+e il runtime effettivi. Entrambi i Compose accettano `MARCATEMPO_IMAGE` e
+`MARCATEMPO_NGINX_IMAGE`; non sovrascrivere il tag di una vecchia release.
+Il proxy host usa `nginx.host.conf`, quello ordinario `nginx.conf`. Verificare
+anche l'avvio di `marcatempo_app`: `up --no-deps nginx` agisce solo sul proxy.
+Collaudare login, presenze, storico badge, PDF, backup e acquisizione.
+
+Scegliere la sequenza di upgrade Alpine dopo aver letto la release iniziale
+e le note di ciascun passaggio. Verificare tutti i container dell'host e la
+compatibilità di Docker, containerd/runc e kernel; preparare il recupero da
+console prima del reboot. Il downgrade dei repository non è un rollback:
+usare il backup verificato. Dopo nuove scritture, un ripristino dello snapshot
+richiede di riconciliare le presenze e gli altri dati.

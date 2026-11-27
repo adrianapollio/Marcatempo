@@ -261,8 +261,6 @@ func (s *Service) Apply(ctx context.Context, c Command, actor string) (Result, e
 		return result, err
 	}
 	defer tx.Rollback()
-	// Acquire the SQLite writer reservation before reading the preview state.
-	// This also serializes requests from other processes using the same file.
 	if _, err = tx.ExecContext(ctx, "UPDATE people_onboarding_metadata SET schema_version=schema_version WHERE id=1"); err != nil {
 		return result, err
 	}

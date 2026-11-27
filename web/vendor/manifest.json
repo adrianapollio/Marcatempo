@@ -1,0 +1,67 @@
+{
+  "packages": [
+    {
+      "name": "jspdf",
+      "version": "4.2.1",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/jspdf/-/jspdf-4.2.1.tgz",
+      "integrity": "sha512-YyAXyvnmjTbR4bHQRLzex3CuINCDlQnBqoSYyjJwTP2x9jDLuKDzy7aKUl0hgx3uhcl7xzg32agn5vlie6HIlQ==",
+      "files": [
+        {
+          "path": "jspdf-4.2.1/jspdf.umd.min.js",
+          "sha256": "e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54"
+        },
+        {
+          "path": "jspdf-4.2.1/LICENSE",
+          "sha256": "dc388ec35ff463288cdde3588a36fd4ed12a45deff053243b37309acc9ef583b"
+        }
+      ]
+    },
+    {
+      "name": "jspdf-autotable",
+      "version": "5.0.9",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/jspdf-autotable/-/jspdf-autotable-5.0.9.tgz",
+      "integrity": "sha512-wIOG2ggjG6Y7qvqjgFACZZeu+oHxoxrhwCn1lTMxjPhojLVVvu2U2yS2srVCYl0CXe6pqiG/jQMIIS0CFn1ssw==",
+      "files": [
+        {
+          "path": "jspdf-autotable-5.0.9/jspdf.plugin.autotable.min.js",
+          "sha256": "83dd8e5ae29436bd3d3ef4f4a915125b3951264994c25de0359d3fbd105abe15"
+        },
+        {
+          "path": "jspdf-autotable-5.0.9/LICENSE.txt",
+          "sha256": "99a374e0385cf714d2faae5f6e02ec79217c6bcecec39bdb9e102091471b960a"
+        }
+      ]
+    },
+    {
+      "name": "flatpickr",
+      "version": "4.6.13",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/flatpickr/-/flatpickr-4.6.13.tgz",
+      "integrity": "sha512-97PMG/aywoYpB4IvbvUJi0RQi8vearvU0oov1WW3k0WZPBMrTQVqekSX5CjSG/M4Q3i6A/0FKXC7RyAoAUUSPw==",
+      "files": [
+        {
+          "path": "flatpickr-4.6.13/flatpickr.min.js",
+          "sha256": "1eeab1cb779471a0b0aaa93dd91c2eb1aa537d696f01ab05ea9dabc55e8525a1"
+        },
+        {
+          "path": "flatpickr-4.6.13/flatpickr.min.css",
+          "sha256": "1b34a42552c96f10e4dfaaa4a367276b03868aacff63c1ac42ffe331352bc754"
+        },
+        {
+          "path": "flatpickr-4.6.13/it.js",
+          "sha256": "81a595a9f9082bab542e85364f5298ae0cdbbadc64d97bd0d2b5634d646dfe61"
+        },
+        {
+          "path": "flatpickr-4.6.13/airbnb.css",
+          "sha256": "2e667bc2789c175181a4a37186139446bb535d797bbe08e536d17255c8d9b079"
+        },
+        {
+          "path": "flatpickr-4.6.13/LICENSE.md",
+          "sha256": "5fd57afc3905651175947ae44818e91ffcf5b605e4c88fac42d9700243bd9095"
+        }
+      ]
+    }
+  ]
+}

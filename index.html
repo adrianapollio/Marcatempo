@@ -5,11 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portale Dipendenti</title>
-    <!-- Modern Tech Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <!-- Flatpickr CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/airbnb.css">
+    <link rel="stylesheet" href="/vendor/flatpickr-4.6.13/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="/vendor/flatpickr-4.6.13/airbnb.css">
     <link rel="stylesheet" href="index.css">
 </head>
 
@@ -67,7 +65,6 @@
         </div>
 
         <div class="content">
-            <!-- LOGIN SCREEN -->
             <div id="loginScreen" class="active-screen">
                 <div class="content-inner login-card">
                     <div class="login-icon-wrap">
@@ -117,7 +114,6 @@
                 </div>
             </div>
 
-            <!-- DASHBOARD SCREEN -->
             <div id="dashboardScreen">
                 <div class="welcome">
                     <h3 id="welcomeName">Bentornato!</h3>
@@ -174,7 +170,6 @@
 
                 <p id="clockStatus"></p>
 
-                <!-- Monthly attendance section -->
                 <div class="section-title">Registro Presenze Mensile</div>
 
                 <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 25px;">
@@ -233,7 +228,6 @@
                     </table>
                 </div>
 
-                <!-- Monthly summary -->
                 <div class="monthly-summary" id="monthlySummary">
                     <div class="summary-card">
                         <div class="label">Ore Lavorate</div>
@@ -270,13 +264,11 @@
         </div>
     </div>
 
-    <!-- Flatpickr JS -->
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://npmcdn.com/flatpickr/dist/l10n/it.js"></script>
+    <script src="/vendor/flatpickr-4.6.13/flatpickr.min.js"></script>
+    <script src="/vendor/flatpickr-4.6.13/it.js"></script>
 
-    <!-- jsPDF e AutoTable -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="/vendor/jspdf-4.2.1/jspdf.umd.min.js"></script>
+    <script src="/vendor/jspdf-autotable-5.0.9/jspdf.plugin.autotable.min.js"></script>
 
     <script>
         console.log("--- [DEBUG] PAGE LOAD: PORTALE DIPENDENTI ---");
@@ -285,17 +277,16 @@
         let currentName = localStorage.getItem('empName');
         let isAdmin = localStorage.getItem('isAdmin') === 'true';
 
-        // Current month for the table view
         let viewYear = new Date().getFullYear();
-        let viewMonth = new Date().getMonth(); // 0-indexed
+        let viewMonth = new Date().getMonth();
 
         let flatpickrInstance = null;
         let customRangeStart = null;
         let customRangeEnd = null;
 
-        let globalEmployeeRecords = []; // For PDF/CSV export
-        let rawAttendanceRecords = []; // To store raw data for sorting/rendering
-        let currentSortOrder = 'asc'; // Default asc
+        let globalEmployeeRecords = [];
+        let rawAttendanceRecords = [];
+        let currentSortOrder = 'asc';
         let mobileAttendanceDetailRows = [];
 
         const MONTH_NAMES = [
@@ -334,7 +325,6 @@
             if (action.startsWith('r_trasf') || action.startsWith('r_trasfer') || action.startsWith('r_transfer')) return 'ritorno_trasferta';
             return action;
         }
-        // --- Flatpickr ---
         function initFlatpickr() {
             const pickerInput = document.getElementById('hiddenMonthPicker');
             const calendarBtn = document.getElementById('calendarPickerBtn');
@@ -344,7 +334,6 @@
                 return;
             }
 
-            // Inizializza flatpickr input (nascosto)
             flatpickrInstance = flatpickr(pickerInput, {
                 locale: "it",
                 mode: "range",
@@ -374,32 +363,12 @@
                 }
             });
 
-            // Apri flatpickr quando si clicca il bottone del calendario
             calendarBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 flatpickrInstance.open();
             });
         }
 
-        // --- Theme ---
-        function toggleTheme() {
-            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
-            localStorage.setItem('theme', currentTheme);
-            applyTheme(currentTheme);
-        }
-
-        function applyTheme(theme) {
-            const checkbox = document.getElementById('themeCheckbox');
-            if (theme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                if (checkbox) checkbox.checked = true;
-            } else {
-                document.documentElement.removeAttribute('data-theme');
-                if (checkbox) checkbox.checked = false;
-            }
-        }
-
-        // --- Password toggle ---
         function togglePassword() {
             const input = document.getElementById('loginPin');
             const eyeOpen = document.getElementById('eyeIcon');
@@ -416,7 +385,6 @@
             }
         }
 
-        // --- Screen navigation ---
         function showLogin() {
             document.getElementById('dashboardScreen').classList.remove('active-screen');
             document.getElementById('headerActions').style.display = 'none';
@@ -434,18 +402,16 @@
             document.getElementById('headerActions').style.display = 'flex';
             document.getElementById('welcomeName').textContent = currentName ? "Ciao, " + currentName : "Bentornato!";
             document.getElementById('clockStatus').textContent = "";
-            // Mostra bottone admin nell'header solo se l'utente è admin
             const adminHeaderBtn = document.getElementById('adminHeaderBtn');
             if (adminHeaderBtn) adminHeaderBtn.style.display = isAdmin ? '' : 'none';
 
             const hamburger = document.querySelector('.hamburger-btn');
-            if (hamburger) hamburger.style.display = ''; // Let CSS media query handle it
+            if (hamburger) hamburger.style.display = '';
 
             updateMonthLabel();
             loadMonthlyAttendances();
         }
 
-        // --- Login ---
         async function configureCompanyLogin() {
             try {
                 const response = await fetch('/api/auth/config', { cache: 'no-store' });
@@ -547,7 +513,6 @@
             window.location.href = '/admin';
         }
 
-        // --- Clock action ---
         async function clock(action) {
             const statusEl = document.getElementById('clockStatus');
             statusEl.textContent = 'Rilevamento GPS...';
@@ -623,7 +588,6 @@
             }
         }
 
-        // --- Month navigation ---
         function changeMonth(delta) {
             customRangeStart = null;
             customRangeEnd = null;
@@ -649,7 +613,6 @@
             }
         }
 
-        // --- Load & render monthly attendance table ---
         async function loadMonthlyAttendances() {
             const tbody = document.getElementById('attendanceBody');
             tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#999; padding:20px;">Caricamento...</td></tr>';
@@ -674,14 +637,13 @@
 
                 if (res.status === 401) { logout(); return; }
 
-                rawAttendanceRecords = await res.json(); // Store raw records
-                renderAttendanceTable(); // Render with current sort order
+                rawAttendanceRecords = await res.json();
+                renderAttendanceTable();
             } catch (e) {
                 tbody.innerHTML = '<tr><td colspan="9" style="color:var(--danger); text-align:center;">Errore caricamento dati</td></tr>';
             }
         }
 
-        // Utility: local date key (evita toISOString che converte in UTC sballando le date)
         function toggleDateSort() {
             currentSortOrder = (currentSortOrder === 'asc') ? 'desc' : 'asc';
             document.getElementById('sortArrow').textContent = currentSortOrder === 'asc' ? '↓' : '↑';
@@ -773,7 +735,6 @@
             let primaryStart = null;
             let primaryReturn = null;
 
-            // Prefer the first coherent U_trasf -> R_trasf pair in chronological order.
             for (const startRec of travelStarts) {
                 const matchingReturn = travelReturns.find(rec => rec.tsMs > startRec.tsMs);
                 if (matchingReturn) {
@@ -786,14 +747,12 @@
             if (!primaryStart && !primaryReturn && travelStarts.length > 0) {
                 primaryStart = travelStarts[0];
             } else if (!primaryStart && !primaryReturn && travelReturns.length > 0) {
-                // Fallback only when no coherent pair exists at all.
                 primaryReturn = travelReturns[0];
             }
 
             dayData.inizio_trasferta = primaryStart ? primaryStart.timeStr : null;
             dayData.ritorno_trasferta = primaryReturn ? primaryReturn.timeStr : null;
 
-            // Keep only one coherent travel pair in columns, move all other travel marks to tooltip extras.
             dayData.extraMarks = (dayData.extraMarks || []).filter(em => !isTravelAction(em.action));
             travelRecords.forEach(rec => {
                 const isPrimaryStart = primaryStart && rec === primaryStart;
@@ -820,14 +779,11 @@
             mobileAttendanceDetailRows = [];
             closeIndexDetailModal();
 
-            // Update sort arrow
             const sortArrow = document.getElementById('sortArrow');
             if (sortArrow) sortArrow.textContent = currentSortOrder === 'asc' ? '↓' : '↑';
 
-            // 1. Group records by date without frontend dedup heuristics.
             const dailyMap = {};
 
-            // Prima passata: organizziamo i record in rawRecords per ogni giorno
             records.forEach(r => {
                 const dateObj = new Date(r.timestamp);
                 const dateKey = toLocalDateKey(dateObj);
@@ -848,7 +804,6 @@
                 });
             });
 
-            // Seconda passata: assegnazione conservativa delle marcature.
             Object.values(dailyMap).forEach(dayData => {
                 if (dayData.rawRecords.length === 0) return;
 
@@ -859,7 +814,6 @@
             });
 
 
-            // 2. Determine Date Range
             let startDay, endDay;
             if (customRangeStart && customRangeEnd) {
                 startDay = new Date(customRangeStart);
@@ -870,7 +824,6 @@
                 endDay = new Date(viewYear, viewMonth + 1, 0);
             }
 
-            // 3. Collect and Sort Dates
             const datesInRange = [];
             let current = new Date(startDay);
             while (current <= endDay) {
@@ -884,7 +837,6 @@
                 datesInRange.sort((a, b) => a.getTime() - b.getTime());
             }
 
-            // 4. Generate HTML
             let totalWorkedMinutes = 0;
             let html = '';
             globalEmployeeRecords = [];
@@ -909,7 +861,6 @@
                 let dailyMinutes = 0;
                 let balanceDisplay = '—';
 
-                // Calculation:
                 const t = (timeStr) => timeStr ? timeToMinutes(timeStr) : null;
                 const e = t(dayData.entrata);
                 const iP = t(dayData.inizio_pausa);
@@ -930,13 +881,10 @@
                 const isToday = dateKey === todayStr;
                 const nowMins = today.getHours() * 60 + today.getMinutes();
 
-                // Real-time sync only for open trasferte on current day
                 if (iT !== null && rT === null && isToday) { rT = nowMins; }
 
-                // Collect all valid working intervals
                 let intervals = [];
 
-                // Segment 1: Office morning (from Entrata to first logical stop)
                 if (e !== null) {
                     const morningStops = [officeExit, iT];
                     if (hasCompletePause) morningStops.push(iP);
@@ -944,25 +892,21 @@
                     if (limit) intervals.push([e, limit]);
                 }
 
-                // Segment 2: Office afternoon (from Fine Pausa to next logical stop)
                 if (hasCompletePause) {
                     let limit = [officeExit, iT].filter(x => x !== null && x > fP).sort((a, b) => a - b)[0];
                     if (limit) intervals.push([fP, limit]);
                 }
 
-                // Segment 3: Trasferta (Travel duration)
                 if (iT !== null && rT !== null && rT > iT) {
                     intervals.push([iT, rT]);
                 }
 
-                // Segment 4: Office post-travel (from Ritorno to Uscita)
                 if (rT !== null && officeExit !== null && officeExit > rT) {
                     intervals.push([rT, officeExit]);
                 }
 
                 let workedMins = 0;
                 if (intervals.length > 0) {
-                    // Merge overlapping intervals to avoid double counting
                     intervals.sort((a, b) => a[0] - b[0]);
                     let merged = [intervals[0]];
                     for (let i = 1; i < intervals.length; i++) {
@@ -977,28 +921,23 @@
                     workedMins = merged.reduce((acc, interval) => acc + (interval[1] - interval[0]), 0);
                 }
 
-                // Deduct pause only when the pause is not fully represented by the intervals
                 let pauseDeducted = 0;
                 if (hasAnyPauseMarker) {
                     if (hasCompletePause) {
-                        pauseDeducted = 0; // Gia esclusa spezzando gli intervalli tra inizio e fine pausa
+                        pauseDeducted = 0;
                     } else {
-                        pauseDeducted = 60; // Partial pause marker
+                        pauseDeducted = 60;
                     }
                 } else if (workedMins >= 480) {
-                    // Automatic 1h deduction on standard full-day shift when no pause is marked
                     pauseDeducted = 60;
                 }
 
                 workedMins -= pauseDeducted;
 
-                // Fallback for negative limits
                 if (workedMins < 0) workedMins = 0;
 
                 const hasUnclosedDay = (e !== null && officeExit === null) || (iT !== null && rT === null);
                 if (!isToday && hasSingleMissingOfficePunch) {
-                    // With 3 out of 4 office punches, keep the real worked time when it is already
-                    // computable from coherent intervals; otherwise guarantee a standard 8:00 day.
                     workedMins = Math.max(workedMins, 480);
                 } else if (!isToday && hasUnclosedDay) {
                     workedMins = 480;
@@ -1010,7 +949,6 @@
                     return `<span class="hours-warning-icon" title="${escapedTooltip}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>`;
                 };
 
-                // Anomaly detection
                 if (!dayData.entrata && dayData.totalMarkingsCount > 0) {
                     anomalyReasons.push('Entrata mancante');
                 }
@@ -1073,7 +1011,7 @@
                     let theoreticalMins = isHolidayToday ? 0 : 480;
                     
                     if (isTodayLocal && !isFinished) {
-                        theoreticalMins = workedMins; // Nasconde la negatività teorica fittizia per il giorno in corso
+                        theoreticalMins = workedMins;
                     }
                     
                     const diffMins = workedMins - theoreticalMins;
@@ -1169,19 +1107,17 @@
         }
 
         function updateMonthlySummary(workedMinutes, startDay, endDay, isTodayFinished) {
-            // Calculate theoretical hours: 8h per business day (Mon-Fri) excluding holidays
             const today = new Date();
             today.setHours(0, 0, 0, 0);
             let businessDays = 0;
             let current = new Date(startDay);
             while (current <= endDay) {
-                // If it's today, we only count it if it's finished
                 if (current.getTime() === today.getTime()) {
                     if (isTodayFinished) {
                         const dow = current.getDay();
                         if (dow !== 0 && dow !== 6 && !isHoliday(current)) businessDays++;
                     }
-                    break; // Don't go into the future
+                    break;
                 }
                 
                 if (current < today) {
@@ -1208,7 +1144,6 @@
             diffSub.textContent = diffMinutes >= 0 ? 'ore in più' : 'ore in meno';
         }
 
-        // --- Export CSV / PDF ---
         function downloadCSVReport() {
             if (!globalEmployeeRecords || globalEmployeeRecords.length === 0) {
                 showToast("Nessun record da esportare!", "error");
@@ -1310,9 +1245,7 @@
             doc.save(fileName);
         }
 
-        // --- Utility ---
         function timeToMinutes(timeStr) {
-            // "HH:MM" -> total minutes
             const parts = timeStr.split(':');
             return parseInt(parts[0]) * 60 + parseInt(parts[1]);
         }
@@ -1331,23 +1264,21 @@
             const y = date.getFullYear();
             const mmdd = String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
 
-            // Fixed holidays
             const fixedHolidays = [
-                '01-01', // Capodanno
-                '01-06', // Epifania
-                '04-25', // Liberazione
-                '05-01', // Lavoro
-                '06-02', // Repubblica
-                '08-15', // Ferragosto
-                '11-01', // Ognissanti
-                '12-08', // Immacolata
-                '12-25', // Natale
-                '12-26'  // S. Stefano
+                '01-01',
+                '01-06',
+                '04-25',
+                '05-01',
+                '06-02',
+                '08-15',
+                '11-01',
+                '12-08',
+                '12-25',
+                '12-26'
             ];
 
             if (fixedHolidays.includes(mmdd)) return true;
 
-            // Variable holidays (Easter Monday only - Easter is always Sunday)
             const variableHolidays = {
                 2024: ['04-01'],
                 2025: ['04-21'],
@@ -1359,7 +1290,6 @@
             const yyyymmdd = y + '-' + mmdd;
             if (variableHolidays[y] && variableHolidays[y].includes(mmdd)) return true;
 
-            // Check custom holidays
             if (customHolidaysList.some(h => h.date === yyyymmdd)) {
                 return true;
             }
@@ -1417,7 +1347,6 @@
             if (modal) modal.classList.remove('active');
         }
 
-        // --- Toast Notifications ---
         function showToast(message, type = 'info') {
             let container = document.getElementById('toastContainer');
             if (!container) {
@@ -1446,7 +1375,6 @@
 
             container.appendChild(toast);
 
-            // Trigger reflow to enable transition
             toast.offsetHeight;
             toast.classList.add('show');
 
@@ -1456,15 +1384,14 @@
                     if (toast.parentNode) {
                         toast.parentNode.removeChild(toast);
                     }
-                }, 300); // Wait for transition
-            }, 3000); // 3 seconds visible
+                }, 300);
+            }, 3000);
         }
 
-        // --- Initialization ---
         window.addEventListener('DOMContentLoaded', async () => {
-            initFlatpickr(); // Initialize immediately when DOM is ready
+            initFlatpickr();
 
-            await fetchCustomHolidays(); // Load custom holidays before doing anything else that relies on calculations
+            await fetchCustomHolidays();
 
             await configureCompanyLogin();
             const parameters = new URLSearchParams(window.location.search);
@@ -1489,7 +1416,6 @@
             }
         });
 
-        // --- Mobile Menu Toggle ---
         function toggleMobileMenu() {
             const menu = document.getElementById('headerActions');
             if (menu) {
@@ -1497,15 +1423,12 @@
             }
         }
 
-        // Close mobile menu when clicking outside or clicking an action button
         document.addEventListener('click', (e) => {
             const menu = document.getElementById('headerActions');
             const hamburger = document.querySelector('.hamburger-btn');
             if (menu && menu.classList.contains('show-mobile-menu')) {
-                // Ignore clicks on the hamburger button itself (toggleMobileMenu handles it)
                 if (hamburger && hamburger.contains(e.target)) return;
 
-                // If clicked outside the menu, or clicked a button inside the menu
                 if (!menu.contains(e.target) || e.target.closest('button')) {
                     menu.classList.remove('show-mobile-menu');
                 }

@@ -1,4 +1,3 @@
-# Optional overlay for the ordinary OR host stack. It does not enable web SSO.
 services:
   marcatempo:
     environment:

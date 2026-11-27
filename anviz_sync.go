@@ -367,11 +367,10 @@ func formatActionHistogram(actionCounts map[string]int) string {
 
 const (
 	AnvizSTX          = 0xA5
-	AnvizCommand      = 0x40 // Comando TC_B (Download All Attendance Records) oppure 0x4C (Download New Attendance Records)
-	AnvizCommandClear = 0x4E // Comando TC_C (Clear New Attendance Records)
+	AnvizCommand      = 0x40
+	AnvizCommandClear = 0x4E
 )
 
-// CCITT reversed table polynomial 0x8408 (Anviz table 0x1189 etc)
 var ccitt_table = []uint16{
 	0x0000, 0x1189, 0x2312, 0x329b, 0x4624, 0x57ad, 0x6536, 0x74bf,
 	0x8c48, 0x9dc1, 0xaf5a, 0xbed3, 0xca6c, 0xdbe5, 0xe97e, 0xf8f7,
@@ -407,7 +406,6 @@ var ccitt_table = []uint16{
 	0x7bc7, 0x6a4e, 0x58d5, 0x495c, 0x3de3, 0x2c6a, 0x1ef1, 0x0f78,
 }
 
-// crc16 elabora il CRC Anviz per validare o comporre blocchi dati validi TCP.
 func crc16(data []byte) uint16 {
 	crc := uint16(0xFFFF)
 	for _, b := range data {
@@ -417,33 +415,25 @@ func crc16(data []byte) uint16 {
 	return crc
 }
 
-// BuildAnvizPacket costruisce i byte raw da inviare all'Anviz.
-// Formato: STX + Device ID + Command + Length + Data + CRC16
 func BuildAnvizPacket(deviceID uint32, command byte, data []byte) []byte {
 	var buf bytes.Buffer
 
-	// 1. STX (1 byte)
 	buf.WriteByte(AnvizSTX)
 
-	// 2. Device ID (4 bytes, protocollo Anviz lo prevede Big Endian tipicamente)
 	devIDBytes := make([]byte, 4)
 	binary.BigEndian.PutUint32(devIDBytes, deviceID)
 	buf.Write(devIDBytes)
 
-	// 3. Command (1 byte)
 	buf.WriteByte(command)
 
-	// 4. Length (2 bytes, Big Endian)
 	lenBytes := make([]byte, 2)
 	binary.BigEndian.PutUint16(lenBytes, uint16(len(data)))
 	buf.Write(lenBytes)
 
-	// 5. Data Variable Payload
 	if len(data) > 0 {
 		buf.Write(data)
 	}
 
-	// 6. CRC16 computation over STX, DevID, CMD, LEN, Data. Scritto tipicamente in Little Endian da Anviz
 	crc := crc16(buf.Bytes())
 	crcBytes := make([]byte, 2)
 	binary.LittleEndian.PutUint16(crcBytes, crc)
@@ -506,15 +496,12 @@ func connectAndLoginAnviz(ip string, deviceID uint32, connectTimeout, writeTimeo
 	return nil, deviceID, fmt.Errorf("timeout login %s", ip)
 }
 
-// readFullAnvizPacket legge deterministicamente un pacchetto in arrivo risolvendo l'eventuale frammentazione TCP
 func readFullAnvizPacket(conn net.Conn, timeout time.Duration) []byte {
 	packet, _ := readFullAnvizPacketDetailed(conn, timeout)
 	return packet
 }
 
 func readFullAnvizPacketDetailed(conn net.Conn, timeout time.Duration) ([]byte, string) {
-	// Il pacchetto di base ha sempre 9 byte di Header prima dei Dati e del CRC.
-	// STX(1) + ID(4) + ACK(1) + RET(1) + LEN(2) = 9
 	header := make([]byte, 9)
 	_ = conn.SetReadDeadline(time.Now().Add(timeout))
 	n, err := io.ReadFull(conn, header)
@@ -526,19 +513,15 @@ func readFullAnvizPacketDetailed(conn net.Conn, timeout time.Duration) ([]byte, 
 		return nil, fmt.Sprintf("unexpected stx=0x%02X header=%s", header[0], hex.EncodeToString(header))
 	}
 
-	// La lunghezza è all'indice 7 e 8
 	dataLen := binary.BigEndian.Uint16(header[7:9])
 
-	// Fallback se il firmware usa LittleEndian o ci sono glitch
 	if dataLen > 40000 {
 		dataLen = binary.LittleEndian.Uint16(header[7:9])
 	}
 	if dataLen > 40000 {
-		// Probabile corruzione, ritorno solo l'header per debug o annullo
 		return nil, fmt.Sprintf("invalid data_len=%d header=%s", dataLen, hex.EncodeToString(header))
 	}
 
-	// Leggiamo la parte rimanente (Data + 2 bytes di CRC)
 	rest := make([]byte, dataLen+2)
 	_ = conn.SetReadDeadline(time.Now().Add(timeout))
 	n, err = io.ReadFull(conn, rest)
@@ -549,8 +532,6 @@ func readFullAnvizPacketDetailed(conn net.Conn, timeout time.Duration) ([]byte, 
 	return append(header, rest...), "ok"
 }
 
-// parseAnvizResponse accetta il byte buffer di ritorno dal socket e lo smonta.
-// Per i record presenze restituisce le statistiche di ingestione del chunk.
 func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 	stats := SyncStats{}
 
@@ -561,13 +542,11 @@ func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 
 	cmdResponse := res[5]
 
-	// Lunghezza del pacchetto è ad indice 7 e 8
 	dataLen := binary.BigEndian.Uint16(res[7:9])
 	if dataLen > 40000 {
 		dataLen = binary.LittleEndian.Uint16(res[7:9])
 	}
 
-	// RET Code è ad indice 6. Solitamente 0x00 significa "successo".
 	retCode := res[6]
 	if retCode != 0x00 {
 		log.Printf("TCP Worker: Il dispositivo Anviz ha risposto con codice di errore (RET: 0x%X).\n", retCode)
@@ -577,7 +556,6 @@ func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 		}
 	}
 
-	// Body dati reale inizia ad indice 9 e finisce ad indice 9+length
 	if len(res) < int(9+dataLen) {
 		stats.Errors++
 		return stats
@@ -594,17 +572,14 @@ func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 		return stats
 	}
 
-	// Comando di Ritorno per Timbrature (ACK di 0x40 - Download New Attendance) = 0xC0 (0x40 + 0x80)
-	// Comando di Ritorno per Staff Info (ACK di 0x72 - Download Staff Info) = 0xF2 (0x72 + 0x80)
-
 	if cmdResponse == 0xC0 {
 		log.Printf("TCP Worker: Parsing %d timbrature dall'hardware Anviz %s.", recordCount, ip)
 		stats.Received += recordCount
 		actionCounts := map[string]int{}
 		chunkRecords := make([]attendanceChunkRecord, 0, recordCount)
 
-		validRecordCount := int(data[0]) // Il primo byte è il "count"
-		idx := 2                         // Nei pacchetti 0x40 il payload inizia da byte indice 2 (dopo i due header count)
+		validRecordCount := int(data[0])
+		idx := 2
 
 		for i := 0; i < validRecordCount; i++ {
 			remaining := len(data) - idx
@@ -629,15 +604,11 @@ func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 				break
 			}
 
-			// ID 4 byte (byte 0..3)
 			userID := binary.BigEndian.Uint32(recordBytes[0:4])
-			// Time 4 byte (byte 4..7) - L'Anviz memorizza i secondi dall'epoca 2000-01-02 nell'orario LOCALE del dispositivo
 			timestampSecs := binary.BigEndian.Uint32(recordBytes[4:8])
 			recordTime := anvizRawTimestampToTime(timestampSecs)
 			stats.ObserveTimestamp(recordTime)
 
-			// Nei pacchetti TC_B il codice stato presenze e` normalmente nel backup/status byte.
-			// Manteniamo un fallback all'offset legacy per compatibilita` con firmware differenti.
 			statusCode, action := decodeAttendanceAction(recordBytes)
 			actionCounts[action]++
 			log.Printf("TCP Worker: Attendance record scaricato device=%d ip=%s employee=%d raw_ts=%d parsed_ts=%s action=%s status=%d %s", deviceID, ip, userID, timestampSecs, recordTime.Format(time.RFC3339), action, statusCode, summarizeAttendanceRecordBytes(recordBytes))
@@ -688,10 +659,7 @@ func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 		log.Printf("TCP Worker: Parsing %d Profili Dipendenti dall'hardware Anviz %s.", recordCount, ip)
 
 		idx := 1
-		// 0x72 staff info payloads weigh usually 30/40 bytes each minimum depending on name length
 		for i := 0; i < recordCount; i++ {
-			// Per Anviz standard, Download Staff invia packet chunk di circa 40 byte
-			// Byte 0-4: ID, Byte 12-14 o 8-11: PIN, etc (struttura variabile, usiamo approccio prudente su 40 byte)
 			if idx+40 > len(data) {
 				stats.Errors++
 				log.Printf("TCP Worker: profilo staff troncato device=%d", deviceID)
@@ -700,8 +668,6 @@ func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 			profileBytes := data[idx : idx+40]
 			idx += 40
 
-			// ID (5 byte: 0 a 4) - Di solito i primi 4 bastano per ID < 4,294,967,295, ma l'Anviz legge 5
-			// Prendo gli ultimi 4 byte per l'intero e lo sommo
 			userID := (uint64(profileBytes[0]) << 32) | (uint64(profileBytes[1]) << 24) | (uint64(profileBytes[2]) << 16) | (uint64(profileBytes[3]) << 8) | uint64(profileBytes[4])
 			if int(userID) <= 0 || uint64(int(userID)) != userID {
 				stats.Errors++
@@ -709,19 +675,15 @@ func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 				continue
 			}
 
-			// PIN (3 byte: 5 a 7)
 			var pinStr string
 			if profileBytes[5] == 0xFF && profileBytes[6] == 0xFF && profileBytes[7] == 0xFF {
 				pinStr = ""
 			} else {
-				// Lunghezza dal nibble superiore del byte 5
 				passLen := int(profileBytes[5] >> 4)
-				// Valore dal resto
 				passVal := (uint32(profileBytes[5]&0x0F) << 16) | (uint32(profileBytes[6]) << 8) | uint32(profileBytes[7])
 				pinStr = fmt.Sprintf("%0*d", passLen, passVal)
 			}
 
-			// Card ID (4 byte: 8 a 11)
 			var cardID uint32
 			if profileBytes[8] == 0xFF && profileBytes[9] == 0xFF && profileBytes[10] == 0xFF && profileBytes[11] == 0xFF {
 				cardID = 0
@@ -729,7 +691,6 @@ func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 				cardID = binary.BigEndian.Uint32(profileBytes[8:12])
 			}
 
-			// Name (20 byte: 12 a 31) - E' una stringa che può avere null bytes interni per via del padding
 			nameBytes := profileBytes[12:32]
 			var cleanName []byte
 			for _, b := range nameBytes {
@@ -759,13 +720,11 @@ func parseAnvizResponse(res []byte, ip string, deviceID uint32) SyncStats {
 	return stats
 }
 
-// SyncAnvizWorker è il worker che fa il polling all'hardware a scadenza temporale.
 func SyncAnvizWorker(ip string, deviceID uint32) {
 	interval := anvizSyncInterval()
 	ticker := time.NewTicker(interval)
 	defer ticker.Stop()
 
-	// Tentativo di sync iniziale all'avvio dell'app!
 	_, _ = syncFromDevice(ip, deviceID, false)
 
 	for {
@@ -773,131 +732,6 @@ func SyncAnvizWorker(ip string, deviceID uint32) {
 		log.Printf("ANVIZ worker device=%d ip=%s scheduling automatic sync interval=%s", deviceID, ip, interval)
 		_, _ = syncFromDevice(ip, deviceID, false)
 	}
-}
-
-// syncFromDevice esegue una socket net.Dial vera verso l'hardware e implementa timeout in caso esso sia offline
-func syncFromDeviceLegacy(ip string, deviceID uint32, manual bool) (SyncStats, error) {
-	stats := SyncStats{}
-	guard := getDeviceSyncGuard(deviceID)
-	guard.Lock()
-	defer guard.Unlock()
-
-	log.Printf("TCP Worker: Tentativo di sincronizzazione con l'Anviz IP %s...", ip)
-
-	// Usiamo DialTimeout per non bloccare la Goroutine se Anviz e spento o la rete non risponde.
-	conn, protocolDeviceID, err := connectAndLoginAnviz(ip, deviceID, 5*time.Second, 10*time.Second, anvizReadTimeout(), func(format string, args ...interface{}) {
-		log.Printf("TCP Worker: "+format, args...)
-	})
-	if err != nil {
-		return stats, err
-	}
-	defer conn.Close()
-
-	pauseBetweenAnvizCommands(anvizCommandDelay())
-
-	// --- 1. Scaricamento Profili Staff (Command 0x72) ---
-	staffMode := byte(0x01) // 0x01 per iniziare, 0x00 per le pagine successive
-	for {
-		staffReqData := []byte{staffMode}
-		staffPacket := BuildAnvizPacket(protocolDeviceID, 0x72, staffReqData)
-		log.Printf("TCP Worker: Request staff chunk device=%d ip=%s mode=0x%02X payload_len=%d", deviceID, ip, staffMode, len(staffReqData))
-
-		_ = conn.SetWriteDeadline(time.Now().Add(10 * time.Second))
-		if _, err := conn.Write(staffPacket); err != nil {
-			log.Printf("TCP Worker: Errore durante tcp write (staff): %v", err)
-			break
-		}
-
-		staffRes := readFullAnvizPacket(conn, anvizReadTimeout())
-		if staffRes != nil && staffRes[6] == 0x00 { // 0x00 Success
-			count := int(staffRes[9])
-			_ = parseAnvizResponse(staffRes, ip, deviceID)
-			pauseBetweenAnvizCommands(anvizCommandDelay())
-
-			if count < 8 { // L'Anviz tipicamente invia blocchi da 8 per lo staff
-				break
-			}
-			staffMode = 0x00 // Richiedi la pagina successiva
-		} else {
-			if staffRes != nil {
-				log.Printf("TCP Worker: Errore o fine record 0x72 %s (RET: 0x%X)", ip, staffRes[6])
-			} else {
-				log.Printf("TCP Worker: Timeout o pacchetto 0x72 corrotto %s", ip)
-			}
-			break
-		}
-	}
-
-	// --- 2. Scaricamento Presenze (Command 0x40) ---
-	// Mode: 1 (All Records), 2 (New Records), 0 (Next chunk of previous command)
-	// Il protocollo non espone un vero reverse-order: il massimo che possiamo fare per i device lenti
-	// e` usare "New Records" sul polling automatico e tenere "All Records" per il recupero manuale.
-	mode := initialAttendanceMode(deviceID, manual)
-	log.Printf("TCP Worker: Attendance sync strategy device=%d ip=%s initial_mode=0x%02X (%s) manual=%v", deviceID, ip, mode, attendanceModeLabel(mode), manual)
-	limit := byte(0x19) // 25 records alla volta (max supportato da molti vecchi firmware in un colpo)
-	chunkIndex := 0
-
-	for {
-		chunkIndex++
-		requestMode := mode
-		reqData := []byte{mode, limit}
-		packet := BuildAnvizPacket(protocolDeviceID, 0x40, reqData)
-		log.Printf("TCP Worker: Request attendance chunk device=%d ip=%s chunk=%d mode=0x%02X (%s) limit=%d", deviceID, ip, chunkIndex, mode, attendanceModeLabel(mode), limit)
-
-		_ = conn.SetWriteDeadline(time.Now().Add(10 * time.Second))
-		if _, err := conn.Write(packet); err != nil {
-			log.Printf("TCP Worker: Errore durante tcp write (dati): %v", err)
-			break
-		}
-
-		recordRes := readFullAnvizPacket(conn, anvizReadTimeout())
-		if recordRes != nil && recordRes[6] == 0x00 { // 0x00 Success
-			count := int(recordRes[9])
-			responseDataLen := binary.BigEndian.Uint16(recordRes[7:9])
-			if responseDataLen > 40000 {
-				responseDataLen = binary.LittleEndian.Uint16(recordRes[7:9])
-			}
-			log.Printf("TCP Worker: Attendance chunk ack device=%d ip=%s chunk=%d request_mode=0x%02X (%s) ack=0x%02X ret=0x%02X data_len=%d count=%d", deviceID, ip, chunkIndex, requestMode, attendanceModeLabel(requestMode), recordRes[5], recordRes[6], responseDataLen, count)
-			chunkStats := parseAnvizResponse(recordRes, ip, deviceID)
-			stats.Add(chunkStats)
-			windowSummary := "no-window"
-			if chunkStats.HasWindow {
-				windowSummary = fmt.Sprintf("%s -> %s", chunkStats.Earliest.Format(time.RFC3339), chunkStats.Latest.Format(time.RFC3339))
-			}
-			log.Printf("TCP Worker: Chunk %s chunk=%d ricevuti=%d nuovi=%d duplicati=%d errori=%d window=%s", ip, chunkIndex, chunkStats.Received, chunkStats.Inserted, chunkStats.Duplicates, chunkStats.Errors, windowSummary)
-
-			if requestMode == 0x02 {
-				if count == 0 {
-					log.Printf("TCP Worker: NEW-RECORDS diagnostica device=%d ip=%s chunk=%d count=0 -> il device non sta esponendo nuove timbrature via puntatore interno", deviceID, ip, chunkIndex)
-				} else if chunkStats.HasWindow {
-					staleThreshold := time.Now().AddDate(0, 0, -7)
-					if chunkStats.Latest.Before(staleThreshold) {
-						log.Printf("TCP Worker: NEW-RECORDS diagnostica device=%d ip=%s chunk=%d latest=%s troppo vecchio rispetto a now=%s -> puntatore new-records presumibilmente incoerente", deviceID, ip, chunkIndex, chunkStats.Latest.Format(time.RFC3339), time.Now().Format(time.RFC3339))
-					} else {
-						log.Printf("TCP Worker: NEW-RECORDS diagnostica device=%d ip=%s chunk=%d latest=%s coerente con record recenti", deviceID, ip, chunkIndex, chunkStats.Latest.Format(time.RFC3339))
-					}
-				}
-			}
-			pauseBetweenAnvizCommands(anvizCommandDelay())
-
-			// Se il server ci ha restituito meno di 25 record, significa che li abbiamo esauriti tutti
-			if count < 25 {
-				break
-			}
-			// Per i pacchetti successivi la mode deve diventare 0 (Next Page)
-			mode = 0x00
-		} else {
-			if recordRes != nil {
-				log.Printf("TCP Worker: Errore scaricamento record (RET: 0x%X)", recordRes[6])
-			} else {
-				log.Printf("TCP Worker: Timeout o pacchetto corrotto durante scaricamento record")
-			}
-			break
-		}
-	}
-
-	log.Printf("TCP Worker: Sync completata %s ricevuti=%d nuovi=%d duplicati=%d errori=%d", ip, stats.Received, stats.Inserted, stats.Duplicates, stats.Errors)
-	return stats, nil
 }
 
 func syncFromDeviceWithOptionsAndMode(ip string, deviceID uint32, manual bool, syncStaff bool, syncAttendance bool, attendanceModeOverride *byte) (SyncStats, error) {

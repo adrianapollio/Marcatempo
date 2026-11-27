@@ -184,8 +184,6 @@ func initOIDC() error {
 	if err != nil {
 		return err
 	}
-	// Discovery happens on login, so an identity-provider outage does not stop
-	// the terminal workers or the existing local authentication.
 	oidcAuth = newOIDCLogin(cfg, client)
 	log.Println("[OIDC] accesso aziendale configurato; discovery su richiesta")
 	return nil
@@ -403,8 +401,6 @@ func lookupOIDCEmployee(ctx context.Context, scope identitylink.Scope, appUserUU
 	}
 	now := time.Now().Unix()
 	var employeeID, assignments int
-	// Pick the current local presentation, then prove that this hardware ID
-	// belongs uniquely to this person at this instant.
 	err = tx.QueryRowContext(ctx, `SELECT anviz_employee_id FROM person_badge_history
 		WHERE person_id=? AND voided_at_utc IS NULL AND valid_from_utc <= ?
 		AND (valid_to_utc IS NULL OR valid_to_utc > ?)
@@ -521,8 +517,6 @@ func handleOIDCCallback(w http.ResponseWriter, r *http.Request) {
 	if isAdmin {
 		role = sessionRoleAdmin
 	}
-	// Serialize with logout processing to prevent an already-revoked token
-	// from creating a new session while a callback is completing.
 	login.logoutMu.Lock()
 	defer login.logoutMu.Unlock()
 	if login.wasRevoked(identity) {
@@ -653,8 +647,6 @@ func hasOIDCCookie(r *http.Request) bool {
 	return err == nil
 }
 
-// Only SSO requests are affected. Existing PIN/header clients retain their
-// existing protocol; they never become an automatic fallback from rejected SSO.
 func oidcOriginGuard(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if hasOIDCCookie(r) && strings.HasPrefix(r.URL.Path, "/api/") &&

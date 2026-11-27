@@ -1,0 +1,110 @@
+﻿FONTI E FILE CONSEGNATI
+Revisione 23 novembre 2026
+
+Originali letti in sola lettura dalla cartella Downloads. Nessun comando delle history e stato eseguito.
+Nessuna connessione, autenticazione o modifica a Napoli/Ferrara e stata effettuata.
+Gli estratti non provano esiti mancanti e non costituiscono un inventario live.
+
+FONTI
+elencoComandiNovembreNapoli.txt
+Righe: 3733; byte: 231580
+SHA-256: 7d5108a88de6d442d5e8a675e9f8076764e648b753caf5de93409307303d9add
+
+elencoComandiNovembreFerrara.txt
+Righe: 628; byte: 28216
+SHA-256: 046f7a88d521753235ed088d5611ebf5ba7a6d5b6e769a42255fc945a8575b33
+
+CRITERI DI BONIFICA
+Tolti numeri e prompt; distinti output, errori, operazioni sui dati, sistema e rilascio.
+Accorpate solo ripetizioni testuali esatte; le continuazioni lessicali certe conservano tutti gli H.
+Le esclusioni ambigue sono conservative: il dettaglio resta nel CSV e nelle fonti intatte.
+PIN, badge, nomi e operazioni sul personale non sono ripubblicati come ricette.
+Il CSV usa punto e virgola e UTF-8 BOM; i testi che potrebbero essere formule hanno prefisso apostrofo.
+Ogni riga originale ha un solo record; gli H sono univoci per sede e la riga fisica e H+1.
+
+FILE
+Guida_aggiornamenti_Marcatempo_Napoli_Ferrara.docx
+Guida principale modificabile in Word.
+
+Guida_aggiornamenti_Marcatempo.html
+Stesso contenuto consultabile offline nel browser.
+
+Comandi_procedura_comune.txt
+Blocchi commentati F0-F5, ripristino alternativo R e inventario OS; non script.
+
+Napoli_history_bonificata.txt
+Repertorio storico Napoli con ripetizioni accorpate e riferimenti H.
+
+Ferrara_history_bonificata.txt
+Repertorio storico Ferrara con ripetizioni accorpate e riferimenti H.
+
+Registro_bonifica.csv
+4361 record, uno per ogni riga originale, con categoria, decisione e motivo.
+
+RIEPILOGO
+{
+  "Napoli": {
+    "original_lines": 3733,
+    "categories": {
+      "VERIFICA": 335,
+      "CONTESTO": 203,
+      "CONFIGURAZIONE": 79,
+      "DATI_BADGE": 343,
+      "SISTEMA": 46,
+      "FRAMMENTO": 255,
+      "ERRORE": 24,
+      "UPDATE": 718,
+      "RISCHIO": 62,
+      "RUMORE": 34,
+      "CONTAMINAZIONE": 15,
+      "OUTPUT": 881,
+      "BACKUP": 80,
+      "CODICE_DATI": 556,
+      "SFTP_CRON": 102
+    },
+    "decisions": {
+      "CONSERVATO": 420,
+      "ESCLUSO": 2277,
+      "ACCORPATO": 1013,
+      "CONTINUAZIONE": 23
+    },
+    "retained_units": 420,
+    "redacted_lines": 859
+  },
+  "Ferrara": {
+    "original_lines": 628,
+    "categories": {
+      "VERIFICA": 114,
+      "RUMORE": 9,
+      "CONTESTO": 60,
+      "ERRORE": 6,
+      "FRAMMENTO": 97,
+      "CONFIGURAZIONE": 35,
+      "SISTEMA": 28,
+      "UPDATE": 49,
+      "BACKUP": 56,
+      "DATI_BADGE": 141,
+      "CONTAMINAZIONE": 26,
+      "OUTPUT": 7
+    },
+    "decisions": {
+      "CONSERVATO": 200,
+      "ESCLUSO": 290,
+      "ACCORPATO": 122,
+      "CONTINUAZIONE": 16
+    },
+    "retained_units": 200,
+    "redacted_lines": 23
+  }
+}
+
+VERIFICHE DELLA CONSEGNA
+Napoli: copertura completa, riferimenti e impronte riga verificati
+Ferrara: copertura completa, riferimenti e impronte riga verificati
+10 blocchi shell: sintassi valida, nessun comando operativo eseguito
+4 casi mock argv: plugin/standalone, override assente/presente, percorsi con spazi e ordine file corretti
+Struttura Word: titolo, dieci capitoli e otto tabelle presenti
+Guida Word renderizzata con Word e rasterizzatore del pacchetto documenti: 11 pagine ispezionate.
+Controllo mirato di omissione dei nomi nei log, dei PIN e dei seriali badge superato.
+Impronte delle due fonti ricontrollate: originali invariati.
+Nessuna prova sui server reali: versioni, mount, reti, configurazione e collaudo restano i controlli F0-F5.

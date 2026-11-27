@@ -77,7 +77,7 @@ func main() {
 	flag.Parse()
 
 	if strings.TrimSpace(filePath) == "" || deviceID <= 0 {
-		log.Fatal(`Uso: go run .\replace_device_from_extract.go -file "..\data\20260601_R.xlsx" -device-id 3 -db "PATH_DEPLOY\attendance.db" [-apply]`)
+		log.Fatal(`Uso (dalla directory scripts): go run replace_device_from_extract.go -file ../runtime/imports/estratto.xlsx -device-id 3 -db ../runtime/data/attendance.db [-apply]`)
 	}
 
 	loc, err := time.LoadLocation("Europe/Rome")
@@ -131,7 +131,10 @@ func main() {
 }
 
 func readExtractRows(path string, loc *time.Location) ([]extractRow, error) {
-	f, err := excelize.OpenFile(path)
+	f, err := excelize.OpenFile(path, excelize.Options{
+		UnzipSizeLimit:    256 << 20,
+		UnzipXMLSizeLimit: 16 << 20,
+	})
 	if err != nil {
 		return nil, err
 	}

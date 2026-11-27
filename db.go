@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	_ "modernc.org/sqlite" // Pure Go SQLite driver, no CGO or Windows DLL needed!
+	_ "modernc.org/sqlite"
 )
 
 type Record struct {
@@ -24,9 +24,9 @@ type Record struct {
 	PersonKey       string    `json:"person_key,omitempty"`
 	EmployeeName    string    `json:"employee_name"`
 	Timestamp       time.Time `json:"timestamp"`
-	Action          string    `json:"action"`      // Final action: device simplified flow uses "In", "Out", "I_pausa", "F_pausa"; legacy history and manual/web may still contain "U_trasf", "R_trasf"
-	StatusCode      int       `json:"status_code"` // Canonical status code used by final records
-	Source          string    `json:"source"`      // "web" or "device"
+	Action          string    `json:"action"`
+	StatusCode      int       `json:"status_code"`
+	Source          string    `json:"source"`
 	DeviceID        *int      `json:"device_id,omitempty"`
 	RawDeviceTS     *int64    `json:"raw_device_timestamp,omitempty"`
 	Latitude        *float64  `json:"latitude"`
@@ -36,7 +36,7 @@ type Record struct {
 type Employee struct {
 	ID        int    `json:"id"`
 	Name      string `json:"name"`
-	PIN       string `json:"-"` // Non esportare il PIN nel JSON per sicurezza
+	PIN       string `json:"-"`
 	IsAdmin   bool   `json:"is_admin"`
 	PersonID  *int64 `json:"person_id,omitempty"`
 	PersonKey string `json:"person_key,omitempty"`
@@ -62,7 +62,6 @@ type SystemAdminBootstrapStatus struct {
 	RecoveryCommand             string `json:"recovery_command"`
 }
 
-// PendingValidation rappresenta una marcatura web in attesa di approvazione admin
 type PendingValidation struct {
 	ID           int        `json:"id"`
 	EmployeeID   int        `json:"employee_id"`
@@ -72,7 +71,7 @@ type PendingValidation struct {
 	StatusCode   int        `json:"status_code"`
 	Latitude     *float64   `json:"latitude"`
 	Longitude    *float64   `json:"longitude"`
-	Status       string     `json:"status"` // "pending", "approved", "rejected"
+	Status       string     `json:"status"`
 	CreatedAt    time.Time  `json:"created_at"`
 	ReviewedBy   *int       `json:"reviewed_by"`
 	ReviewedAt   *time.Time `json:"reviewed_at"`
@@ -141,24 +140,20 @@ func resolveDBPath() string {
 	return "attendance.db"
 }
 
-// InitDB apre la connessione ed esegue l'inizializzazione della tabella
 func InitDB() {
 	var err error
 	dbPath := resolveDBPath()
 	log.Printf("Database SQLite in uso: %s", dbPath)
-	// modernc.org/sqlite DSN supporta i parametri pragma
 	DB, err = sql.Open("sqlite", dbPath+"?_pragma=busy_timeout(5000)")
 	if err != nil {
 		log.Fatalf("Impossibile aprire il database SQLite: %v", err)
 	}
 
-	// Abilita Write-Ahead Logging per migliorare la concorrenza
 	_, err = DB.Exec("PRAGMA journal_mode=WAL;")
 	if err != nil {
 		log.Printf("Attenzione: impossibile impostare WAL mode: %v", err)
 	}
 
-	// Tabella locale sqlite per centralizzare i dati del marcatempo
 	createTableQuery := `
 	CREATE TABLE IF NOT EXISTS records (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -229,25 +224,15 @@ func InitDB() {
 		log.Fatalf("Impossibile creare le tabelle: %v", err)
 	}
 
-	// Migrazione: aggiunge la colonna status_code se non esiste già
 	_, _ = DB.Exec("ALTER TABLE records ADD COLUMN status_code INTEGER NOT NULL DEFAULT 0")
 
-	// Migrazione: aggiunge colonna employee_name per lo storico
 	_, _ = DB.Exec("ALTER TABLE records ADD COLUMN employee_name TEXT NOT NULL DEFAULT ''")
 
-	// Migrazione: aggiunge colonna is_admin agli impiegati se non esiste
 	_, _ = DB.Exec("ALTER TABLE employees ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0")
 
-	// Migrazione: aggiunge metadati device per deduplica robusta lato hardware
 	_, _ = DB.Exec("ALTER TABLE records ADD COLUMN device_id INTEGER")
 	_, _ = DB.Exec("ALTER TABLE records ADD COLUMN raw_device_timestamp INTEGER")
 
-	// Helper for testing: se non c'è nessun admin, imposta un admin (potrai gestire manualmente)
-	// (Decommentare per configurare automaticamente un admin di test sulla base dell'ID)
-	// _, _ = DB.Exec("UPDATE employees SET is_admin = 1 WHERE id = 15")
-
-	// Migrazione: rimuove il vecchio vincolo globale e separa i controlli duplicati
-	// tra flusso device e flusso web/manuale.
 	_, _ = DB.Exec("DROP INDEX IF EXISTS idx_emp_time")
 	_, _ = DB.Exec("DROP INDEX IF EXISTS idx_records_device_unique")
 	_, _ = DB.Exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_records_device_unique ON records(device_id, employee_id, raw_device_timestamp, status_code) WHERE source = 'device' AND device_id IS NOT NULL AND raw_device_timestamp IS NOT NULL")
@@ -525,9 +510,6 @@ func ensureDefaultSystemAdmin() {
 		return
 	}
 
-	// Niente credenziali hardcoded in codice.
-	// Username system admin fisso a "admin".
-	// Se non è stata fornita la password bootstrap via env, lasciamo intatto il DB.
 	if strings.TrimSpace(password) == "" {
 		if totalAdmins == 0 {
 			log.Printf("[WARN] Nessun system admin configurato. Imposta DEFAULT_SYSTEM_ADMIN_PASSWORD oppure usa ./make_system_admin admin <password>.")
@@ -912,10 +894,6 @@ func migrateLegacyDeviceTimestamps() {
 	log.Printf("Migrazione device legacy: raw timestamp aggiornati=%d, saltati=%d", updated, skipped)
 }
 
-func adoptLegacyDeviceRecord(deviceID uint32, employeeID int, timestamp time.Time, rawDeviceTimestamp uint32, action string, statusCode int) (bool, error) {
-	return adoptLegacyDeviceRecordUsing(DB, deviceID, employeeID, timestamp, rawDeviceTimestamp, action, statusCode)
-}
-
 func adoptLegacyDeviceRecordUsing(execer sqlExecer, deviceID uint32, employeeID int, timestamp time.Time, rawDeviceTimestamp uint32, action string, statusCode int) (bool, error) {
 	res, err := execer.Exec(`
 		UPDATE records
@@ -1177,14 +1155,10 @@ func insertRecordWithDeviceMetaUsing(execer sqlExecer, employeeID int, employeeN
 	return true, nil
 }
 
-// InsertRecord salva un dato di presenza e applica regole distinte di deduplica
-// per record device e per record inseriti via web/manuale.
 func InsertRecord(employeeID int, employeeName string, timestamp time.Time, action string, statusCode int, source string, lat, lon *float64) (bool, error) {
 	return insertRecordWithDeviceMeta(employeeID, employeeName, timestamp, action, statusCode, source, nil, nil, lat, lon)
 }
 
-// InsertDeviceRecord salva una timbratura hardware includendo identificativo terminale,
-// timestamp raw del protocollo Anviz e una risoluzione esplicita raw -> final.
 func InsertDeviceRecord(deviceID uint32, employeeID int, employeeName string, timestamp time.Time, rawDeviceTimestamp uint32, action string, statusCode int) (bool, error) {
 	log.Printf("DEDUPE pipeline start device=%d employee=%d timestamp=%s raw_ts=%d raw_action=%s raw_status=%d", deviceID, employeeID, timestamp.Format(time.RFC3339), rawDeviceTimestamp, action, statusCode)
 
@@ -1258,7 +1232,6 @@ func SyncEmployee(id int, name string, pin string) error {
 	isInvalid := name == "" || strings.HasPrefix(strings.ToLower(name), "nome vuoto")
 
 	if isInvalid {
-		// Se il nome fornito dal dispositivo è non valido, aggiorna solo il PIN (se esistente, sennò crea Senza Nome)
 		query := `
 			INSERT INTO employees (id, name, pin) VALUES (?, 'Senza Nome', ?)
 			ON CONFLICT(id) DO UPDATE SET pin=excluded.pin
@@ -1267,7 +1240,6 @@ func SyncEmployee(id int, name string, pin string) error {
 		return err
 	}
 
-	// Altrimenti, aggiorna sia nome che PIN
 	query := `
 		INSERT INTO employees (id, name, pin) VALUES (?, ?, ?)
 		ON CONFLICT(id) DO UPDATE SET name=excluded.name, pin=excluded.pin
@@ -1280,18 +1252,14 @@ func VerifyPIN(employeeID int, pin string) bool {
 	var dbPin string
 	err := DB.QueryRow(`SELECT pin FROM employees WHERE id = ?`, employeeID).Scan(&dbPin)
 	if err != nil {
-		return false // Dipendente non trovato o senza PIN
+		return false
 	}
-	// Permettiamo il login solo se la password esiste e coincide
 	_, valid := localPeopleBinding(employeeID)
 	return dbPin != "" && dbPin == pin && valid
 }
 
-// VerifyAdminPIN controlla se il PIN fornito corrisponde e se l'utente ha privilegi di admin
 func VerifyAdminPIN(employeeID int, pin string) bool {
 	if employeeID == 0 {
-		// Per il super admin (ID 0), verifichiamo se esiste almeno un admin di sistema con questa password
-		// Cerchiamo qualsiasi admin per semplicità, o potremmo passare lo username se lo avessimo
 		var hash string
 		rows, err := DB.Query(`SELECT password_hash FROM system_admins`)
 		if err != nil {
@@ -1317,13 +1285,12 @@ func VerifyAdminPIN(employeeID int, pin string) bool {
 	var isAdmin int
 	err := DB.QueryRow(`SELECT pin, is_admin FROM employees WHERE id = ?`, employeeID).Scan(&dbPin, &isAdmin)
 	if err != nil {
-		return false // Dipendente non trovato
+		return false
 	}
 	_, valid := localPeopleBinding(employeeID)
 	return dbPin != "" && dbPin == pin && isAdmin == 1 && valid
 }
 
-// IsEmployeeAdmin verifica se un dipendente ha privilegi di admin
 func IsEmployeeAdmin(employeeID int) bool {
 	var isAdmin int
 	err := DB.QueryRow(`SELECT is_admin FROM employees WHERE id = ?`, employeeID).Scan(&isAdmin)
@@ -1333,7 +1300,6 @@ func IsEmployeeAdmin(employeeID int) bool {
 	return isAdmin == 1
 }
 
-// GetEmployeeName recupera il nome del dipendente dato l'ID
 func GetEmployeeName(employeeID int) string {
 	var name string
 	err := DB.QueryRow(`SELECT name FROM employees WHERE id = ?`, employeeID).Scan(&name)
@@ -1343,9 +1309,6 @@ func GetEmployeeName(employeeID int) string {
 	return name
 }
 
-// --- SYSTEM ADMIN FUNCTIONS ---
-
-// VerifySystemAdmin controlla le credenziali di un amministratore di sistema
 func VerifySystemAdmin(username, password string) bool {
 	username = strings.TrimSpace(username)
 	password = strings.TrimSpace(password)
@@ -1354,7 +1317,6 @@ func VerifySystemAdmin(username, password string) bool {
 	}
 
 	var hash string
-	// Per ora usiamo un hash sha256.
 	err := DB.QueryRow(`SELECT password_hash FROM system_admins WHERE lower(username) = lower(?)`, username).Scan(&hash)
 	if err != nil {
 		return false
@@ -1367,7 +1329,6 @@ func VerifySystemAdmin(username, password string) bool {
 	return hash == expected
 }
 
-// AddSystemAdmin aggiunge o aggiorna un amministratore di sistema
 func AddSystemAdmin(username, password string) error {
 	username = strings.TrimSpace(username)
 	password = strings.TrimSpace(password)
@@ -1387,7 +1348,6 @@ func AddSystemAdmin(username, password string) error {
 	return err
 }
 
-// UpdateSystemAdminPassword aggiorna la password di un amministratore esistente
 func UpdateSystemAdminPassword(username, newPassword string) error {
 	username = strings.TrimSpace(username)
 	newPassword = strings.TrimSpace(newPassword)
@@ -1415,7 +1375,6 @@ func UpdateSystemAdminPassword(username, newPassword string) error {
 	return nil
 }
 
-// GetAllEmployees restituisce la lista di tutti i dipendenti salvati nel DB
 func GetAllEmployees() ([]Employee, error) {
 	if badgeHistoryActive() {
 		return getBadgeHistoryActiveEmployees()
@@ -1718,7 +1677,6 @@ func GetRecentDeviceRawRecords(limit int) ([]DeviceRawDiagnostic, error) {
 	return records, nil
 }
 
-// scanRecords è un helper interno per unificare la scansione dei record dal dataset SQLite
 func scanRecords(rows *sql.Rows) ([]Record, error) {
 	var records []Record
 	for rows.Next() {
@@ -1729,7 +1687,6 @@ func scanRecords(rows *sql.Rows) ([]Record, error) {
 			return nil, err
 		}
 
-		// Riconvertiamo a time.Time per i client REST
 		t, parseErr := time.Parse(time.RFC3339, timestampStr)
 		if parseErr == nil {
 			r.Timestamp = t
@@ -1740,13 +1697,6 @@ func scanRecords(rows *sql.Rows) ([]Record, error) {
 	return records, rows.Err()
 }
 
-// GetRecords legge i record SQLite con supporto a range filtri (query API) e filter opzionale per employee
-func GetRecords(startDate, endDate, employeeID string) ([]Record, error) {
-	return GetRecordsForPeople(startDate, endDate, employeeID, "")
-}
-
-// GetRecordsForPeople mantiene il filtro employee_id legacy e, in modalita active,
-// supporta il filtro stabile person_key usato dall'interfaccia amministrativa.
 func GetRecordsForPeople(startDate, endDate, employeeID, personKey string) ([]Record, error) {
 	if badgeHistoryActive() {
 		return getBadgeHistoryActiveRecords(startDate, endDate, employeeID, personKey)
@@ -1764,7 +1714,6 @@ func GetRecordsForPeople(startDate, endDate, employeeID, personKey string) ([]Re
 	requestedCanonicalIDs := make(map[int]struct{})
 
 	if startDate != "" {
-		// startDate expected as YYYY-MM-DD
 		query += " AND date(timestamp) >= date(?)"
 		args = append(args, startDate)
 	}
@@ -1834,7 +1783,6 @@ func GetRecordsForPeople(startDate, endDate, employeeID, personKey string) ([]Re
 	return records, nil
 }
 
-// GetEmployeeRecords legge solo gli ultimi record di uno specifico dipendente
 func GetEmployeeRecords(employeeID int, limit int) ([]Record, error) {
 	if badgeHistoryActive() {
 		records, err := getBadgeHistoryActiveRecords("", "", strconv.Itoa(employeeID), "")
@@ -1895,7 +1843,6 @@ func GetEmployeeRecords(employeeID int, limit int) ([]Record, error) {
 	return filtered, nil
 }
 
-// GetEmployeeMonthlyRecords restituisce tutti i record di un dipendente per un dato mese
 func GetEmployeeMonthlyRecords(employeeID int, year int, month int) ([]Record, error) {
 	startDate := time.Date(year, time.Month(month), 1, 0, 0, 0, 0, time.Local).Format("2006-01-02")
 	endDate := time.Date(year, time.Month(month)+1, 0, 23, 59, 59, 0, time.Local).Format("2006-01-02")
@@ -1950,7 +1897,6 @@ func GetEmployeeMonthlyRecords(employeeID int, year int, month int) ([]Record, e
 	return filtered, nil
 }
 
-// GetEmployeeRangeRecords restituisce tutti i record di un dipendente in un range di date
 func GetEmployeeRangeRecords(employeeID int, startDate string, endDate string) ([]Record, error) {
 	if badgeHistoryActive() {
 		return getBadgeHistoryActiveRecords(startDate, endDate, strconv.Itoa(employeeID), "")
@@ -2003,7 +1949,6 @@ func GetEmployeeRangeRecords(employeeID int, startDate string, endDate string) (
 	return filtered, nil
 }
 
-// InsertPendingValidation crea una nuova richiesta di validazione per marcatura web
 func InsertPendingValidation(employeeID int, employeeName string, timestamp time.Time, action string, statusCode int, lat, lon *float64) error {
 	query := `INSERT INTO pending_validations (employee_id, employee_name, timestamp, action, status_code, latitude, longitude, status, created_at)
 		VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)`
@@ -2011,7 +1956,6 @@ func InsertPendingValidation(employeeID int, employeeName string, timestamp time
 	return err
 }
 
-// GetPendingValidations restituisce le richieste di validazione, filtrate opzionalmente per status
 func GetPendingValidations(status string) ([]PendingValidation, error) {
 	query := `SELECT id, employee_id, employee_name, timestamp, action, status_code, latitude, longitude, status, created_at, reviewed_by, reviewed_at
 		FROM pending_validations`
@@ -2063,7 +2007,6 @@ func GetPendingValidations(status string) ([]PendingValidation, error) {
 	return validations, nil
 }
 
-// GetRecordByID recupera un singolo record tramite il suo ID
 func GetRecordByID(id int) (Record, error) {
 	query := `SELECT id, employee_id, employee_name, timestamp, action, status_code, source, latitude, longitude FROM records WHERE id = ?`
 	var r Record
@@ -2080,7 +2023,6 @@ func GetRecordByID(id int) (Record, error) {
 	return r, nil
 }
 
-// UpdateManualRecord aggiorna i dati di un record manuale esistente
 func UpdateManualRecord(id int, timestamp time.Time, action string, statusCode int) error {
 	query := `UPDATE records SET timestamp = ?, action = ?, status_code = ? WHERE id = ? AND source = 'manual_web'`
 	res, err := DB.Exec(query, timestamp.Format(time.RFC3339), action, statusCode, id)
@@ -2098,8 +2040,6 @@ func UpdateManualRecord(id int, timestamp time.Time, action string, statusCode i
 	return nil
 }
 
-// actionGroup restituisce il gruppo semantico di un'azione per il controllo duplicati.
-// Ogni tipo di marcatura ha il proprio gruppo, così "Entrata" non blocca "Inizio Pausa".
 func actionGroup(action string) string {
 	normalized := strings.TrimSpace(strings.ToLower(action))
 	switch {
@@ -2120,9 +2060,6 @@ func actionGroup(action string) string {
 	}
 }
 
-// GetRecordHasDeviceEquivalent verifica se per quel dipendente esiste gia una marcatura device
-// della stessa tipologia nello stesso minuto. Questo evita duplicati veri ma consente di
-// recuperare manualmente marcature mancanti della stessa categoria in orari diversi.
 func GetRecordHasDeviceEquivalent(employeeID int, timestamp time.Time, action string) bool {
 	targetGroup := actionGroup(action)
 	if badgeHistoryActive() {
@@ -2158,9 +2095,7 @@ func GetRecordHasDeviceEquivalent(employeeID int, timestamp time.Time, action st
 	return false
 }
 
-// ApproveValidation approva una richiesta pendente e copia il record nella tabella records
 func ApproveValidation(validationID int, adminID int) error {
-	// Recupera la validazione pendente
 	var v PendingValidation
 	var timestampStr string
 	err := DB.QueryRow(`SELECT id, employee_id, employee_name, timestamp, action, status_code, latitude, longitude, status
@@ -2177,7 +2112,6 @@ func ApproveValidation(validationID int, adminID int) error {
 		v.Timestamp = t
 	}
 
-	// Inserisci il record nella tabella records
 	inserted, err := InsertRecord(v.EmployeeID, v.EmployeeName, v.Timestamp, v.Action, v.StatusCode, "web", v.Latitude, v.Longitude)
 	if errors.Is(err, ErrDuplicateRecord) {
 		return fmt.Errorf("esiste gia una marcatura web/manuale con gli stessi dati")
@@ -2189,14 +2123,12 @@ func ApproveValidation(validationID int, adminID int) error {
 		return fmt.Errorf("esiste gia una marcatura web/manuale con gli stessi dati")
 	}
 
-	// Aggiorna lo stato della validazione
 	now := time.Now().Format(time.RFC3339)
 	_, err = DB.Exec(`UPDATE pending_validations SET status = 'approved', reviewed_by = ?, reviewed_at = ? WHERE id = ?`,
 		adminID, now, validationID)
 	return err
 }
 
-// RejectValidation rifiuta una richiesta pendente
 func RejectValidation(validationID int, adminID int) error {
 	var status string
 	err := DB.QueryRow(`SELECT status FROM pending_validations WHERE id = ?`, validationID).Scan(&status)
@@ -2213,14 +2145,12 @@ func RejectValidation(validationID int, adminID int) error {
 	return err
 }
 
-// CustomHoliday rappresenta una data considerata festiva a livello aziendale
 type CustomHoliday struct {
 	ID          int    `json:"id"`
-	Date        string `json:"date"` // Formato YYYY-MM-DD
+	Date        string `json:"date"`
 	Description string `json:"description"`
 }
 
-// GetCustomHolidays restituisce l'elenco di tutte le festività personalizzate
 func GetCustomHolidays() ([]CustomHoliday, error) {
 	query := `SELECT id, date, description FROM custom_holidays ORDER BY date ASC`
 	rows, err := DB.Query(query)
@@ -2245,14 +2175,12 @@ func GetCustomHolidays() ([]CustomHoliday, error) {
 	return holidays, nil
 }
 
-// AddCustomHoliday aggiunge una nuova festività personalizzata
 func AddCustomHoliday(date string, description string) error {
 	query := `INSERT INTO custom_holidays (date, description) VALUES (?, ?)`
 	_, err := DB.Exec(query, date, description)
 	return err
 }
 
-// DeleteCustomHoliday elimina una festività personalizzata
 func DeleteCustomHoliday(id int) error {
 	query := `DELETE FROM custom_holidays WHERE id = ?`
 	_, err := DB.Exec(query, id)

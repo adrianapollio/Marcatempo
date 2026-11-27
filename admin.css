@@ -1,17 +1,12 @@
 :root {
-    /* Custom Blue Accents matching Employee Portal */
     --primary: #0056b3;
     --primary-dark: #003d82;
     --primary-light: #e8f0fe;
-    --secondary: #757575;
     --success: #2e7d32;
-    --success-light: #edf7ed;
     --danger: #d32f2f;
-    --danger-light: #fdeded;
     --warning: #ed6c02;
     --warning-light: #fff4e5;
     --info: #0288d1;
-    --info-light: #e5f6fd;
 
     --text-dark: #1a1c1e;
     --text-secondary: #42474e;
@@ -28,16 +23,12 @@
     --empty-text: #c5221f;
 
     --header-bg: #ffffff;
-    --header-text: #202124;
 
     --input-bg: #ffffff;
     --input-border: #c4c7cf;
     --input-text: #1a1c1e;
 
-    /* Elevation (Shadows) */
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
     --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
@@ -89,20 +80,6 @@ pre,
     }
 }
 
-@keyframes rotate {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-.rotating {
-    animation: rotate 1s linear infinite;
-}
-
 .header {
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
     color: white;
@@ -139,7 +116,6 @@ pre,
     padding: 20px;
 }
 
-/* Form Elements */
 .form-group {
     margin-bottom: 20px;
     text-align: left;
@@ -165,7 +141,6 @@ input[type="number"] {
     appearance: textfield;
 }
 
-/* MUI Outlined Input mimic */
 input[type="text"],
 input[type="number"],
 input[type="password"],
@@ -195,40 +170,6 @@ select:focus {
     outline: none;
 }
 
-.password-wrapper {
-    position: relative;
-}
-
-.password-wrapper input {
-    padding-right: 48px;
-}
-
-.password-toggle {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px;
-    color: var(--text-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.2s;
-}
-
-.password-toggle:hover {
-    color: var(--primary);
-}
-
-.password-toggle svg {
-    width: 22px;
-    height: 22px;
-}
-
-/* MUI Contained Button mimic */
 button {
     padding: 6px 16px;
     font-size: 0.875rem;
@@ -267,7 +208,6 @@ button:active {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* MUI Outlined Button mimic */
 .btn-secondary {
     background-color: transparent;
     color: var(--primary);
@@ -303,7 +243,6 @@ button:active {
     background-color: #bd2130;
 }
 
-/* Tab Navigation */
 .tab-navigation {
     display: flex;
     gap: 10px;
@@ -336,7 +275,6 @@ button:active {
     box-shadow: 0 2px 4px rgba(0, 86, 179, 0.2);
 }
 
-/* Empty state styling */
 .month-nav {
     height: 48px;
     display: flex;
@@ -443,23 +381,6 @@ button:active {
     color: var(--danger);
 }
 
-.month-nav-picker {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    cursor: pointer;
-    border-left: 1px solid var(--input-border);
-    color: var(--text-secondary);
-    transition: background-color 0.2s;
-}
-
-.month-nav-picker:hover {
-    background-color: var(--primary-light);
-    color: var(--primary);
-}
-
 .period-nav-row {
     display: flex;
     gap: 10px;
@@ -508,8 +429,6 @@ button:active {
     box-shadow: none;
 }
 
-/* Screens */
-#loginScreen,
 #dashboardScreen {
     display: none;
 }
@@ -531,7 +450,6 @@ button:active {
     }
 }
 
-/* Dashboard specific */
 .filters-bar {
     background: var(--primary-light);
     border: 1px solid var(--border);
@@ -544,7 +462,6 @@ button:active {
     align-items: flex-end;
     position: sticky;
     top: 82px;
-    /* Adjusted to header height (~82px) */
     z-index: 999;
 }
 
@@ -608,11 +525,6 @@ button:active {
     margin-top: 18px;
     padding-top: 16px;
     border-top: 1px solid rgba(0, 0, 0, 0.12);
-}
-
-.filter-actions {
-    display: flex;
-    gap: 10px;
 }
 
 .table-container {
@@ -692,7 +604,6 @@ button:active {
     font-weight: 400;
 }
 
-/* Pagination Settings (MUI TablePagination mimic) */
 .pagination {
     display: flex;
     justify-content: flex-end;
@@ -801,7 +712,6 @@ button:active {
     color: var(--text-light);
 }
 
-/* Anomalies highlighting */
 .row-anomaly {
     background-color: var(--anomaly-bg);
 }
@@ -832,12 +742,6 @@ button:active {
     color: var(--danger);
 }
 
-#loginScreen .content-inner {
-    max-width: 420px;
-    margin: 0 auto;
-}
-
-/* Top Actions */
 .top-actions {
     display: flex;
     align-items: center;
@@ -884,7 +788,6 @@ button:active {
     padding: 6px 10px;
 }
 
-/* Hamburger button hidden by default on desktop */
 .hamburger-btn {
     display: none;
     background: transparent;
@@ -893,7 +796,6 @@ button:active {
     padding: 8px;
     cursor: pointer;
     z-index: 101;
-    /* Reset global button styles */
     width: auto;
     margin: 0;
     min-width: 0;
@@ -936,7 +838,6 @@ button:active {
     flex-shrink: 0;
 }
 
-/* Responsive nav: use hamburger before labels get cramped */
 @media (max-width: 1280px) {
     .header {
         flex-direction: row;
@@ -1023,7 +924,6 @@ button:active {
     }
 }
 
-/* Custom Modal */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -1198,15 +1098,10 @@ button:active {
     color: var(--primary);
 }
 
-.mobile-detail-hint {
-    display: none;
-}
-
 .mobile-only-col {
     display: none;
 }
 
-/* Responsive Mobile Layout */
 @media (max-width: 768px) {
     body {
         padding: 10px;
@@ -1220,7 +1115,6 @@ button:active {
         flex-direction: row;
         align-items: center;
         justify-content: flex-start;
-        /* Align left */
         position: sticky;
         top: 0;
         z-index: 1200;
@@ -1229,13 +1123,9 @@ button:active {
     .hamburger-btn {
         display: block;
         order: -1;
-        /* Move to the left of the title */
         margin-right: 15px;
-        /* Spacing from title */
         margin-left: -10px;
-        /* Pull further to the left edge */
         padding: 12px;
-        /* Bigger touch target */
     }
 
     .header-title {
@@ -1245,7 +1135,6 @@ button:active {
 
     .top-actions {
         display: none !important;
-        /* Hide default stack layout */
         position: absolute;
         top: 100%;
         left: 0;
@@ -1261,27 +1150,8 @@ button:active {
         gap: 8px;
     }
 
-    .top-actions.show-mobile-menu {
-        display: flex !important;
-        /* Display when toggled */
-        animation: slideDown 0.2s ease-out;
-    }
-
-    @keyframes slideDown {
-        from {
-            opacity: 0;
-            transform: translateY(-10px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
     .top-actions .btn-icon-only {
         color: var(--text-dark);
-        /* Dark text for white dropdown */
         justify-content: flex-start;
     }
 
@@ -1291,16 +1161,13 @@ button:active {
 
     .top-actions .btn-logout {
         color: white;
-        /* Keep logout button visible */
     }
 
     .btn-icon-only {
         width: 100%;
-        /* Take full width on mobile */
         justify-content: center;
         font-size: 14px;
         padding: 12px 10px;
-        /* larger tap target */
     }
 
     .btn-logout {
@@ -1377,17 +1244,6 @@ button:active {
         gap: 12px;
     }
 
-    .filter-actions {
-        margin-left: auto;
-        width: auto;
-        margin-top: 0;
-    }
-
-    .filter-actions button {
-        width: auto;
-        padding: 8px 12px;
-    }
-
     .month-nav {
         height: 44px;
         padding: 3px;
@@ -1420,7 +1276,6 @@ button:active {
         padding: 20px 15px;
     }
 
-    /* Sticky columns for horizontal scrolling */
     .attendance-table th:nth-child(1),
     .attendance-table td:nth-child(1) {
         position: sticky;
@@ -1459,7 +1314,6 @@ button:active {
         background-color: var(--header-bg);
     }
 
-    /* Background resets for sticky hover/states */
     .attendance-table tbody tr.row-anomaly td:nth-child(1),
     .attendance-table tbody tr.row-anomaly td:nth-child(2) {
         background-color: var(--anomaly-bg);
@@ -1539,10 +1393,6 @@ button:active {
 
     #mainAttendanceTable tbody tr.mobile-detail-row {
         cursor: default;
-    }
-
-    .mobile-detail-hint {
-        display: none;
     }
 
     .mobile-detail-hint-col {
@@ -1654,21 +1504,9 @@ button:active {
 
     @media print {
 
-        .sidebar,
-        .top-bar,
-        .filters-section,
         .tab-navigation,
-        .pagination,
-        .actions-bar,
-        .btn,
-        .no-print {
+        .pagination {
             display: none !important;
-        }
-
-        .main-content {
-            margin: 0 !important;
-            padding: 0 !important;
-            width: 100% !important;
         }
 
         .table-container {
@@ -1704,7 +1542,6 @@ button:active {
     }
 }
 
-/* ---- Toast Notifications ---- */
 .toast-container {
     position: fixed;
     bottom: 20px;
@@ -1769,7 +1606,6 @@ button:active {
     height: 20px;
 }
 
-/* --- Custom Multi-Select Component --- */
 .multi-select-container {
     position: relative;
     width: 100%;
@@ -1933,7 +1769,6 @@ button:active {
     background: #252525;
 }
 
-/* Admin side-drawer menu (same style direction as system-admin) */
 @media (max-width: 1280px) {
     .container {
         clip-path: none;

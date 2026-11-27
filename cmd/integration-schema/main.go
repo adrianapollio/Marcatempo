@@ -1,5 +1,3 @@
-// integration-schema prepares export metadata on an existing, backed-up copy.
-// It never contacts Keycloak and never creates a missing attendance database.
 package main
 
 import (
@@ -36,8 +34,6 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	// Use an absolute SQLite file URI without introducing an authority for a
-	// Windows drive (file:C:/..., rather than file://C:/...). Escape path data.
 	u := url.URL{Path: filepath.ToSlash(abs)}
 	query := url.Values{"mode": []string{"rw"}}
 	if *operation == "validate" {

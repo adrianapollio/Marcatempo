@@ -36,21 +36,17 @@ services:
       - ANVIZ_HEALTHCHECK_INCLUDE_INACTIVE=${ANVIZ_HEALTHCHECK_INCLUDE_INACTIVE:-true}
       - ANVIZ_HEALTHCHECK_EVENT_BUFFER=${ANVIZ_HEALTHCHECK_EVENT_BUFFER:-100}
       - ADMIN_SYNTHETIC_ABSENCE_LOOKBACK_DAYS=${ADMIN_SYNTHETIC_ABSENCE_LOOKBACK_DAYS:-0}
-      # Mappa alias dipendenti senza accesso DB: ALIAS_ID>CANONICAL_ID,ALIAS_ID>CANONICAL_ID
       - EMPLOYEE_ALIAS_MAPPINGS=${EMPLOYEE_ALIAS_MAPPINGS:-}
-      # Se true, disabilita prima tutti gli alias DB e poi applica solo quelli da env
       - EMPLOYEE_ALIAS_REPLACE=${EMPLOYEE_ALIAS_REPLACE:-false}
-      # off: alias legacy; shadow: sola verifica; active: risoluzione temporale per persona
       - BADGE_HISTORY_MODE=${BADGE_HISTORY_MODE:-off}
       - PEOPLE_ONBOARDING_ENABLED=${PEOPLE_ONBOARDING_ENABLED:-false}
-      # Bootstrap opzionale del system admin (senza hardcode nel repo)
       - DEFAULT_SYSTEM_ADMIN_PASSWORD=${DEFAULT_SYSTEM_ADMIN_PASSWORD:-}
 
   nginx:
     build:
       context: .
       dockerfile: Dockerfile.nginx
-    image: zibola/marcatempo-nginx:latest
+    image: ${MARCATEMPO_NGINX_IMAGE:-zibola/marcatempo-nginx:latest}
     container_name: marcatempo_proxy
     ports:
       - "80:80"

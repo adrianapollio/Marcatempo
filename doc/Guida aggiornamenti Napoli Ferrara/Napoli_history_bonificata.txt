@@ -1,0 +1,1318 @@
+﻿HISTORY BONIFICATA NAPOLI
+Revisione del 23 novembre 2026
+
+Repertorio storico annotato. Non e uno script e non va eseguito in sequenza.
+I comandi conservati non sono certificati come riusciti; usare la guida per la procedura comune.
+H indica il numero nella history originale; la riga fisica e H+1 in questi due file.
+Sono rimossi numeri di history, prompt e output. Le continuazioni certe sono riunite.
+Le ripetizioni testuali sono accorpate conservando tutti i riferimenti.
+Comandi diversi o parametri diversi restano distinti. I dati personali non necessari sono omessi.
+
+RIEPILOGO DELLA BONIFICA
+OUTPUT: 881 righe originali
+UPDATE: 718 righe originali
+CODICE_DATI: 556 righe originali
+DATI_BADGE: 343 righe originali
+VERIFICA: 335 righe originali
+FRAMMENTO: 255 righe originali
+CONTESTO: 203 righe originali
+SFTP_CRON: 102 righe originali
+BACKUP: 80 righe originali
+CONFIGURAZIONE: 79 righe originali
+RISCHIO: 62 righe originali
+SISTEMA: 46 righe originali
+RUMORE: 34 righe originali
+ERRORE: 24 righe originali
+CONTAMINAZIONE: 15 righe originali
+
+Unita testuali conservate dopo accorpamento: 420
+
+LEGENDA
+UPDATE: aggiornamento storico, con contesto da rendere esplicito.
+VERIFICA: consultazione o diagnostica.
+BACKUP: riferimento storico, non ripristino autorizzato o collaudato.
+SISTEMA: manutenzione Alpine o boot, da gestire in intervento separato.
+CONFIGURAZIONE e CONTESTO: materiale da riesaminare, non impostazioni approvate.
+
+AGGIORNAMENTI APPLICATIVI STORICI
+=================================
+
+[N0009] H15
+docker pull zibola/marcatempo:tag
+
+[N0010] H16, H42, H58, H68, H171, H180, H201, H220, H293, H1997
+docker pull zibola/marcatempo:latest
+
+[N0011] H18, H71, H240, H244, H250, H255, H260, H262, H267, H276, H282, H286, H289, H292, H430, H810, H819, H907, H929
+docker compose up -d
+
+[N0023] H63
+docker stop zibola/marcatempo:latest
+
+[N0024] H64
+docker stop marcatempo
+
+[N0031] H89, H96
+docker-compose  pull
+
+[N0032] H90, H95, H99, H106, H109, H116, H139, H145, H165, H174, H177, H179, H185, H295, H297, H300, H303, H305, H317, H321, H323, H330, H332, H334, H336, H338, H341, H344, H346, H348, H352, H355, H358, H362, H366, H370, H375, H380, H385, H387, H389, H392, H394, H397, H402, H406, H408, H410, H412, H414, H416, H418, H420, H422, H424, H427, H434, H437, H440, H443, H445, H448, H452, H455, H457, H460, H464, H468, H470, H473, H476, H479, H482, H485, H488, H491, H494, H497, H500, H502, H505, H507, H511, H515, H517, H519, H522, H526, H528, H534, H536, H548, H565, H568, H643, H647, H650, H653, H657, H660, H663, H668, H671, H677, H682, H685, H689, H692, H695, H698, H701, H704, H707, H710, H713, H716, H719, H722, H726, H729, H732, H735, H738, H741, H744, H747, H750, H753, H756, H759, H763, H766, H769, H773, H776, H779, H782, H786, H790, H793, H796, H822, H825, H828, H831, H834, H838, H841, H844, H847, H850, H853, H856, H862, H865, H975, H1047, H1050, H1056, H1183, H1232, H1240, H1301, H1925, H1935, H1998, H2647, H2651, H2653, H2657, H2669, H2691, H2695, H2697, H2699, H2701, H2703, H2705, H2707, H2711, H2714, H2716, H2718, H2720, H2722, H2724, H2726, H2728, H2731, H2734, H2736, H2738, H2740, H2742, H2744, H2746, H2748, H2751, H2753, H2755, H2757, H2759, H2762, H2765, H2784, H2786, H2788, H2795, H2812, H2820, H2850, H2853, H2856, H2859, H2871, H2873, H2887, H2889, H2891, H2893, H2895, H2897, H2899, H2902, H2904, H2906, H2908, H2911, H3273
+docker-compose up -d
+
+[N0035] H97, H104, H107, H112, H124, H133, H136, H142, H164, H173, H176, H347, H351, H359, H363, H367, H372, H377, H381, H390, H398, H403, H428, H432, H435, H438, H441, H446, H449, H453, H456, H458, H461, H463, H466, H469, H471, H474, H477, H480, H483, H486, H489, H492, H495, H498, H501, H503, H506, H509, H512, H516, H518, H520, H524, H530, H539, H545, H550, H563, H566, H646, H648, H651, H655, H658, H661, H665, H670, H674, H680, H683, H686, H690, H693, H696, H699, H702, H705, H708, H711, H714, H717, H720, H723, H727, H730, H733, H736, H739, H742, H745, H748, H751, H754, H757, H761, H764, H767, H770, H774, H777, H780, H783, H788, H791, H794, H820, H823, H826, H829, H832, H836, H839, H842, H845, H848, H851, H854, H860, H863, H1049, H1158, H1182, H1185, H1210, H1227, H1235, H1260, H1299, H1924, H1934, H1953, H2646, H2652, H2668, H2787, H2819, H2849, H2852, H2857, H2872, H2886, H2890, H2892, H2910
+docker-compose down
+
+[N0036] H98, H105, H108, H114, H125, H134, H178, H350, H360, H364, H368, H373, H378, H383, H386, H388, H393, H396, H400, H404, H407, H409, H411, H413, H415, H417, H419, H421, H423, H426, H429, H431, H433, H436, H439, H442, H444, H447, H450, H454, H459, H462, H467, H472, H475, H478, H481, H484, H487, H490, H493, H496, H499, H504, H510, H521, H525, H527, H535, H540, H547, H567, H649, H652, H656, H659, H662, H666, H675, H681, H684, H688, H691, H694, H697, H700, H703, H706, H709, H712, H715, H718, H721, H724, H728, H731, H734, H737, H740, H743, H746, H749, H752, H755, H758, H762, H765, H768, H772, H775, H778, H781, H785, H789, H792, H795, H821, H824, H827, H830, H833, H837, H840, H843, H846, H849, H852, H855, H861, H864, H1048, H1143, H1149, H1155, H1303, H1910, H1914, H1923, H1933, H2645, H2690, H2694, H2696, H2698, H2700, H2702, H2704, H2706, H2710, H2713, H2715, H2717, H2719, H2721, H2723, H2725, H2727, H2730, H2732, H2735, H2737, H2739, H2741, H2743, H2745, H2747, H2749, H2752, H2754, H2756, H2758, H2761, H2764, H2783, H2785, H2794, H2811, H2855, H2870, H2894, H2896, H2898, H2901, H2903, H2905, H2907
+docker-compose pull
+
+[N0045] H172, H181
+docker pull zibola/marcatempo-nginx:latest
+
+[N0046] H182, H1003, H1005, H1035
+docker-compose stop marcatempo
+
+[N0047] H183
+docker-compose stop marcatempo nginx
+
+[N0048] H187, H190, H192, H197, H247, H302, H304, H316, H320, H322, H326, H329, H331, H333, H335, H337, H340, H343, H345, H353, H943, H2649
+docker-compose pull marcatempo
+
+[N0049] H188
+docker compose up -d marcatempo
+
+[N0050] H191, H193, H248, H327, H944
+docker-compose up -d marcatempo
+
+[N0052] H202, H211, H217, H226, H3061, H3104
+docker stop marcatempo_app
+
+[N0067] H239, H249, H259
+docker compose pull
+
+[N0068] H241, H254, H257, H261, H263, H272, H274, H280, H283, H287, H290, H2654, H2666, H2864
+docker compose down
+
+[N0072] H264
+docker stop $(docker ps -aq) 2>/dev/null; docker rm $(docker ps -aq) 2>/dev/null
+
+[N0078] H294
+docker-compose up
+
+[N0079] H296
+docker-compose up --d
+
+[N0080] H325, H328
+docker pull marcatempo
+
+[N0081] H349
+docker-compose restart marcatempo
+
+[N0083] H395
+docker-compose build
+
+[N0084] H508, H514, H531, H2818, H2821, H2851, H2854, H2858
+docker-compose restart
+
+[N0089] H538
+docker-compose up -d --build
+
+[N0090] H541
+docker-compose up -d --force-recreate marcatempo
+
+[N0092] H676, H1300
+docker-compose up-d
+
+[N0093] H797, H3437
+docker-compose stop
+
+[N0095] H805, H811, H813, H817, H867
+docker compose stop marcatempo
+
+[N0115] H1028, H1040, H1046
+docker-compose start marcatempo
+
+[N0126] H1065, H1144, H1150, H1156, H1167, H1195, H1222, H1243, H1288, H1304, H1318, H1328, H1341, H1352, H1911, H1915, H1930, H1943, H1947, H1955
+docker-compose up -d --force-recreate
+
+[N0133] H1139
+git checkout dev
+
+[N0134] H1140, H2914
+git pull --ff-only origin dev
+
+[N0135] H1141
+docker-compose up -d --build --force-recreate
+
+[N0276] H2883, H3368, H3378
+docker compose up -d --force-recreate marcatempo
+
+[N0279] H2912
+git fetch origin
+
+[N0281] H3019
+docker compose build marcatempo
+
+[N0283] H3032, H3159, H3284, H3293, H3321
+docker compose up -d --no-deps --force-recreate marcatempo
+
+[N0288] H3072, H3117, H3446
+docker start marcatempo_app
+
+[N0291] H3139
+docker load -i marcatempo-20260720-badge-shadow.tar
+
+[N0308] H3307
+docker load -i marcatempo-20260720-badge-active.tar
+
+[N0318] H3422
+docker compose start marcatempo
+
+[N0321] H3438
+docker-compose -f docker-compose.yml build --pull nginx
+
+[N0322] H3440
+docker-compose -f docker-compose.yml up -d --no-deps --no-build nginx
+
+[N0326] H3448
+docker restart marcatempo_proxy
+
+[N0337] H3467
+docker stop --time 60 marcatempo_proxy marcatempo_app
+
+[N0407] H3689
+docker stop --timeout 60 marcatempo_proxy marcatempo_app
+
+[N0410] H3692
+docker-compose -f docker-compose.yml up -d --no-build --pull never
+
+VERIFICHE E DIAGNOSTICA
+=======================
+
+[N0001] H0, H11, H52, H73, H149, H152, H155, H196, H1922, H3365
+ip a
+
+[N0008] H10, H13, H25, H37, H47, H50, H54, H59, H67, H69, H91, H93, H100, H110, H115, H117, H120, H140, H146, H154, H157, H166, H168, H175, H186, H205, H277, H979, H982, H1051, H1066, H1071, H1145, H1151, H1168, H1252, H1257, H1291, H1312, H3361
+docker ps
+
+[N0013] H26, H28, H38, H43, H49, H56
+docker images
+
+[N0014] H27
+docker images ls
+
+[N0018] H35
+git branch
+
+[N0019] H44
+docker run -d --name marcatempo marcatempo-marcatempo
+
+[N0020] H45
+docker run -d --name marcatempo marcatempo
+
+[N0021] H46
+docker run -d --name marcatempo zibola/marcatempo:latest
+
+[N0022] H48, H51
+docker inspect zibola/marcatempo
+
+[N0030] H88
+docker-compose
+
+[N0033] H92
+docker inspect marcatempo_proxy
+
+[N0034] H94, H160
+docker inspect marcatempo_app
+
+[N0037] H103, H111, H118, H123, H141, H147, H158, H163, H167, H206, H207, H224, H233, H246
+docker logs marcatempo_app
+
+[N0038] H122
+docker exec -it marcatempo_app /bin/bash
+
+[N0041] H150, H156
+ping 8.8.8.8
+
+[N0043] H161
+docker inspect marcatempo_app |more
+
+[N0044] H162, H169
+ping 192.168.1.245
+
+[N0053] H204
+docker run -d --name marcatempo_app --network host -v ./attendance.db:/app/attendance.db -e TZ=Europe/Rome zibola/marcatempo:latest
+
+[N0057] H216
+docker run -d --name marcatempo_app --network host -v $(pwd):/app -e TZ=Europe/Rome zibola/marcatempo:latest
+
+[N0058] H221
+docker run -d --name marcatempo_app\ --network host \ -v$(pwd):/data \ -e DB_PATH=/data/attendance.db \ -e TZ=Europe/Rome \ zibola/marcatempo:latest
+
+[N0059] H223, H231
+docker run -d --name marcatempo_app --network host -v $(pwd):/data -e DB_PATH=/data/attendance.db -e TZ=Europe/Rome zibola/marcatempo:latest
+
+[N0060] H225
+ls -la /root/marcatempo
+
+[N0062] H234
+ls -ld attendance.db
+
+[N0069] H245, H251, H2658, H2662, H2863, H3021
+docker compose ps
+
+[N0070] H252, H278
+docker logs marcatempo_app --tail 20
+
+[N0071] H253
+docker logs marcatempo_proxy --tail 200
+
+[N0073] H268
+docker exec marcatempo_proxy cat /var/log/nginx/error.log
+
+[N0074] H270
+curl -I http://localhost:8080/api/employees
+
+[N0075] H271
+curl -I https://localhost:8080/api/employees
+
+[N0077] H279
+docker logs marcatempo_proxy --tail 20
+
+[N0082] H356
+docker logs marcatempo_app --tail 50
+
+[N0085] H523
+docker logs -f marcatempo_app
+
+[N0086] H532, H542, H544, H549, H569, H644
+docker-compose logs -f marcatempo
+
+[N0087] H533
+docker-compose logs
+
+[N0088] H537
+docker-compose logs  -f
+
+[N0091] H543, H654, H664, H669, H672, H678
+docker-compose logs -f
+
+[N0098] H857
+curl "http://192.168.1.206:8080/api/attendances?start_date=2026-03-25&end_date=2026-03-25&employee_id=53"
+
+[N0100] H878, H880
+ls -la /tmp/marcatempo-tools
+
+[N0101] H879, H881
+ls -la /tmp/anviz-import
+
+[N0103] H989, H1061, H2671
+ls -la
+
+[N0110] H1013
+ls "./data/excels/30 marzo - 1 aprile mattina (245).xlsx"
+
+[N0111] H1014
+ls "./data/excels/30 marzo - 1 aprile mattina (246).xlsx"
+
+[N0116] H1029, H1034
+ls -lah ./data/excels
+
+[N0122] H1060, H1202, H2670, H3451
+pwd
+
+[N0123] H1062, H1070, H1128
+ls -la runtime/certs
+
+[N0127] H1067, H1075, H3444
+docker logs --tail 50 marcatempo_proxy
+
+[N0128] H1068, H1085, H1146, H1173, H1233, H1313
+docker logs --tail 50 marcatempo_app
+
+[N0129] H1069, H1120
+ls -la runtime/data
+
+[N0130] H1135, H1162
+ls -lh data/attendance.db
+
+[N0131] H1136
+ls -lh runtime/data/attendance.db
+
+[N0132] H1137, H1153, H1223, H1225, H1253, H1292, H1334, H1344
+docker logs --tail 20 marcatempo_app
+
+[N0136] H1147, H1152
+docker logs --tail 30 marcatempo_proxy
+
+[N0140] H1163
+ls -lh data/attendance.db-wal
+
+[N0141] H1164
+ls -lh data/attendance.db-shm
+
+[N0142] H1165
+ls -lh certs/server.crt
+
+[N0143] H1166
+ls -lh certs/server.key
+
+[N0144] H1169, H1199
+docker logs --tail 30 marcatempo_app
+
+[N0145] H1170, H1200, H1293, H1314
+docker logs --tail 20 marcatempo_proxy
+
+[N0146] H1179
+ls -lh ~/marcatempo/20260401_R.xlsx
+
+[N0154] H1196, H1204, H1248, H1251, H1289, H1294
+docker inspect marcatempo_app --format '{{range .Mounts}}{{println .Source "->" .Destination}}{{end}}'
+
+[N0155] H1197, H1287, H1290, H1295
+ls -lh runtime/data
+
+[N0156] H1198
+ls -lh runtime/certs
+
+[N0158] H1206, H1224
+ls -lh /root/marcatempo/data
+
+[N0159] H1207
+ls -lh /root/marcatempo/data/data
+
+[N0160] H1208
+ls -lh /root/marcatempo/runtime/data
+
+[N0176] H1244
+docker exec marcatempo_app printenv ANVIZ_AUTO_SYNC_STAFF
+
+[N0178] H1256, H1286
+ls -lh data
+
+[N0179] H1258, H1916, H1918
+docker logs --tail 10 marcatempo_app
+
+[N0203] H1319, H1321, H1323, H1329, H1333, H1335, H1342, H1345, H1353
+docker exec marcatempo_app printenv ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+
+[N0204] H1320
+docker logs --tail 100 marcatempo_app
+
+[N0205] H1322, H1324
+docker logs --tail 200 marcatempo_app | grep "DEDUPE pipeline"
+
+[N0207] H1330
+docker logs --tail 120 marcatempo_app
+
+[N0208] H1331
+docker-compose logs --tail10
+
+[N0209] H1332
+docker logs --tail 10
+
+[N0210] H1336, H1343
+docker logs -f marcatempo_app | grep "DEDUPE pipeline"
+
+[N0213] H1912
+docker logs --tail 40 marcatempo_app
+
+[N0214] H1917
+docker logs --tail 5 marcatempo_app
+
+[N0215] H1919
+docker logs --since "2026-04-02T17:45:00" marcatempo_app
+
+[N0216] H1920
+docker logs --since "2026-04-02T16:00:00" marcatempo_app | grep "device=2" | grep "Attendance record scaricato\|DEDUPE pipeline resolved\|DEDUPE pipeline commit ok"
+
+[N0218] H1932
+docker logs --tail 200 marcatempo_app | grep "staff sync"
+
+[N0219] H1936
+docker logs --tail 400 marcatempo_app 2>&1 | grep -E "Attendance record scaricato|DEDUPE pipeline resolved|DEDUPE pipeline commit ok" | tail -n 50
+
+[N0220] H1940, H1944, H1948
+docker inspect marcatempo_app --format '{{range .Config.Env}}{{println .}}{{end}}' | grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+
+[N0222] H1952
+docker logs --tail 200 marcatempo_app 2>&1 | tail -n 10
+
+[N0223] H1975, H1976, H1977, H1978
+curl -s -c /tmp/system.cookie  -H "Content-Type: application/json"  -d '{"password":"brt2026"}'  http://127.0.0.1:8080/api/system/login
+
+[N0224] H1986
+docker exec marcatempo_app env | grep SIMPLIFIED
+
+[N0225] H1989
+ls -l runtime/data/attendance.db
+
+[N0228] H2595
+ls -l
+
+[N0230] H2659, H2663
+docker compose logs --since 10m nginx
+
+[N0231] H2660, H2664
+docker compose logs --since 10m marcatempo
+
+[N0232] H2661, H2665
+docker compose exec nginx wget -S -O- http://marcatempo:8080/admin
+
+[N0233] H2672
+ls -la Dockerfile Dockerfile.nginx docker-compose.yml
+
+[N0237] H2676
+docker compose logs --since 5m nginx
+
+[N0238] H2677
+docker compose logs --since 5m marcatempo
+
+[N0242] H2681
+docker compose logs --since 2m nginx
+
+[N0244] H2687, H2689
+docker compose exec nginx nginx -t
+
+[N0250] H2772
+docker logs marcatempo_app --tail 100
+
+[N0252] H2790
+docker compose logs -f marcatempo
+
+[N0253] H2796, H2810
+docker compose logs --since=20m marcatempo | grep -E "ANVIZ sync run|login successful|timeout|unreachable|attendance chunk summary|finished sync"
+
+[N0254] H2797, H2801, H2806, H2823, H2835
+docker exec marcatempo_app printenv ANVIZ_AUTO_ATTENDANCE_MODE
+
+[N0255] H2798, H2802, H2807, H2824, H2830, H2837
+docker exec marcatempo_app printenv ANVIZ_MANUAL_ATTENDANCE_MODE
+
+[N0256] H2799, H2803, H2808, H2825, H2831, H2839
+docker exec marcatempo_app printenv ANVIZ_COMMAND_DELAY_MS
+
+[N0257] H2809, H2827, H2833, H2842
+docker exec marcatempo_app printenv ANVIZ_DEVICES
+
+[N0258] H2815
+docker compose logs --since=30m marcatempo | grep "device=1\|device=2"
+
+[N0259] H2822, H2829
+docker exec marcatempo_app printenv ANVIZ_SYNC_ENABLED
+
+[N0260] H2826, H2832, H2841
+docker exec marcatempo_app printenv ANVIZ_HEALTHCHECK_ENABLED
+
+[N0261] H2860, H2866
+docker exec marcatempo_app sh -lc 'echo "DEVICES=<$ANVIZ_DEVICES>"; echo "ACTIVE_IDS=<$ANVIZ_ACTIVE_DEVICE_IDS>"; echo "SYNC=<$ANVIZ_SYNC_ENABLED>"'
+
+[N0263] H2862
+docker compose logs --since=30m marcatempo | grep -E "Configurazione device Anviz caricata|nessun device e attivo|ANVIZ_ACTIVE_DEVICE_IDS="
+
+[N0265] H2867
+docker compose logs --since=5m marcatempo | grep -E "Configurazione device Anviz caricata|attivi="
+
+[N0266] H2868
+docker inspect -f '{{.State.StartedAt}}' marcatempo_app
+
+[N0267] H2869
+docker compose logs --tail=300 marcatempo | grep -E "Configurazione device Anviz caricata|ANVIZ sync run|Server in ascolto"
+
+[N0272] H2878, H2882
+docker compose config | grep ANVIZ
+
+[N0277] H2884
+docker inspect marcatempo_app --format '{{range .Config.Env}}{{println .}}{{end}}' | grep '^ANVIZ_'
+
+[N0278] H2885
+docker logs marcatempo_app 2>&1 | grep -E 'Configurazione device Anviz|ANVIZ_DEVICES non impostato|Anviz background sync'
+
+[N0280] H2913
+git status --short
+
+[N0284] H3036
+docker compose logs --since=5m marcatempo | grep 'Alias dipendenti'
+
+[N0285] H3048
+ls -lh badge-inventory-napoli.csv
+
+[N0289] H3119, H3128, H3160
+docker ps --filter name=marcatempo_app
+
+[N0292] H3140, H3141
+docker image inspect zibola/marcatempo:20260720-badge-shadow  --format 'Nuova={{.Id}} arch={{.Architecture}}'
+
+[N0293] H3142, H3143
+docker inspect marcatempo_app  --format 'Attuale={{.Image}}'
+
+[N0299] H3161, H3162
+docker inspect marcatempo_app  --format 'Immagine={{.Config.Image}} stato={{.State.Status}}'
+
+[N0300] H3168, H3169
+docker logs --since 10m --tail 100 marcatempo_app
+
+[N0301] H3274, H3275, H3276
+docker logs --since 15m marcatempo_app 2>&1 | grep -E 'starting sync|finished sync|attendance chunk summary' | tail -n 10
+
+[N0305] H3287, H3288, H3289
+docker logs --since 10m marcatempo_app 2>&1 | grep -E 'mode=manual|new-records diagnostic|finished sync|scope=attendance' | tail -n 30
+
+[N0310] H3310, H3311
+docker image inspect zibola/marcatempo:20260720-badge-active  --format 'immagine={{.Id}} arch={{.Architecture}}'
+
+[N0314] H3324
+grep -q "Server in ascolto sulla porta 8080"
+
+[N0315] H3332, H3333, H3334
+docker exec marcatempo_proxy  wget -q -O /dev/null http://marcatempo:8080/ && echo "NAPOLI ACTIVE RAGGIUNGIBILE"
+
+[N0316] H3359, H3360
+docker logs --since 24h marcatempo_app 2>&1 | grep -E 'Errore lettura presenze|interval_missing|ambiguous|panic|fatal'
+
+[N0323] H3441
+docker exec marcatempo_proxy nginx -v
+
+[N0324] H3443, H3447, H3449, H3475, H3477, H3483, H3512, H3598, H3652, H3694
+docker ps -a --filter name=marcatempo
+
+[N0325] H3445
+docker logs --tail 80 marcatempo_app
+
+[N0327] H3450
+hostname
+
+[N0328] H3452
+df -h /root
+
+[N0329] H3453
+docker inspect --format '{{.Name}} {{range .Mounts}}{{.Source}} -> {{.Destination}}; {{end}}' marcatempo_app marcatempo_proxy
+
+[N0336] H3465
+docker inspect --format '{{.Name}} {{.State.Running}}' marcatempo_app marcatempo_proxy > "$mt_state"
+
+[N0357] H3511
+df -h /boot
+
+[N0359] H3514
+ls -lh /boot
+
+[N0366] H3593, H3647
+docker inspect --format '{{.Name}} stato={{.State.Status}} riavvio={{.HostConfig.RestartPolicy.Name}}' marcatempo_app marcatempo_proxy
+
+[N0369] H3597, H3651
+docker version --format 'Docker server: {{.Server.Version}}'
+
+BACKUP E RIPRISTINO STORICI
+===========================
+
+[N0107] H1006
+mkdir -p ./data/backups
+
+[N0108] H1007
+cp ./data/attendance.db ./data/backups/attendance.db.bak-2026-04-01-pre-anviz-direct-import
+
+[N0118] H1054, H1186, H1272
+mkdir -p runtime/data/backups
+
+[N0125] H1064
+cp -r data/backups/* runtime/data/backups/
+
+[N0151] H1192, H1280
+cp -a data/backups/. runtime/data/backups/ 2>/dev/null || true
+
+[N0180] H1261
+mkdir -p migration-backup-2026-04-02/runtime-before-fix
+
+[N0181] H1262
+mkdir -p migration-backup-2026-04-02/active-data
+
+[N0182] H1263
+mkdir -p migration-backup-2026-04-02/active-certs
+
+[N0183] H1264
+cp -a runtime/data/attendance.db migration-backup-2026-04-02/runtime-before-fix/ 2>/dev/null || true
+
+[N0184] H1265
+cp -a runtime/data/attendance.db-wal migration-backup-2026-04-02/runtime-before-fix/ 2>/dev/null || true
+
+[N0185] H1266
+cp -a runtime/data/attendance.db-shm migration-backup-2026-04-02/runtime-before-fix/ 2>/dev/null || true
+
+[N0186] H1267
+cp -a data/attendance.db migration-backup-2026-04-02/active-data/
+
+[N0187] H1268
+cp -a data/attendance.db-wal migration-backup-2026-04-02/active-data/ 2>/dev/null || true
+
+[N0188] H1269
+cp -a data/attendance.db-shm migration-backup-2026-04-02/active-data/ 2>/dev/null || true
+
+[N0189] H1270
+cp -a certs/server.crt migration-backup-2026-04-02/active-certs/ 2>/dev/null || true
+
+[N0190] H1271
+cp -a certs/server.key migration-backup-2026-04-02/active-certs/ 2>/dev/null || true
+
+[N0274] H2880
+cp .env .env.backup-$(date +%F-%H%M%S)
+
+[N0290] H3138
+sha256sum marcatempo-20260720-badge-shadow.tar
+
+[N0295] H3148
+cp docker-compose.yml "docker-compose.yml.pre-badge-shadow-$TS"
+
+[N0296] H3149
+cp .env ".env.pre-badge-shadow-$TS"
+
+[N0298] H3156, H3157, H3158
+docker image tag  sha256:75e0e19a3afdb203f756a47b05ede15e4304e616584da510727dd689b425fe62  zibola/marcatempo:pre-badge-shadow-20260720
+
+[N0307] H3306, H3309
+sha256sum -c marcatempo-20260720-badge-active.tar.sha256
+
+[N0312] H3314, H3315
+docker image tag "$CURRENT_IMAGE"  "zibola/marcatempo:pre-badge-active-$TS"
+
+[N0313] H3316
+cp .env ".env.pre-badge-active-$TS"
+
+[N0330] H3454
+mt_backup=$(mktemp -d /root/backup-napoli-XXXXXX)
+
+[N0331] H3457
+docker inspect marcatempo_app marcatempo_proxy > /root/backup-napoli-MaNFLB/configurazione-container.json
+
+[N0332] H3458
+docker inspect --format '{{.Name}} {{.State.Running}}' marcatempo_app marcatempo_proxy > /root/backup-napoli-MaNFLB/stato-iniziale.txt
+
+[N0333] H3459
+docker save -o /root/backup-napoli-MaNFLB/immagini.tar "$(docker inspect -f '{{.Image}}' marcatempo_app)" "$(docker inspect -f '{{.Image}}' marcatempo_proxy)"
+
+[N0334] H3460
+ls -lh /root/backup-napoli-MaNFLB/immagini.tar
+
+[N0335] H3464
+mt_state=/root/backup-napoli-MaNFLB/stato-prima-copia.txt
+
+[N0338] H3468
+docker cp -a marcatempo_app:/app/data /root/backup-napoli-MaNFLB/dati
+
+[N0339] H3469
+docker cp -a marcatempo_proxy:/etc/nginx/certs /root/backup-napoli-MaNFLB/certificati
+
+[N0340] H3470
+docker cp -a marcatempo_proxy:/etc/nginx/nginx.conf /root/backup-napoli-MaNFLB/nginx.conf
+
+[N0341] H3471
+tar -czf /root/backup-napoli-MaNFLB/progetto.tar.gz -C /root marcatempo
+
+[N0342] H3472
+docker export -o /root/backup-napoli-MaNFLB/filesystem-app.tar marcatempo_app
+
+[N0343] H3473
+docker export -o /root/backup-napoli-MaNFLB/filesystem-proxy.tar marcatempo_proxy
+
+[N0344] H3476
+ls -lh /root/backup-napoli-MaNFLB
+
+[N0345] H3478, H3484
+ls -lh /root/backup-napoli-MaNFLB/dati/attendance.db*
+
+[N0346] H3479, H3480
+tar -tzf /root/backup-napoli-MaNFLB/progetto.tar.gz >/dev/null && echo "Archivio progetto leggibile"
+
+[N0347] H3489
+tar -czf backup-napoli-MaNFLB.tar.gz backup-napoli-MaNFLB
+
+[N0348] H3490
+tar -tzf backup-napoli-MaNFLB.tar.gz >/dev/null
+
+[N0349] H3491
+sha256sum backup-napoli-MaNFLB.tar.gz > backup-napoli-MaNFLB.tar.gz.sha256
+
+[N0350] H3492
+ls -lh backup-napoli-MaNFLB.tar.gz*
+
+[N0351] H3498
+> tar -czf backup-napoli-MaNFLB.tar.gz backup-napoli-MaNFLB
+
+[N0352] H3499
+> tar -tzf backup-napoli-MaNFLB.tar.gz >/dev/null
+
+[N0353] H3500
+> sha256sum backup-napoli-MaNFLB.tar.gz > backup-napoli-MaNFLB.tar.gz.sha256
+
+[N0354] H3501
+> ls -lh backup-napoli-MaNFLB.tar.gz*
+
+[N0355] H3506
+cd /root && sha256sum -c backup-napoli-MaNFLB.tar.gz.sha256
+
+[N0376] H3612
+mt_backup=/root/backup-napoli-MaNFLB
+
+[N0377] H3613
+cd "$mt_backup"
+
+[N0379] H3619
+tar -czf "$mt_backup/napoli-avvio-prima-3.24.tar.gz" -C / boot etc/fstab etc/default/grub etc/grub.d etc/apk/repositories
+
+[N0380] H3620
+sha256sum napoli-avvio-prima-3.24.tar.gz > napoli-avvio-prima-3.24.tar.gz.sha256
+
+[N0381] H3621
+cp -p /etc/apk/repositories "$mt_backup/repositories-prima-3.24"
+
+[N0399] H3665
+mt_rollback=$(mktemp -d /root/ripristino-napoli-XXXXXX)
+
+[N0400] H3666
+cp -p /root/marcatempo/docker-compose.yml "$mt_rollback/docker-compose.yml"
+
+[N0401] H3668
+cp -p /root/marcatempo/.env "$mt_rollback/.env"
+
+[N0402] H3670
+docker inspect marcatempo_app marcatempo_proxy > "$mt_rollback/container-prima.json"
+
+[N0404] H3675
+docker-compose --project-directory /root/marcatempo -f "$mt_rollback/docker-compose.nuovo.yml" config --images
+
+[N0405] H3682, H3698
+mt_rollback=/root/ripristino-napoli-NlFjAE
+
+[N0406] H3687
+docker inspect --format '{{.Name}} {{.State.Running}}' marcatempo_app marcatempo_proxy > "$mt_rollback/stato-prima-cambio.txt"
+
+[N0408] H3690
+cp -a /root/marcatempo/runtime/data "$mt_rollback/dati"
+
+[N0409] H3691
+cp -p "$mt_rollback/docker-compose.nuovo.yml" docker-compose.yml
+
+[N0413] H3708
+sha256sum "$mt_config"
+
+[N0416] H3715
+sha256sum -c "$mt_stage/payload.sha256" > "$mt_stage/verifica-copia.txt"
+
+[N0417] H3716
+sha256sum -c "$mt_stage/configurazione-prima.sha256" > "$mt_stage/verifica-configurazione.txt"
+
+[N0418] H3725
+tar -czf ripristino-napoli-NlFjAE.tar.gz ripristino-napoli-NlFjAE
+
+[N0419] H3726
+sha256sum ripristino-napoli-NlFjAE.tar.gz > ripristino-napoli-NlFjAE.tar.gz.sha256
+
+[N0420] H3727
+ls -lh ripristino-napoli-NlFjAE.tar.gz*
+
+SISTEMA OPERATIVO E AVVIO
+=========================
+
+[N0006] H6
+apk add docker
+
+[N0007] H7, H85
+apk add docker-compose
+
+[N0029] H83
+apk add docker compose
+
+[N0040] H135, H1015, H2568, H3020, H3509
+uname -m
+
+[N0042] H153
+rc-service networking restart
+
+[N0319] H3434, H3508, H3595, H3649
+cat /etc/alpine-release
+
+[N0356] H3510
+cat /etc/apk/repositories
+
+[N0358] H3513
+awk '$2 == "/boot" || $2 == "/boot/efi" { print $1, $2, $3 }' /etc/fstab
+
+[N0360] H3515
+apk info -e syslinux grub grub-bios grub-efi
+
+[N0361] H3517
+df -h /boot/efi
+
+[N0362] H3518
+ls -lh /boot/efi/EFI
+
+[N0363] H3589
+apk upgrade
+
+[N0364] H3590
+grub-script-check /boot/grub/grub.cfg && echo "Configurazione GRUB valida"
+
+[N0365] H3591
+sshd -t && echo "Configurazione SSH valida"
+
+[N0367] H3594, H3648
+reboot
+
+[N0368] H3596, H3650
+uname -r
+
+[N0370] H3599
+df -h / /usr /boot/efi
+
+[N0371] H3600
+mt_secureboot=/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c
+
+[N0372] H3602
+od -An -j 4 -N 1 -t u1 "$mt_secureboot"
+
+[N0373] H3606
+awk '$3 == "efivarfs" { print $1, $2, $4 }' /proc/mounts
+
+[N0374] H3607
+efibootmgr
+
+[N0375] H3608
+dmesg | grep -iE 'secure.?boot' || echo "Nessuna indicazione Secure Boot nel log"
+
+[N0378] H3618
+efibootmgr -v > napoli-efi-voci-prima-3.24.txt
+
+[N0383] H3624
+apk upgrade --available --simulate
+
+[N0384] H3626
+rc-service nftables status
+
+[N0385] H3627
+nft list ruleset
+
+[N0386] H3634
+apk upgrade --available
+
+[N0387] H3635
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=alpine --boot-directory=/boot --no-nvram
+
+[N0388] H3636
+cp /boot/efi/EFI/alpine/grubx64.efi /boot/efi/EFI/boot/bootx64.efi.nuovo
+
+[N0389] H3637
+cmp -s /boot/efi/EFI/alpine/grubx64.efi /boot/efi/EFI/boot/bootx64.efi.nuovo
+
+[N0390] H3638
+mv -f /boot/efi/EFI/boot/bootx64.efi.nuovo /boot/efi/EFI/boot/bootx64.efi
+
+[N0391] H3639
+grub-mkconfig -o /boot/grub/grub.cfg
+
+[N0392] H3640
+grub-script-check /boot/grub/grub.cfg
+
+[N0393] H3641
+sshd -t
+
+[N0394] H3645
+efibootmgr | sed -n '1,3p'
+
+CONFIGURAZIONI DA RIESAMINARE
+=============================
+
+[N0005] H4, H315
+vi repositories
+
+[N0104] H992
+vi certs
+
+[N0137] H1159
+cp .env .env.before-napoli-data-restore-2026-04-01
+
+[N0138] H1160
+sed -i 's#^MARCATEMPO_RUNTIME_DIR=.*#MARCATEMPO_RUNTIME_DIR=.#' .env
+
+[N0139] H1161, H1203, H1247, H1250, H1285
+grep MARCATEMPO_RUNTIME_DIR .env
+
+[N0175] H1242
+sed -i 's/^ANVIZ_AUTO_SYNC_STAFF=true$/ANVIZ_AUTO_SYNC_STAFF=false/' .env
+
+[N0194] H1284
+sed -i 's#^MARCATEMPO_RUNTIME_DIR=.*#MARCATEMPO_RUNTIME_DIR=./runtime#' .env
+
+[N0201] H1316
+sed -i 's/^ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS=false$/ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS=true/' .env
+
+[N0202] H1317, H1327, H1338, H1340, H1347, H1351, H1942, H1946
+grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS .env
+
+[N0206] H1326, H1339, H1350
+printf '\nANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS=true\n' >> .env
+
+[N0211] H1349
+sed -i '/ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS/d' .env
+
+[N0217] H1931
+grep "ANVIZ_.*SYNC_STAFF" .env
+
+[N0229] H2655, H2667
+docker compose --env-file .env.napoli up -d --build
+
+[N0234] H2673
+docker compose --env-file .env.napoli down
+
+[N0235] H2674, H2712
+docker compose --env-file .env.napoli up -d --force-recreate
+
+[N0236] H2675
+docker compose --env-file .env.napoli config | grep -E "ANVIZ_DEVICES|ANVIZ_SYNC_ENABLED|ANVIZ_MANUAL_SYNC_STAFF"
+
+[N0239] H2678
+grep -n "proxy_pass" /root/marcatempo/nginx.conf
+
+[N0240] H2679
+sed -i 's|proxy_pass http://127.0.0.1:8080;|proxy_pass http://marcatempo:8080;|g' /root/marcatempo/nginx.conf
+
+[N0241] H2680, H2685, H2688
+docker compose --env-file .env.napoli up -d --force-recreate nginx
+
+[N0243] H2683
+grep -n "location = /api/admin/sync-now" /root/marcatempo/nginx.conf
+
+[N0245] H2692
+docker compose --env-file .env.napoli up -d --build --force-recreate marcatempo nginx
+
+[N0246] H2693
+docker compose --env-file .env.napoli logs --since 2m marcatempo nginx
+
+[N0247] H2708
+docker compose --env-file .env.napoli up -d --build --force-recreate
+
+[N0248] H2709
+docker compose --env-file .env.napoli logs --since 5m marcatempo
+
+[N0249] H2760, H2775, H2800, H2813, H2828, H2844, H2848
+docker compose --env-file .env.napoli up -d --force-recreate marcatempo
+
+[N0251] H2774
+docker compose --env-file .env.napoli stop marcatempo
+
+[N0262] H2861
+docker compose --env-file .env.napoli config | grep -E "ANVIZ_DEVICES|ANVIZ_ACTIVE_DEVICE_IDS|ANVIZ_SYNC_ENABLED"
+
+[N0264] H2865
+docker compose --env-file .env.napoli up -d --force-recreate marcatempo nginx
+
+[N0268] H2874
+ls -la .env*
+
+[N0269] H2875
+grep '^ANVIZ_' .env
+
+[N0270] H2876
+grep '^ANVIZ_' .env.napoli
+
+[N0271] H2877
+diff -u .env .env.napoli
+
+[N0273] H2879
+docker compose --env-file .env.napoli config | grep ANVIZ
+
+[N0275] H2881, H2888
+cp .env.napoli .env
+
+[N0282] H3028
+cp -a .env ".env.bak-$(date +%Y%m%d_%H%M%S)"
+
+[N0294] H3145
+MARCATEMPO_IMAGE=zibola/marcatempo:20260720-badge-shadow
+
+[N0297] H3150
+sed -i 's|image: zibola/marcatempo:latest|image: ${MARCATEMPO_IMAGE:-zibola/marcatempo:latest}|' docker-compose.yml
+
+[N0302] H3279
+cp .env ".env.pre-stop-sync-$TS"
+
+[N0303] H3280, H3291
+sed -i '/^ANVIZ_SYNC_ENABLED=/d' .env
+
+[N0304] H3281
+printf '\nANVIZ_SYNC_ENABLED=false\n' >> .env
+
+[N0306] H3292
+printf '\nANVIZ_SYNC_ENABLED=true\n' >> .env
+
+[N0309] H3308
+sed -i 's/\r$//' marcatempo-20260720-badge-active.tar.sha256
+
+[N0317] H3369
+cp .env ".env.bak.badge-$(date +%Y%m%d-%H%M%S)"
+
+[N0382] H3622
+sed -i 's|http://dl-cdn.alpinelinux.org/alpine/v3\.23/|https://dl-cdn.alpinelinux.org/alpine/v3.24/|g' /etc/apk/repositories
+
+[N0396] H3656, H3657, H3658
+printf '%s\n'  '0c0d092fd80b1ded4ce29bc3f14d343acee4f59a9fff891c8582c349255ebd6b  /root/marcatempo-security-20261119-install.tar.gz'  'dc1eb335dc8100381e34b397fcd6c5beb25d32bce2ee348627fe664957ecdd50  /root/marcatempo-security-20261119-sorgenti-strumenti.tar.gz' | sha256sum -c -
+
+[N0403] H3671, H3672, H3673, H3674
+sed  -e 's|^\([[:space:]]*image:[[:space:]]*\).*zibola/marcatempo:latest.*$|\1marcatempo:20261119-security|'  -e 's|^\([[:space:]]*image:[[:space:]]*\).*zibola/marcatempo-nginx:latest.*$|\1marcatempo-nginx:20261119-security|'  /root/marcatempo/docker-compose.yml > "$mt_rollback/docker-compose.nuovo.yml"
+
+CONTESTO E PREPARAZIONE
+=======================
+
+[N0002] H1, H20, H24, H74, H127, H308
+cd /
+
+[N0003] H2, H311
+cd etc
+
+[N0004] H3, H312
+cd apk
+
+[N0012] H22
+cd /etc/apk
+
+[N0015] H29
+cd /var/lib/docker/
+
+[N0016] H31
+cd container
+
+[N0017] H33
+cd containers
+
+[N0025] H76
+cd /home
+
+[N0026] H78
+mkdir marcatempo
+
+[N0027] H79
+mv docker-compose.yml  marcatempo/
+
+[N0028] H80, H131, H985
+cd marcatempo/
+
+[N0039] H129
+cd home
+
+[N0051] H198, H298, H313, H324, H342, H371, H376, H425, H465, H529, H645, H679, H760, H787, H801, H835, H866, H930, H1002, H1042, H1245, H1929, H2648, H2729, H2763, H2782, H2814, H2900, H2909, H3018, H3358, H3367, H3380, H3426, H3433, H3436
+cd marcatempo
+
+[N0054] H213
+mkdir -p /root/marcatempo
+
+[N0055] H214
+mv /root/attendance.db /root/marcatempo/
+
+[N0056] H215, H219, H230, H3681, H3699
+cd /root/marcatempo
+
+[N0061] H229, H3488, H3724
+cd /root
+
+[N0063] H235
+mkdir -p data
+
+[N0064] H236
+mv attendance.db data/
+
+[N0065] H237
+mv attendance.db-shm data/ 2>/dev/null
+
+[N0066] H238
+mv attendance.db-wal data/ 2>/dev/null
+
+[N0076] H273, H1021, H1138, H1142, H1148, H1154, H1157, H1174, H1176, H1180, H1184, H1201, H1209, H1226, H1234, H1241, H1246, H1249, H1254, H1259, H1296, H1302, H1305, H1315, H1325, H1337, H1346, H1348, H1909, H1913, H1941, H1945, H1954, H1996, H3059, H3102, H3137, H3277, H3290, H3305, H3337
+cd ~/marcatempo
+
+[N0094] H799, H806
+cp data/attendance.db data/attendance.db.bak-2026-03-25
+
+[N0096] H814
+cd data
+
+[N0097] H816, H990, H995, H999
+cd ..
+
+[N0099] H868
+cp data/attendance.db data/attendance.db.bak-2026-03-30-pre-import
+
+[N0102] H987
+cd scripts/
+
+[N0105] H993
+cd certs/
+
+[N0106] H997
+cd certs
+
+[N0109] H1008
+mkdir -p ./.gocache
+
+[N0112] H1017
+scp "c:\Users\brt\Downloads\30 marzo - 1 aprile mattina (245).xlsx" user@SERVER:~/marcatempo/data/excels/
+
+[N0113] H1018
+scp "c:\Users\brt\Downloads\30 marzo - 1 aprile mattina (246).xlsx" user@SERVER:~/marcatempo/data/excels/
+
+[N0114] H1022
+mkdir -p ./data/excels
+
+[N0117] H1053
+mkdir -p runtime/data
+
+[N0119] H1055, H1187, H1274
+mkdir -p runtime/certs
+
+[N0120] H1057
+cp certs/server.crt runtime/certs/
+
+[N0121] H1058
+cp certs/server.key runtime/certs/
+
+[N0124] H1063
+cp data/attendance.db runtime/data/
+
+[N0147] H1188, H1275, H1306
+mkdir -p runtime/imports
+
+[N0148] H1189
+cp -a data/attendance.db runtime/data/ 2>/dev/null || true
+
+[N0149] H1190, H1278
+cp -a data/attendance.db-wal runtime/data/ 2>/dev/null || true
+
+[N0150] H1191, H1279
+cp -a data/attendance.db-shm runtime/data/ 2>/dev/null || true
+
+[N0152] H1193, H1282
+cp -a certs/server.crt runtime/certs/ 2>/dev/null || true
+
+[N0153] H1194, H1283
+cp -a certs/server.key runtime/certs/ 2>/dev/null || true
+
+[N0157] H1205
+find /root/marcatempo -maxdepth 4 -type f \( -name 'attendance.db' -o -name 'attendance.db-wal' -o -name 'attendance.db-shm' \) -exec ls -lh {} \;
+
+[N0161] H1211
+mkdir -p recovery-2026-04-01/active
+
+[N0162] H1212
+mkdir -p recovery-2026-04-01/historical
+
+[N0163] H1213
+cp -a data/attendance.db recovery-2026-04-01/active/
+
+[N0164] H1214
+cp -a data/attendance.db-wal recovery-2026-04-01/active/ 2>/dev/null || true
+
+[N0165] H1215
+cp -a data/attendance.db-shm recovery-2026-04-01/active/ 2>/dev/null || true
+
+[N0166] H1216
+cp -a data/data/attendance.db recovery-2026-04-01/historical/
+
+[N0167] H1217
+cp -a data/data/attendance.db-wal recovery-2026-04-01/historical/ 2>/dev/null || true
+
+[N0168] H1218
+cp -a data/data/attendance.db-shm recovery-2026-04-01/historical/ 2>/dev/null || true
+
+[N0169] H1219
+cp -a data/data/attendance.db data/
+
+[N0170] H1220
+cp -a data/data/attendance.db-wal data/ 2>/dev/null || true
+
+[N0171] H1221
+cp -a data/data/attendance.db-shm data/ 2>/dev/null || true
+
+[N0172] H1228, H1236
+cp -a data/attendance.db data/attendance.db.bak-before-import-2026-04-01
+
+[N0173] H1229, H1237
+cp -a data/attendance.db-wal data/attendance.db-wal.bak-before-import-2026-04-01 2>/dev/null || true
+
+[N0174] H1230, H1238
+cp -a data/attendance.db-shm data/attendance.db-shm.bak-before-import-2026-04-01 2>/dev/null || true
+
+[N0177] H1255
+mv data/data data/_archivio-db-copia-2026-04-01
+
+[N0191] H1273
+mkdir -p runtime/data/excels
+
+[N0192] H1277
+cp -a data/attendance.db runtime/data/
+
+[N0193] H1281
+cp -a data/excels/. runtime/data/excels/ 2>/dev/null || true
+
+[N0195] H1297
+mv data data.legacy-2026-04-02
+
+[N0196] H1298
+mv certs certs.legacy-2026-04-02
+
+[N0197] H1307
+mkdir -p runtime/validation/pre-import-20260402_R
+
+[N0198] H1308
+cp runtime/data/attendance.db runtime/validation/pre-import-20260402_R/attendance.db
+
+[N0199] H1309
+cp runtime/data/attendance.db-wal runtime/validation/pre-import-20260402_R/attendance.db-wal 2>/dev/null || true
+
+[N0200] H1310
+cp runtime/data/attendance.db-shm runtime/validation/pre-import-20260402_R/attendance.db-shm 2>/dev/null || true
+
+[N0212] H1355
+w_ts=818090986 action=I_pausa status=2 timestamp=2025-12-04T15:29:46+01:00
+
+[N0221] H1949
+raw_action=pausa ... kind=grouped
+
+[N0226] H2004
+mkdir -p scripts
+
+[N0227] H2562, H2570, H2577, H2584, H2586, H2594, H2596, H2604, H2628, H2636
+cd ~/marcatempo/scripts
+
+[N0286] H3049
+ssh root@192.168.1.206 "mkdir -p /root/marcatempo/runtime/imports"
+
+[N0287] H3060, H3103, H3147, H3278, H3312
+TS=$(date +%Y%m%d_%H%M%S)
+
+[N0311] H3313
+CURRENT_IMAGE=$(docker inspect marcatempo_app --format '{{.Image}}')
+
+[N0320] H3435
+ssh -V
+
+[N0395] H3653
+cd /root/marcatempo && docker-compose -f docker-compose.yml config --services && sed -n '/^[[:space:]]*image:/p' docker-compose.yml
+
+[N0397] H3659
+tar -xOzf /root/marcatempo-security-20261119-install.tar.gz marcatempo-security-20261119-linux-amd64.tar | docker load
+
+[N0398] H3660
+tar -xOzf /root/marcatempo-security-20261119-install.tar.gz marcatempo-nginx-security-20261119-linux-amd64.tar | docker load
+
+[N0411] H3704
+mt_stage=$(mktemp -d /root/allineamento-napoli-XXXXXX)
+
+[N0412] H3705
+tar -xzf /root/marcatempo-security-20261119-sorgenti-strumenti.tar.gz -C "$mt_stage"
+
+[N0414] H3711, H3712
+tar --exclude='./runtime' --exclude='./data' --exclude='./certs' --exclude='./.git' --exclude='./.gocache' --exclude='./.gomodcache' --exclude='./.gotmp'  -czf "$mt_rollback/sorgenti-prima-allineamento.tar.gz" -C /root/marcatempo .
+
+[N0415] H3713
+cp -R "$mt_stage/payload/." /root/marcatempo/
+
+ESCLUSIONI
+Vedere Registro_bonifica.csv per ogni singola riga esclusa e il motivo.
+Errori e contaminazioni non sono corretti automaticamente. Operazioni sui badge, SQL,
+cancellazioni database/WAL, prune, SFTP e cron non fanno parte della procedura comune.

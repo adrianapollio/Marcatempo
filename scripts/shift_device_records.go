@@ -75,8 +75,8 @@ func main() {
 	flag.Parse()
 
 	if shiftHours == 0 || (strings.TrimSpace(dateValue) == "" && strings.TrimSpace(fromDateValue) == "" && strings.TrimSpace(fromTSValue) == "") {
-		fmt.Println(`Uso: go run shift_device_records.go -date 2026-03-30 -hours 1 -device-ids 1,2`)
-		fmt.Println(`Oppure: go run shift_device_records.go -from-ts 2026-03-30T10:30:00+02:00 -hours -1 -device-ids 1,2 -include-actions In,U_trasf`)
+		fmt.Println(`Uso: go run ./scripts/shift_device_records.go -date 2026-03-30 -hours 1 -device-ids 1,2 -db runtime/data/attendance.db -dry-run`)
+		fmt.Println(`Oppure: go run ./scripts/shift_device_records.go -from-ts 2026-03-30T10:30:00+02:00 -hours -1 -device-ids 1,2 -include-actions In,U_trasf -db runtime/data/attendance.db -dry-run`)
 		os.Exit(2)
 	}
 

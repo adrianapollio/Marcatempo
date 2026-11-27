@@ -1,0 +1,655 @@
+﻿HISTORY BONIFICATA FERRARA
+Revisione del 23 novembre 2026
+
+Repertorio storico annotato. Non e uno script e non va eseguito in sequenza.
+I comandi conservati non sono certificati come riusciti; usare la guida per la procedura comune.
+H indica il numero nella history originale; la riga fisica e H+1 in questi due file.
+Sono rimossi numeri di history, prompt e output. Le continuazioni certe sono riunite.
+Le ripetizioni testuali sono accorpate conservando tutti i riferimenti.
+Comandi diversi o parametri diversi restano distinti. I dati personali non necessari sono omessi.
+
+RIEPILOGO DELLA BONIFICA
+DATI_BADGE: 141 righe originali
+VERIFICA: 114 righe originali
+FRAMMENTO: 97 righe originali
+CONTESTO: 60 righe originali
+BACKUP: 56 righe originali
+UPDATE: 49 righe originali
+CONFIGURAZIONE: 35 righe originali
+SISTEMA: 28 righe originali
+CONTAMINAZIONE: 26 righe originali
+RUMORE: 9 righe originali
+OUTPUT: 7 righe originali
+ERRORE: 6 righe originali
+
+Unita testuali conservate dopo accorpamento: 200
+
+LEGENDA
+UPDATE: aggiornamento storico, con contesto da rendere esplicito.
+VERIFICA: consultazione o diagnostica.
+BACKUP: riferimento storico, non ripristino autorizzato o collaudato.
+SISTEMA: manutenzione Alpine o boot, da gestire in intervento separato.
+CONFIGURAZIONE e CONTESTO: materiale da riesaminare, non impostazioni approvate.
+
+AGGIORNAMENTI APPLICATIVI STORICI
+=================================
+
+[F0009] H22, H105, H126
+git fetch origin
+
+[F0010] H23, H25
+git clone https://github.com/adrianapollio/Marcatempo.git Marcatempo
+
+[F0013] H27, H106
+git checkout dev
+
+[F0014] H28, H107, H127, H215, H241
+git pull --ff-only origin dev
+
+[F0033] H52, H67, H78, H92
+docker compose -f docker-compose.host.yml up -d --build
+
+[F0034] H53
+docker-compose -f docker-compose.host.yml up -d --build
+
+[F0048] H77, H91
+docker compose -f docker-compose.host.yml down
+
+[F0076] H174
+docker stop marcatempo_app
+
+[F0077] H185, H457
+docker start marcatempo_app
+
+[F0081] H206
+git fetch origin dev
+
+[F0091] H225, H242
+docker compose build marcatempo
+
+[F0092] H228, H245, H262
+docker compose up -d --no-deps --force-recreate marcatempo
+
+[F0106] H269, H270, H276, H277, H306, H307, H329, H330
+docker compose -f docker-compose.host.yml up -d  --no-deps --force-recreate marcatempo
+
+[F0114] H303
+docker compose -f docker-compose.host.yml build marcatempo
+
+[F0120] H386, H398
+docker compose up -d --force-recreate marcatempo
+
+[F0123] H438
+docker compose start marcatempo
+
+[F0124] H441
+docker compose -f docker-compose.host.yml up -d --no-build --force-recreate marcatempo
+
+[F0125] H450
+docker compose -f docker-compose.host.yml stop
+
+[F0126] H451
+docker compose -f docker-compose.host.yml build --pull nginx
+
+[F0127] H453
+docker compose -f docker-compose.host.yml up -d --no-deps --no-build --pull never nginx
+
+[F0129] H455
+docker-compose -f docker-compose.host.yml build --pull nginx
+
+[F0132] H460
+docker-compose -f docker-compose.host.yml up -d --no-deps --no-build nginx
+
+[F0140] H489
+docker stop --time 60 marcatempo_proxy marcatempo_app
+
+[F0187] H584
+docker stop --timeout 60 marcatempo_proxy marcatempo_app
+
+[F0190] H587
+docker-compose -f docker-compose.host.yml up -d --no-build --pull never
+
+VERIFICHE E DIAGNOSTICA
+=======================
+
+[F0001] H0, H2, H21
+ip a
+
+[F0004] H15, H45, H464, H467, H470
+pwd
+
+[F0021] H37
+ls -lh runtime/data
+
+[F0022] H38
+ls -lh runtime/certs
+
+[F0026] H42, H44, H50
+ls -lh /root/Marcatempo/runtime/certs
+
+[F0028] H46
+ls -la /root/Marcatempo
+
+[F0029] H47
+ls -la /root/Marcatempo/runtime
+
+[F0030] H48
+ls -la /root/Marcatempo/runtime/data
+
+[F0031] H49
+ls -lh /root/Marcatempo/runtime/data
+
+[F0035] H54, H65
+docker --version
+
+[F0040] H66
+docker compose version
+
+[F0041] H68, H103
+docker ps
+
+[F0042] H69, H87, H94, H109, H118
+docker logs --tail 100 marcatempo_app
+
+[F0043] H70, H110
+docker logs --tail 50 marcatempo_proxy
+
+[F0045] H73, H80, H86, H93
+docker exec marcatempo_app printenv ANVIZ_SYNC_ENABLED
+
+[F0046] H74, H81
+docker exec marcatempo_app printenv ANVIZ_DEVICES
+
+[F0053] H101, H191, H229, H246, H263
+docker ps --filter name=marcatempo_app
+
+[F0059] H117
+docker exec marcatempo_app printenv ANVIZ_HEALTHCHECK_ENABLED
+
+[F0060] H119, H131, H133, H137
+docker logs -f marcatempo_app
+
+[F0061] H121
+ip addr
+
+[F0062] H122
+ip route
+
+[F0063] H123
+ping -c 10 192.168.0.158
+
+[F0064] H124
+nc -vz 192.168.0.158 5010
+
+[F0065] H125
+arp -an | grep 192.168.0.158
+
+[F0067] H130, H132, H139
+docker logs --tail 50 marcatempo_app
+
+[F0069] H135
+grep ANVIZ_HEALTHCHECK_ENABLED docker-compose.yml
+
+[F0070] H136
+grep ANVIZ_HEALTHCHECK_ENABLED docker-compose.host.yml
+
+[F0071] H138
+docker ps --filter name=marcatempo
+
+[F0072] H140
+docker logs --tail 20 marcatempo_proxy
+
+[F0073] H160
+ls -lh badge-inventory-ferrara.csv
+
+[F0078] H199, H205
+git status --short
+
+[F0079] H200
+git branch --show-current
+
+[F0080] H201
+git log -1 --oneline
+
+[F0082] H207, H216, H221
+git status -sb
+
+[F0083] H208
+git --no-pager log --oneline HEAD..origin/dev
+
+[F0084] H209
+git --no-pager diff -- docker-compose.yml
+
+[F0093] H230, H231
+docker inspect marcatempo_app  --format 'Immagine={{.Config.Image}} stato={{.State.Status}}'
+
+[F0098] H251
+docker logs marcatempo_app > "badge-active-failure-$FAIL_TS.log" 2>&1 || true
+
+[F0105] H264
+docker logs --since 3m --tail 100 marcatempo_app
+
+[F0107] H271, H272, H278, H279
+docker inspect marcatempo_app  --format 'rete={{.HostConfig.NetworkMode}} stato={{.State.Status}}'
+
+[F0108] H282, H283
+wget -q -O /dev/null http://127.0.0.1:8080/ && echo "FERRARA RAGGIUNGIBILE"
+
+[F0109] H289, H290
+docker inspect marcatempo_app  --format 'stato={{.State.Status}} restart={{.RestartCount}} errore={{.State.Error}} log={{.HostConfig.LogConfig.Type}} immagine={{.Config.Image}}'
+
+[F0110] H294
+docker logs --tail 100 marcatempo_app 2>&1
+
+[F0111] H295
+docker top marcatempo_app
+
+[F0112] H296, H297
+wget -S -O /dev/null http://127.0.0.1:8080/ 2>&1 | head -n 15
+
+[F0113] H299
+git rev-parse --short HEAD
+
+[F0116] H310, H333
+grep -q "Server in ascolto sulla porta 8080"
+
+[F0117] H315, H316
+docker inspect marcatempo_app  --format 'rete={{.HostConfig.NetworkMode}} immagine={{.Image}}'
+
+[F0118] H320, H321, H344, H345
+wget -q -O /dev/null http://127.0.0.1:8080/ && echo "FERRARA ACTIVE RAGGIUNGIBILE"
+
+[F0128] H454, H462
+docker exec marcatempo_proxy nginx -v
+
+[F0130] H458, H461, H497, H499, H530, H551, H589
+docker ps -a --filter name=marcatempo
+
+[F0131] H459
+docker logs --tail 60 marcatempo_app
+
+[F0133] H463, H465, H469
+hostname
+
+[F0134] H471, H473
+df -h /root
+
+[F0135] H472, H476
+docker inspect --format '{{.Name}} {{range .Mounts}}{{.Source}} -> {{.Destination}}; {{end}}' marcatempo_app marcatempo_proxy
+
+[F0160] H522
+df -h /boot
+
+[F0163] H526, H546
+docker inspect --format '{{.Name}} stato={{.State.Status}} riavvio={{.HostConfig.RestartPolicy.Name}}' marcatempo_app marcatempo_proxy
+
+[F0165] H531
+df -h / /usr /boot
+
+[F0173] H550
+docker version --format 'Docker server: {{.Server.Version}}'
+
+BACKUP E RIPRISTINO STORICI
+===========================
+
+[F0018] H32
+mkdir -p runtime/data/backups
+
+[F0085] H211
+cp .env ".env.pre-badge-shadow-$TS"
+
+[F0086] H214
+git stash push -m "ferrara-healthcheck-pre-badge-shadow" -- docker-compose.yml
+
+[F0090] H223, H227
+docker image tag "$OLD_IMAGE" zibola/marcatempo:pre-badge-shadow-ferrara-20260720
+
+[F0095] H238, H239
+docker image tag "$CURRENT_IMAGE"  "zibola/marcatempo:pre-badge-active-$TS"
+
+[F0096] H240
+cp .env ".env.pre-badge-active-$TS"
+
+[F0099] H252
+ENV_BACKUP=$(ls -1t .env.pre-badge-active-* | head -n 1)
+
+[F0100] H253, H254, H255
+ROLLBACK_IMAGE=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^zibola/marcatempo:pre-badge-active-' | head -n 1)
+
+[F0101] H258
+test -n "$ENV_BACKUP"
+
+[F0102] H259
+test -n "$ROLLBACK_IMAGE"
+
+[F0103] H260
+cp "$ENV_BACKUP" .env
+
+[F0104] H261
+docker image tag "$ROLLBACK_IMAGE" zibola/marcatempo:latest
+
+[F0115] H304, H305
+docker image tag zibola/marcatempo:latest  zibola/marcatempo:20260720-badge-active-ferrara
+
+[F0119] H324
+cp .env ".env.pre-active-final-$TS"
+
+[F0136] H480
+mktemp -d /root/backup-ferrara-XXXXXX
+
+[F0137] H482
+docker save -o /root/backup-ferrara-MkpHKI/immagini.tar "$(docker inspect -f '{{.Image}}' marcatempo_app)" "$(docker inspect -f '{{.Image}}' marcatempo_proxy)" && ls -lh /root/backup-ferrara-MkpHKI/immagini.tar
+
+[F0138] H486
+mt_backup=/root/backup-ferrara-MkpHKI
+
+[F0139] H487
+docker inspect --format '{{.Name}} {{.State.Running}}' marcatempo_app marcatempo_proxy > "$mt_backup/stato-prima-copia.txt"
+
+[F0141] H490
+docker cp -a marcatempo_app:/app/data "$mt_backup/dati"
+
+[F0142] H491
+docker cp -a marcatempo_proxy:/etc/nginx/certs "$mt_backup/certificati"
+
+[F0143] H492
+docker cp -a marcatempo_proxy:/etc/nginx/nginx.conf "$mt_backup/nginx.conf"
+
+[F0144] H493
+tar -czf "$mt_backup/progetto.tar.gz" -C /root Marcatempo
+
+[F0145] H494
+docker export -o "$mt_backup/filesystem-app.tar" marcatempo_app
+
+[F0146] H495
+docker export -o "$mt_backup/filesystem-proxy.tar" marcatempo_proxy
+
+[F0147] H498
+ls -lh /root/backup-ferrara-MkpHKI
+
+[F0148] H500
+ls -lh /root/backup-ferrara-MkpHKI/dati/attendance.db*
+
+[F0149] H501
+tar -tzf /root/backup-ferrara-MkpHKI/progetto.tar.gz >/dev/null && echo "Archivio progetto leggibile"
+
+[F0151] H506
+tar -czf backup-ferrara-MkpHKI.tar.gz backup-ferrara-MkpHKI
+
+[F0152] H507
+tar -tzf backup-ferrara-MkpHKI.tar.gz >/dev/null
+
+[F0153] H508
+sha256sum backup-ferrara-MkpHKI.tar.gz > backup-ferrara-MkpHKI.tar.gz.sha256
+
+[F0154] H509
+ls -lh backup-ferrara-MkpHKI.tar.gz*
+
+[F0167] H536
+cp -p /etc/apk/repositories /root/backup-ferrara-MkpHKI/repositories-prima-3.24
+
+[F0175] H553
+sha256sum /root/marcatempo-security-20261119-install.tar.gz
+
+[F0179] H560
+mt_rollback=$(mktemp -d /root/ripristino-ferrara-XXXXXX)
+
+[F0180] H561
+cp -p /root/Marcatempo/docker-compose.host.yml "$mt_rollback/docker-compose.host.yml"
+
+[F0181] H563
+cp -p /root/Marcatempo/.env "$mt_rollback/.env"
+
+[F0182] H565
+docker inspect marcatempo_app marcatempo_proxy > "$mt_rollback/container-prima.json"
+
+[F0184] H570
+docker-compose --project-directory /root/Marcatempo -f "$mt_rollback/docker-compose.host.nuovo.yml" config --images
+
+[F0185] H577, H595
+mt_rollback=/root/ripristino-ferrara-dinLJH
+
+[F0186] H582
+docker inspect --format '{{.Name}} {{.State.Running}}' marcatempo_app marcatempo_proxy > "$mt_rollback/stato-prima-cambio.txt"
+
+[F0188] H585
+cp -a /root/Marcatempo/runtime/data "$mt_rollback/dati"
+
+[F0189] H586
+cp -p "$mt_rollback/docker-compose.host.nuovo.yml" docker-compose.host.yml
+
+[F0193] H604
+sha256sum "$mt_config"
+
+[F0196] H611
+sha256sum -c "$mt_stage/payload.sha256" > "$mt_stage/verifica-copia.txt"
+
+[F0197] H612
+sha256sum -c "$mt_stage/configurazione-prima.sha256" > "$mt_stage/verifica-configurazione.txt"
+
+[F0198] H620
+tar -czf ripristino-ferrara-dinLJH.tar.gz ripristino-ferrara-dinLJH
+
+[F0199] H621
+sha256sum ripristino-ferrara-dinLJH.tar.gz > ripristino-ferrara-dinLJH.tar.gz.sha256
+
+[F0200] H622
+ls -lh ripristino-ferrara-dinLJH.tar.gz*
+
+SISTEMA OPERATIVO E AVVIO
+=========================
+
+[F0008] H20, H527, H547
+reboot
+
+[F0011] H24
+apk add git
+
+[F0036] H55
+cat /etc/os-release
+
+[F0037] H56, H59, H62
+apk add docker docker-cli-compose
+
+[F0038] H57, H519
+cat /etc/apk/repositories
+
+[F0039] H64
+rc-service docker start
+
+[F0155] H514, H528, H548
+cat /etc/alpine-release
+
+[F0156] H515
+uname -m
+
+[F0157] H516
+cat /sys/class/dmi/id/product_name
+
+[F0158] H517
+cat /sys/class/dmi/id/sys_vendor
+
+[F0159] H521
+apk add --upgrade apk-tools && apk upgrade --simulate
+
+[F0161] H523
+apk upgrade
+
+[F0162] H524, H544
+sshd -t && echo "Configurazione SSH valida"
+
+[F0164] H529, H549
+uname -r
+
+[F0166] H532
+apk info -e syslinux grub grub-bios grub-efi
+
+[F0169] H539
+apk upgrade --available --simulate
+
+[F0170] H541
+rc-service nftables status
+
+[F0171] H542
+nft list ruleset
+
+[F0172] H543
+apk upgrade --available
+
+CONFIGURAZIONI DA RIESAMINARE
+=============================
+
+[F0007] H19
+vi sshd_config
+
+[F0015] H29
+MARCATEMPO_RUNTIME_DIR=./runtime
+
+[F0016] H30
+ANVIZ_SYNC_ENABLED=false
+
+[F0020] H36
+ls -la .env
+
+[F0044] H72, H79, H83, H85, H90, H97
+grep ANVIZ_SYNC_ENABLED .env
+
+[F0047] H76, H96
+sed -i 's/^ANVIZ_SYNC_ENABLED=.*/ANVIZ_SYNC_ENABLED=false/' .env
+
+[F0049] H82
+ANVIZ_SYNC_ENABLED=true
+
+[F0050] H89
+sed -i 's/^ANVIZ_SYNC_ENABLED=false/ANVIZ_SYNC_ENABLED=true/' .env
+
+[F0051] H95, H100
+docker compose --env-file .env -f docker-compose.host.yml stop marcatempo
+
+[F0052] H99
+docker compose --env-file .env -f docker-compose.host.yml up -d --force-recreate marcatempo
+
+[F0055] H108
+docker compose --env-file .env -f docker-compose.host.yml up -d --build
+
+[F0056] H112, H114, H120
+grep ANVIZ_HEALTHCHECK_ENABLED .env
+
+[F0057] H113
+sed -i 's/^ANVIZ_HEALTHCHECK_ENABLED=.*/ANVIZ_HEALTHCHECK_ENABLED=false/' .env
+
+[F0058] H116
+docker compose --env-file .env -f docker-compose.host.yml up -d --build --force-recreate marcatempo
+
+[F0066] H129
+docker compose --env-file .env -f docker-compose.host.yml up -d --build --force-recreate
+
+[F0068] H134
+sed -i 's/ANVIZ_HEALTHCHECK_ENABLED=${ANVIZ_HEALTHCHECK_ENABLED:-true}/ANVIZ_HEALTHCHECK_ENABLED=${ANVIZ_HEALTHCHECK_ENABLED:-false}/' docker-compose.yml
+
+[F0121] H388
+nano .env
+
+[F0122] H389
+cp .env ".env.bak.badge-$(date +%Y%m%d-%H%M%S)"
+
+[F0168] H537
+sed -i 's|http://dl-cdn.alpinelinux.org/alpine/v3\.23/|https://dl-cdn.alpinelinux.org/alpine/v3.24/|g' /etc/apk/repositories
+
+[F0178] H556
+sed -n '/^[[:space:]]*image:/p' docker-compose.host.yml
+
+[F0183] H566, H567, H568, H569
+sed  -e 's|^\([[:space:]]*image:[[:space:]]*\).*zibola/marcatempo:latest.*$|\1marcatempo:20261119-security|'  -e 's|^\([[:space:]]*image:[[:space:]]*\).*zibola/marcatempo-nginx:latest.*$|\1marcatempo-nginx:20261119-security|'  /root/Marcatempo/docker-compose.host.yml > "$mt_rollback/docker-compose.host.nuovo.yml"
+
+CONTESTO E PREPARAZIONE
+=======================
+
+[F0002] H3
+ssh localhost
+
+[F0003] H10
+cd root
+
+[F0005] H16
+cd /
+
+[F0006] H18
+cd etc/ssh
+
+[F0012] H26, H98, H142, H385, H400, H449
+cd Marcatempo
+
+[F0017] H31
+mkdir -p runtime/data
+
+[F0019] H33
+mkdir -p runtime/certs
+
+[F0023] H39
+scp root@appliance2:/root/Marcatempo/runtime/certs/server.crt /root/Marcatempo/runtime/certs/
+
+[F0024] H40
+scp root@appliance2:/root/Marcatempo/runtime/certs/server.key /root/Marcatempo/runtime/certs/
+
+[F0025] H41
+scp root@192.168.0.156:/root/Marcatempo/runtime/certs/server.crt /root/Marcatempo/runtime/certs/
+
+[F0027] H43
+scp root@192.168.0.156:/root/Marcatempo/runtime/certs/server.key /root/Marcatempo/runtime/certs/
+
+[F0032] H51, H71, H75, H84, H88, H576, H596
+cd /root/Marcatempo
+
+[F0054] H104, H111, H115, H128, H170, H172, H198, H204, H234, H249, H266, H275, H298, H322, H351
+cd ~/Marcatempo
+
+[F0074] H161
+ssh root@192.168.1.206 "mkdir -p /root/marcatempo/runtime/imports"
+
+[F0075] H171, H173, H210, H236, H323
+TS=$(date +%Y%m%d_%H%M%S)
+
+[F0087] H219
+mkdir -p runtime/imports
+
+[F0088] H220
+mv badge-inventory-ferrara.csv runtime/imports/
+
+[F0089] H222, H226
+OLD_IMAGE=$(docker inspect marcatempo_app --format '{{.Image}}')
+
+[F0094] H237
+CURRENT_IMAGE=$(docker inspect marcatempo_app --format '{{.Image}}')
+
+[F0097] H250
+FAIL_TS=$(date +%Y%m%d_%H%M%S)
+
+[F0150] H505, H619
+cd /root
+
+[F0174] H552
+cd /root/Marcatempo && docker-compose -f docker-compose.host.yml config --services
+
+[F0176] H554
+tar -xOzf /root/marcatempo-security-20261119-install.tar.gz marcatempo-security-20261119-linux-amd64.tar | docker load
+
+[F0177] H555
+tar -xOzf /root/marcatempo-security-20261119-install.tar.gz marcatempo-nginx-security-20261119-linux-amd64.tar | docker load
+
+[F0191] H594
+mt_stage=/root/allineamento-ferrara-aHIoJh
+
+[F0192] H601
+tar -xzf /root/marcatempo-security-20261119-sorgenti-strumenti.tar.gz -C "$mt_stage"
+
+[F0194] H607, H608
+tar --exclude='./runtime' --exclude='./data' --exclude='./certs' --exclude='./.git' --exclude='./.gocache' --exclude='./.gomodcache' --exclude='./.gotmp'  -czf "$mt_rollback/sorgenti-prima-allineamento.tar.gz" -C /root/Marcatempo .
+
+[F0195] H609
+cp -R "$mt_stage/payload/." /root/Marcatempo/
+
+ESCLUSIONI
+Vedere Registro_bonifica.csv per ogni singola riga esclusa e il motivo.
+Errori e contaminazioni non sono corretti automaticamente. Operazioni sui badge, SQL,
+cancellazioni database/WAL, prune, SFTP e cron non fanno parte della procedura comune.

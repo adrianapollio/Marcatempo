@@ -254,7 +254,7 @@ func TestStalePreviewAndConflictingDevicesAreRejected(t *testing.T) {
 	s.Observe(ctx, 3, 10, "Carla", 100)
 	c.CandidateVersion = getCandidate(t, s, 10).Version
 	ready = preview(t, s, c)
-	s.DB.Exec("UPDATE people SET display_name='Changed target' WHERE id=1") // unrelated people must not invalidate this command
+	s.DB.Exec("UPDATE people SET display_name='Changed target' WHERE id=1")
 	if _, e := s.Apply(ctx, ready, "system_admin:operator"); e != nil {
 		t.Fatal(e)
 	}

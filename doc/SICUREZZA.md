@@ -30,7 +30,7 @@ statica, non un penetration test o un'attestazione dei server.
 | Cookie legacy | `Secure` dipende da `COOKIE_SECURE`. L'overlay OIDC lo imposta; i Compose base non lo trasmettono. Verificare configurazione/override effettivo del deploy HTTPS. |
 | CSRF | Origin è controllato nei nuovi percorsi persone e nelle scritture SSO. Non estendere questa garanzia a tutte le rotte legacy senza verifica e uniformazione. |
 | Rendering | Nei portali restano template con `innerHTML` e funzioni di escape; serve revisione dei singoli flussi con dati non fidati. Il nuovo pannello persone usa `textContent` per i nomi. Non dichiarare risolto ogni rischio XSS dalla sola presenza di escape. |
-| Dipendenze browser | Flatpickr, jsPDF e AutoTable arrivano da CDN senza SRI; valutare versioni fissate e asset locali/SRI. Evitare caricamenti duplicati. |
+| Dipendenze browser | Aggiornate il 19 novembre: jsPDF 4.2.1, AutoTable 5.0.9 e Flatpickr 4.6.13, con asset e licenze locali incorporati nel binario. Origine e hash sono in `web/vendor/manifest.json`; gli export PDF hanno un test di compatibilità. Google Fonts resta un caricamento CSS esterno. |
 | Login e HTTP | Nei percorsi esaminati non risulta un limite applicativo ai tentativi di login né una policy uniforme di header di sicurezza; progettare e collaudare limiti/header compatibili con i portali. |
 | Dati e segreti | Runtime, backup, `.env`, CA/chiavi e release locali sono esclusi dai sorgenti. Permessi host, accesso ai backup e restrizione dell'upstream HTTP vanno verificati sul server, soprattutto con rete host. |
 
@@ -41,6 +41,24 @@ per priorità e passaggio a SSO; la [guida SSO](AUTENTICAZIONE_SSO.md) descrive
 la configurazione presente.
 
 ## Verifiche prima del rilascio
+
+La manutenzione del 19 novembre 2026 aggiorna Go a 1.26.11, go-jose a 4.1.9,
+oauth2 a 0.38.0, modernc.org/sqlite a 1.62.0 e GoSNMP a 1.47.0, con le
+dipendenze degli strumenti. Le basi Docker Go, NGINX e Alpine sono fissate
+per versione e digest; i runtime aggiornano i pacchetti durante la build.
+Il backend senza CGO usa ora Alpine 3.24.4 con CA e tzdata, mantenendo i
+percorsi `/app` e `/app/data`. Questo elimina i pacchetti Debian inutilizzati
+che conservavano avvisi senza patch; la compatibilità del driver e dell'avvio
+va verificata nei test prima di ogni rilascio.
+I digest vanno rivisti esplicitamente al prossimo aggiornamento. Questo
+descrive il checkout, non le installazioni ancora da sostituire sui server.
+
+Excelize 2.11.1 ha ulteriori advisory per il calcolo formule e `GetShapes`,
+con correzione indicata nella futura 2.11.2. Il tool corrente legge soltanto
+valori memorizzati, non usa queste API e limita la dimensione decompressa.
+Per GoSNMP l'avviso critico SNMPv3 non riguarda l'invio di trap v2c del codice.
+Documentare queste distinzioni nelle scansioni senza dichiarare risolto
+ogni avviso del pacchetto o ogni rischio applicativo.
 
 Provare rifiuto anonimo/ruolo errato delle API sensibili, isolamento del
 token tecnico, cambio badge e revoca con sessioni già aperte, scadenze/logout,

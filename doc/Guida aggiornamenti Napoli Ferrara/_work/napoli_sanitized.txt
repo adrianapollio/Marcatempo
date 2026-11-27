@@ -1,0 +1,3733 @@
+L0001 H0 ip a
+L0002 H1 cd /
+L0003 H2 cd etc
+L0004 H3 cd apk
+L0005 H4 vi repositories 
+L0006 H5 apk update
+L0007 H6 apk add docker
+L0008 H7 apk add docker-compose
+L0009 H8 rc-update add docker boot
+L0010 H9 service docker start
+L0011 H10 docker ps
+L0012 H11 ip a
+L0013 H12 docker login
+L0014 H13 docker ps
+L0015 H14 docker pull zibola/Marcatempo:tag
+L0016 H15 docker pull zibola/marcatempo:tag
+L0017 H16 docker pull zibola/marcatempo:latest
+L0018 H17 docker run -d --zibola
+L0019 H18 docker compose up -d
+L0020 H19 ls
+L0021 H20 cd /
+L0022 H21 ls
+L0023 H22 cd /etc/apk
+L0024 H23 ls
+L0025 H24 cd /
+L0026 H25 docker ps
+L0027 H26 docker images
+L0028 H27 docker images ls
+L0029 H28 docker images 
+L0030 H29 cd /var/lib/docker/
+L0031 H30 ls
+L0032 H31 cd container
+L0033 H32 ls
+L0034 H33 cd containers
+L0035 H34 ls
+L0036 H35 git branch
+L0037 H36 cd /ls
+L0038 H37 docker ps
+L0039 H38 docker images 
+L0040 H39 git-clone
+L0041 H40 docker container prune
+L0042 H41 docker system prune -a
+L0043 H42 docker pull zibola/marcatempo:latest
+L0044 H43 docker images
+L0045 H44 docker run -d --name marcatempo marcatempo-marcatempo
+L0046 H45 docker run -d --name marcatempo marcatempo
+L0047 H46 docker run -d --name marcatempo zibola/marcatempo:latest
+L0048 H47 docker ps
+L0049 H48 docker inspect zibola/marcatempo
+L0050 H49 docker images
+L0051 H50 docker ps
+L0052 H51 docker inspect zibola/marcatempo
+L0053 H52 ip a
+L0054 H53 ps -aux
+L0055 H54 docker ps
+L0056 H55 docker system prune -a
+L0057 H56 docker images
+L0058 H57 docker system prune -a
+L0059 H58 docker pull zibola/marcatempo:latest
+L0060 H59 docker ps
+L0061 H60 docker container prune
+L0062 H61 docker system prune -a --volumes
+L0063 H62 docker down
+L0064 H63 docker stop zibola/marcatempo:latest
+L0065 H64 docker stop marcatempo
+L0066 H65 docker container prune
+L0067 H66 docker system prune -a --volumes
+L0068 H67 docker ps
+L0069 H68 docker pull zibola/marcatempo:latest
+L0070 H69 docker ps
+L0071 H70 docker compose 
+L0072 H71 docker compose up -d
+L0073 H72 IP A
+L0074 H73 ip a
+L0075 H74 cd /
+L0076 H75 history
+L0077 H76 cd /home
+L0078 H77 ls
+L0079 H78 mkdir marcatempo
+L0080 H79 mv docker-compose.yml  marcatempo/
+L0081 H80 cd marcatempo/
+L0082 H81 ls
+L0083 H82 docker compuse pull
+L0084 H83 apk add docker compose
+L0085 H84 apk add docker-composempose
+L0086 H85 apk add docker-compose
+L0087 H86 docker compuse
+L0088 H87 docker ompuse
+L0089 H88 docker-compose
+L0090 H89 docker-compose  pull
+L0091 H90 docker-compose up -d
+L0092 H91 docker ps
+L0093 H92 docker inspect marcatempo_proxy
+L0094 H93 docker ps
+L0095 H94 docker inspect marcatempo_app
+L0096 H95 docker-compose up -d
+L0097 H96 docker-compose  pull
+L0098 H97 docker-compose down
+L0099 H98 docker-compose pull
+L0100 H99 docker-compose up -d
+L0101 H100 docker ps
+L0102 H101 dockers log marcatempo_app
+L0103 H102 docker log marcatempo_app
+L0104 H103 docker logs marcatempo_app
+L0105 H104 docker-compose down
+L0106 H105 docker-compose pull
+L0107 H106 docker-compose up -d
+L0108 H107 docker-compose down
+L0109 H108 docker-compose pull
+L0110 H109 docker-compose up -d
+L0111 H110 docker ps
+L0112 H111 docker logs marcatempo_app
+L0113 H112 docker-compose down
+L0114 H113 touch attendance.db
+L0115 H114 docker-compose pull
+L0116 H115 docker ps
+L0117 H116 docker-compose up -d
+L0118 H117 docker ps
+L0119 H118 docker logs marcatempo_app
+L0120 H119 halt
+L0121 H120 docker ps
+L0122 H121 lspci
+L0123 H122 docker exec -it marcatempo_app /bin/bash
+L0124 H123 docker logs marcatempo_app
+L0125 H124 docker-compose down
+L0126 H125 docker-compose pull
+L0127 H126 ls
+L0128 H127 cd /
+L0129 H128 ls
+L0130 H129 cd home
+L0131 H130 ls
+L0132 H131 cd marcatempo/
+L0133 H132 ls
+L0134 H133 docker-compose down
+L0135 H134 docker-compose pull
+L0136 H135 uname -m
+L0137 H136 docker-compose down
+L0138 H137 touch attendance.db
+L0139 H138 ls
+L0140 H139 docker-compose up -d
+L0141 H140 docker ps
+L0142 H141 docker logs marcatempo_app
+L0143 H142 docker-compose down
+L0144 H143 rm -rf attendance.db/ 
+L0145 H144 touch attendance.db
+L0146 H145 docker-compose up -d
+L0147 H146 docker ps
+L0148 H147 docker logs marcatempo_app
+L0149 H148 IP A
+L0150 H149 ip a
+L0151 H150 ping 8.8.8.8
+L0152 H151 dhcp
+L0153 H152 ip a
+L0154 H153 rc-service networking restart
+L0155 H154 docker ps
+L0156 H155 ip a
+L0157 H156 ping 8.8.8.8
+L0158 H157 docker ps
+L0159 H158 docker logs marcatempo_app
+L0160 H159 docker inpect
+L0161 H160 docker inspect marcatempo_app
+L0162 H161 docker inspect marcatempo_app |more
+L0163 H162 ping 192.168.1.245
+L0164 H163 docker logs marcatempo_app
+L0165 H164 docker-compose down
+L0166 H165 docker-compose up -d
+L0167 H166 docker ps
+L0168 H167 docker logs marcatempo_app
+L0169 H168 docker ps
+L0170 H169 ping 192.168.1.245
+L0171 H170 docker-compose pull zibola/marcatempo:latest
+L0172 H171 docker pull zibola/marcatempo:latest
+L0173 H172 docker pull zibola/marcatempo-nginx:latest
+L0174 H173 docker-compose down
+L0175 H174 docker-compose up -d
+L0176 H175 docker ps
+L0177 H176 docker-compose down
+L0178 H177 docker-compose up -d
+L0179 H178 docker-compose pull
+L0180 H179 docker-compose up -d
+L0181 H180 docker pull zibola/marcatempo:latest
+L0182 H181 docker pull zibola/marcatempo-nginx:latest
+L0183 H182 docker-compose stop marcatempo
+L0184 H183 docker-compose stop marcatempo nginx
+L0185 H184 docker-compose rm -f marcatempo nginx
+L0186 H185 docker-compose up -d
+L0187 H186 docker ps
+L0188 H187 docker-compose pull marcatempo
+L0189 H188 docker compose up -d marcatempo
+L0190 H189 docker build --no cache -t zibola/marcatempo:latest
+L0191 H190 docker-compose pull marcatempo
+L0192 H191 docker-compose up -d marcatempo
+L0193 H192 docker-compose pull marcatempo
+L0194 H193 docker-compose up -d marcatempo
+L0195 H194 shutdown -h now
+L0196 H195 poweroff
+L0197 H196 ip a
+L0198 H197 docker-compose pull marcatempo
+L0199 H198 cd marcatempo
+L0200 H199 cd Marcatempo
+L0201 H200 ls
+L0202 H201 docker pull zibola/marcatempo:latest
+L0203 H202 docker stop marcatempo_app
+L0204 H203 docker rm marcatempo_app
+L0205 H204 docker run -d --name marcatempo_app --network host -v ./attendance.db:/app/attendance.db -e TZ=Europe/Rome zibola/marcatempo:latest
+L0206 H205 docker ps
+L0207 H206 docker logs marcatempo_app
+L0208 H207 APPLIANCE:~# docker logs marcatempo_app
+L0209 H208 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0210 H209 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0211 H210 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0212 H211 docker stop marcatempo_app
+L0213 H212 docker rm marcatempo_app
+L0214 H213 mkdir -p /root/marcatempo
+L0215 H214 mv /root/attendance.db /root/marcatempo/
+L0216 H215 cd /root/marcatempo
+L0217 H216 docker run -d --name marcatempo_app --network host -v $(pwd):/app -e TZ=Europe/Rome zibola/marcatempo:latest
+L0218 H217 docker stop marcatempo_app
+L0219 H218 docker rm marcatempo_app
+L0220 H219 cd /root/marcatempo
+L0221 H220 docker pull zibola/marcatempo:latest
+L0222 H221 docker run -d --name marcatempo_app\ --network host \ -v$(pwd):/data \ -e DB_PATH=/data/attendance.db \ -e TZ=Europe/Rome \ zibola/marcatempo:latest
+L0223 H222 docker run - d --name marcatempo_app --network host -v $(pwd):/data -e DB_PATH=/dats/attendance.db -e TZ=Europe/Rome ribola/marcatempo:latest
+L0224 H223 docker run -d --name marcatempo_app --network host -v $(pwd):/data -e DB_PATH=/data/attendance.db -e TZ=Europe/Rome zibola/marcatempo:latest
+L0225 H224 docker logs marcatempo_app
+L0226 H225 ls -la /root/marcatempo
+L0227 H226 docker stop marcatempo_app
+L0228 H227 docker rm marcatempo_app
+L0229 H228 rm -rf /root/marcatempo/attendance.db
+L0230 H229 cd /root
+L0231 H230 cd /root/marcatempo
+L0232 H231 docker run -d --name marcatempo_app --network host -v $(pwd):/data -e DB_PATH=/data/attendance.db -e TZ=Europe/Rome zibola/marcatempo:latest
+L0233 H232 dockers logs marcatempo_app
+L0234 H233 docker logs marcatempo_app
+L0235 H234 ls -ld attendance.db
+L0236 H235 mkdir -p data
+L0237 H236 mv attendance.db data/
+L0238 H237 mv attendance.db-shm data/ 2>/dev/null
+L0239 H238 mv attendance.db-wal data/ 2>/dev/null
+L0240 H239 docker compose pull
+L0241 H240 docker compose up -d
+L0242 H241 docker compose down
+L0243 H242 docker rm -f marcatempo_appmarcatempo_proxy
+L0244 H243 docker rm -f marcatempo_app marcatempo_proxy
+L0245 H244 docker compose up -d
+L0246 H245 docker compose ps
+L0247 H246 docker logs marcatempo_app
+L0248 H247 docker-compose pull marcatempo
+L0249 H248 docker-compose up -d marcatempo
+L0250 H249 docker compose pull
+L0251 H250 docker compose up -d
+L0252 H251 docker compose ps
+L0253 H252 docker logs marcatempo_app --tail 20
+L0254 H253 docker logs marcatempo_proxy --tail 200
+L0255 H254 docker compose down
+L0256 H255 docker compose up -d
+L0257 H256 systemctl status nginx
+L0258 H257 docker compose down
+L0259 H258 docker network prune -f
+L0260 H259 docker compose pull
+L0261 H260 docker compose up -d
+L0262 H261 docker compose down
+L0263 H262 docker compose up -d
+L0264 H263 docker compose down
+L0265 H264 docker stop $(docker ps -aq) 2>/dev/null; docker rm $(docker ps -aq) 2>/dev/null
+L0266 H265 docker network prune -f
+L0267 H266 compose up -d
+L0268 H267 docker compose up -d
+L0269 H268 docker exec marcatempo_proxy cat /var/log/nginx/error.log
+L0270 H269 netstat -tulpn | grep -E '80|443'
+L0271 H270 curl -I http://localhost:8080/api/employees
+L0272 H271 curl -I https://localhost:8080/api/employees
+L0273 H272 docker compose down
+L0274 H273 cd ~/marcatempo
+L0275 H274 docker compose down
+L0276 H275 docker network prune -f
+L0277 H276 docker compose up -d
+L0278 H277 docker ps
+L0279 H278 docker logs marcatempo_app --tail 20
+L0280 H279 docker logs marcatempo_proxy --tail 20
+L0281 H280 docker compose down
+L0282 H281 rm -f data/attendance.db-wal data/attendance.db-shm data/attendance.db
+L0283 H282 docker compose up -d
+L0284 H283 docker compose down
+L0285 H284 rm -f data/attendance.db-wal data/attendance.db-shm
+L0286 H285 rm -f data/attendance.db
+L0287 H286 docker compose up -d
+L0288 H287 docker compose down
+L0289 H288 rm -f data/attendance.db-wal data/attendance.db-shm
+L0290 H289 docker compose up -d
+L0291 H290 docker compose down
+L0292 H291 rm -f data/attendance.db-wal data/attendance.db-shm data/attendance.db
+L0293 H292 docker compose up -d
+L0294 H293 docker pull zibola/marcatempo:latest
+L0295 H294 docker-compose up
+L0296 H295 docker-compose up -d
+L0297 H296 docker-compose up --d
+L0298 H297 docker-compose up -d
+L0299 H298 cd marcatempo
+L0300 H299 docker-compose -d
+L0301 H300 docker-compose up -d
+L0302 H301 docker exec -it marcatempo_app ./make_admin 156
+L0303 H302 docker-compose pull marcatempo
+L0304 H303 docker-compose up -d
+L0305 H304 docker-compose pull marcatempo
+L0306 H305 docker-compose up -d
+L0307 H306 history
+L0308 H307 uname
+L0309 H308 cd /
+L0310 H309 ls
+L0311 H310 history
+L0312 H311 cd etc
+L0313 H312 cd apk
+L0314 H313 cd marcatempo
+L0315 H314 ls
+L0316 H315 vi repositories 
+L0317 H316 docker-compose pull marcatempo
+L0318 H317 docker-compose up -d
+L0319 H318 exitr
+L0320 H319 exit
+L0321 H320 docker-compose pull marcatempo
+L0322 H321 docker-compose up -d
+L0323 H322 docker-compose pull marcatempo
+L0324 H323 docker-compose up -d
+L0325 H324 cd marcatempo
+L0326 H325 docker pull marcatempo
+L0327 H326 docker-compose pull marcatempo
+L0328 H327 docker-compose up -d marcatempo
+L0329 H328 docker pull marcatempo
+L0330 H329 docker-compose pull marcatempo
+L0331 H330 docker-compose up -d
+L0332 H331 docker-compose pull marcatempo
+L0333 H332 docker-compose up -d
+L0334 H333 docker-compose pull marcatempo
+L0335 H334 docker-compose up -d 
+L0336 H335 docker-compose pull marcatempo
+L0337 H336 docker-compose up -d
+L0338 H337 docker-compose pull marcatempo
+L0339 H338 docker-compose up -d
+L0340 H339 docker exec -it marcatempo_app ./insert_device_record 39 "2026-03-12 18:54:00" "Out"
+L0341 H340 docker-compose pull marcatempo
+L0342 H341 docker-compose up -d
+L0343 H342 cd marcatempo
+L0344 H343 docker-compose pull marcatempo
+L0345 H344 docker-compose up -d
+L0346 H345 docker-compose pull marcatempo
+L0347 H346 docker-compose up -d
+L0348 H347 docker-compose down
+L0349 H348 docker-compose up -d
+L0350 H349 docker-compose restart marcatempo
+L0351 H350 docker-compose pull
+L0352 H351 docker-compose down
+L0353 H352 docker-compose up -d
+L0354 H353 docker-compose pull marcatempo
+L0355 H354 docker-compose -d marcatempo
+L0356 H355 docker-compose up -d
+L0357 H356 docker logs marcatempo_app --tail 50
+L0358 H357 rm -f data/attendance.db
+L0359 H358 docker-compose up -d
+L0360 H359 docker-compose down
+L0361 H360 docker-compose pull
+L0362 H361 rm -f data/attendance.db-shm data/attendance.db-wal
+L0363 H362 docker-compose up -d
+L0364 H363 docker-compose down
+L0365 H364 docker-compose pull
+L0366 H365 rm -f data/attendance.db-shm data/attendance.db-wal
+L0367 H366 docker-compose up -d
+L0368 H367 docker-compose down
+L0369 H368 docker-compose pull
+L0370 H369 rm -f data/attendance.db-shm data/attendance.db-wal
+L0371 H370 docker-compose up -d
+L0372 H371 cd marcatempo
+L0373 H372 docker-compose down
+L0374 H373 docker-compose pull
+L0375 H374 rm -f data/attendance.db-shm data/attendance.db-wal
+L0376 H375 docker-compose up -d
+L0377 H376 cd marcatempo
+L0378 H377 docker-compose down
+L0379 H378 docker-compose pull
+L0380 H379 rm -f data/attendance.db-shm data/attendance.db-wal
+L0381 H380 docker-compose up -d
+L0382 H381 docker-compose down
+L0383 H382 docker-compose èull
+L0384 H383 docker-compose pull
+L0385 H384 rm -f data/attendance.db-shm data/attendance.db-wal
+L0386 H385 docker-compose up -d
+L0387 H386 docker-compose pull
+L0388 H387 docker-compose up -d
+L0389 H388 docker-compose pull
+L0390 H389 docker-compose up -d
+L0391 H390 docker-compose down
+L0392 H391 rm -f data/attendance.db-shm data/attendance.db-wal
+L0393 H392 docker-compose up -d
+L0394 H393 docker-compose pull
+L0395 H394 docker-compose up -d
+L0396 H395 docker-compose build
+L0397 H396 docker-compose pull
+L0398 H397 docker-compose up -d
+L0399 H398 docker-compose down
+L0400 H399 docker-pull
+L0401 H400 docker-compose pull
+L0402 H401 rm -f data/attendance.db-shm data/attendance.db-wal
+L0403 H402 docker-compose up -d
+L0404 H403 docker-compose down
+L0405 H404 docker-compose pull
+L0406 H405 rm -f data/attendance.db-shm data/attendace.db-wal
+L0407 H406 docker-compose up -d
+L0408 H407 docker-compose pull
+L0409 H408 docker-compose up -d
+L0410 H409 docker-compose pull
+L0411 H410 docker-compose up -d
+L0412 H411 docker-compose pull
+L0413 H412 docker-compose up -d
+L0414 H413 docker-compose pull
+L0415 H414 docker-compose up -d
+L0416 H415 docker-compose pull
+L0417 H416 docker-compose up -d
+L0418 H417 docker-compose pull
+L0419 H418 docker-compose up -d
+L0420 H419 docker-compose pull
+L0421 H420 docker-compose up -d
+L0422 H421 docker-compose pull 
+L0423 H422 docker-compose up -d
+L0424 H423 docker-compose pull
+L0425 H424 docker-compose up -d
+L0426 H425 cd marcatempo
+L0427 H426 docker-compose pull
+L0428 H427 docker-compose up -d
+L0429 H428 docker-compose down
+L0430 H429 docker-compose pull
+L0431 H430 docker compose up -d
+L0432 H431 docker-compose pull
+L0433 H432 docker-compose down
+L0434 H433 docker-compose pull
+L0435 H434 docker-compose up -d
+L0436 H435 docker-compose down
+L0437 H436 docker-compose pull
+L0438 H437 docker-compose up -d
+L0439 H438 docker-compose down
+L0440 H439 docker-compose pull
+L0441 H440 docker-compose up -d
+L0442 H441 docker-compose down
+L0443 H442 docker-compose pull
+L0444 H443 docker-compose up -d
+L0445 H444 docker-compose pull
+L0446 H445 docker-compose up -d
+L0447 H446 docker-compose down
+L0448 H447 docker-compose pull
+L0449 H448 docker-compose up -d
+L0450 H449 docker-compose down 
+L0451 H450 docker-compose pull
+L0452 H451 rm -f data/attendance.db-shm data/attendance.db-wal
+L0453 H452 docker-compose up -d
+L0454 H453 docker-compose down
+L0455 H454 docker-compose pull
+L0456 H455 docker-compose up -d
+L0457 H456 docker-compose down
+L0458 H457 docker-compose up -d
+L0459 H458 docker-compose down
+L0460 H459 docker-compose pull
+L0461 H460 docker-compose up -d
+L0462 H461 docker-compose down
+L0463 H462 docker-compose pull
+L0464 H463 docker-compose down
+L0465 H464 docker-compose up -d
+L0466 H465 cd marcatempo
+L0467 H466 docker-compose down
+L0468 H467 docker-compose pull
+L0469 H468 docker-compose up -d
+L0470 H469 docker-compose down
+L0471 H470 docker-compose up -d
+L0472 H471 docker-compose down
+L0473 H472 docker-compose pull
+L0474 H473 docker-compose up -d
+L0475 H474 docker-compose down
+L0476 H475 docker-compose pull
+L0477 H476 docker-compose up -d
+L0478 H477 docker-compose down
+L0479 H478 docker-compose pull
+L0480 H479 docker-compose up -d
+L0481 H480 docker-compose down
+L0482 H481 docker-compose pull
+L0483 H482 docker-compose up -d
+L0484 H483 docker-compose down
+L0485 H484 docker-compose pull
+L0486 H485 docker-compose up -d
+L0487 H486 docker-compose down
+L0488 H487 docker-compose pull
+L0489 H488 docker-compose up -d
+L0490 H489 docker-compose down
+L0491 H490 docker-compose pull
+L0492 H491 docker-compose up -d
+L0493 H492 docker-compose down
+L0494 H493 docker-compose pull
+L0495 H494 docker-compose up -d
+L0496 H495 docker-compose down
+L0497 H496 docker-compose pull
+L0498 H497 docker-compose up -d
+L0499 H498 docker-compose down
+L0500 H499 docker-compose pull
+L0501 H500 docker-compose up -d
+L0502 H501 docker-compose down
+L0503 H502 docker-compose up -d
+L0504 H503 docker-compose down
+L0505 H504 docker-compose pull
+L0506 H505 docker-compose up -d
+L0507 H506 docker-compose down
+L0508 H507 docker-compose up -d
+L0509 H508 docker-compose restart
+L0510 H509 docker-compose down
+L0511 H510 docker-compose pull
+L0512 H511 docker-compose up -d
+L0513 H512 docker-compose down
+L0514 H513 docker-compose restrt
+L0515 H514 docker-compose restart
+L0516 H515 docker-compose up -d
+L0517 H516 docker-compose down 
+L0518 H517 docker-compose up -d
+L0519 H518 docker-compose down
+L0520 H519 docker-compose up -d
+L0521 H520 docker-compose down
+L0522 H521 docker-compose pull
+L0523 H522 docker-compose up -d
+L0524 H523 docker logs -f marcatempo_app
+L0525 H524 docker-compose down
+L0526 H525 docker-compose pull
+L0527 H526 docker-compose up -d 
+L0528 H527 docker-compose pull
+L0529 H528 docker-compose up -d
+L0530 H529 cd marcatempo
+L0531 H530 docker-compose down
+L0532 H531 docker-compose restart
+L0533 H532 docker-compose logs -f marcatempo
+L0534 H533 docker-compose logs
+L0535 H534 docker-compose up -d
+L0536 H535 docker-compose pull
+L0537 H536 docker-compose up -d
+L0538 H537 docker-compose logs  -f
+L0539 H538 docker-compose up -d --build
+L0540 H539 docker-compose down
+L0541 H540 docker-compose pull
+L0542 H541 docker-compose up -d --force-recreate marcatempo
+L0543 H542 docker-compose logs -f marcatempo
+L0544 H543 docker-compose logs -f
+L0545 H544 docker-compose logs -f marcatempo
+L0546 H545 docker-compose down
+L0547 H546 docker-compose pull1
+L0548 H547 docker-compose pull
+L0549 H548 docker-compose up -d 
+L0550 H549 docker-compose logs -f marcatempo
+L0551 H550 docker-compose down
+L0552 H551 sqlite3 data/attendance.db
+L0553 H552 docker run --rm -v "$(pwd)/data:/data" keinos/sqlite3 \ sqlite3 /data/attendance.db "
+L0554 H553 DELETE FROM device_raw_records;
+L0555 H554 DELETE FROM records WHERE source IN ('device', 'device_recovery_excel', 'manual_cvs');
+L0556 H555 SELECT COUNT(*) AS raw_device_records FROM device_raw_records
+L0557 H556 docker run --rm -v "$(pwd)/data:/data" keinos/sqlite3 \
+L0558 H557 sqlite3 /data/attendance.db "
+L0559 H558 DELETE FROM device_raw_records;
+L0560 H559 DELETE FROM records WHERE source IN ('device', 'device_recovery_excel', 'manual_csv');
+L0561 H560 SELECT COUNT(*) AS raw_device_records FROM device_raw_records;
+L0562 H561 SELECT COUNT(*) AS device_rows FROM records WHERE source IN ('device', 'device_recovery_excel', 'manual_csv');
+L0563 H562 "
+L0564 H563 docker-compose down
+L0565 H564 rm -f data/attendance.db-shm data/attendance.db-wal
+L0566 H565 docker-compose up -d
+L0567 H566 docker-compose down
+L0568 H567 docker-compose pull
+L0569 H568 docker-compose up -d
+L0570 H569 docker-compose logs -f marcatempo
+L0571 H570 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0572 H571 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0573 H572 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0574 H573 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0575 H574 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0576 H575 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0577 H576 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0578 H577 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0579 H578 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0580 H579 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0581 H580 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0582 H581 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0583 H582 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0584 H583 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0585 H584 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0586 H585 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0587 H586 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0588 H587 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0589 H588 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0590 H589 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0591 H590 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0592 H591 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0593 H592 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0594 H593 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0595 H594 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0596 H595 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0597 H596 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0598 H597 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0599 H598 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0600 H599 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0601 H600 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0602 H601 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0603 H602 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0604 H603 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0605 H604 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0606 H605 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0607 H606 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0608 H607 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0609 H608 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0610 H609 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0611 H610 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0612 H611 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0613 H612 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0614 H613 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0615 H614 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0616 H615 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0617 H616 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0618 H617 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0619 H618 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0620 H619 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0621 H620 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0622 H621 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0623 H622 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0624 H623 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0625 H624 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0626 H625 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0627 H626 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0628 H627 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0629 H628 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0630 H629 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0631 H630 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0632 H631 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0633 H632 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0634 H633 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0635 H634 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0636 H635 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0637 H636 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0638 H637 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0639 H638 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0640 H639 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0641 H640 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0642 H641 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L0643 H642 ^C
+L0644 H643 docker-compose up -d
+L0645 H644 docker-compose logs -f marcatempo
+L0646 H645 cd marcatempo
+L0647 H646 docker-compose down
+L0648 H647 docker-compose up -d
+L0649 H648 docker-compose down
+L0650 H649 docker-compose pull
+L0651 H650 docker-compose up -d
+L0652 H651 docker-compose down
+L0653 H652 docker-compose pull
+L0654 H653 docker-compose up -d
+L0655 H654 docker-compose logs -f
+L0656 H655 docker-compose down
+L0657 H656 docker-compose pull
+L0658 H657 docker-compose up -d
+L0659 H658 docker-compose down
+L0660 H659 docker-compose pull
+L0661 H660 docker-compose up -d
+L0662 H661 docker-compose down
+L0663 H662 docker-compose pull
+L0664 H663 docker-compose up -d
+L0665 H664 docker-compose logs -f
+L0666 H665 docker-compose down
+L0667 H666 docker-compose pull
+L0668 H667 rm -f data/attendance.db-shm data/attendance.db-wal
+L0669 H668 docker-compose up -d
+L0670 H669 docker-compose logs -f
+L0671 H670 docker-compose down
+L0672 H671 docker-compose up -d
+L0673 H672 docker-compose logs -f
+L0674 H673 doker-compose down
+L0675 H674 docker-compose down
+L0676 H675 docker-compose pull
+L0677 H676 docker-compose up-d
+L0678 H677 docker-compose up -d
+L0679 H678 docker-compose logs -f
+L0680 H679 cd marcatempo
+L0681 H680 docker-compose down
+L0682 H681 docker-compose pull
+L0683 H682 docker-compose up -d
+L0684 H683 docker-compose down
+L0685 H684 docker-compose pull
+L0686 H685 docker-compose up -d
+L0687 H686 docker-compose down
+L0688 H687 docker-compose pullù
+L0689 H688 docker-compose pull
+L0690 H689 docker-compose up -d
+L0691 H690 docker-compose down
+L0692 H691 docker-compose pull
+L0693 H692 docker-compose up -d
+L0694 H693 docker-compose down
+L0695 H694 docker-compose pull
+L0696 H695 docker-compose up -d
+L0697 H696 docker-compose down
+L0698 H697 docker-compose pull
+L0699 H698 docker-compose up -d
+L0700 H699 docker-compose down
+L0701 H700 docker-compose pull
+L0702 H701 docker-compose up -d
+L0703 H702 docker-compose down
+L0704 H703 docker-compose pull
+L0705 H704 docker-compose up -d
+L0706 H705 docker-compose down
+L0707 H706 docker-compose pull
+L0708 H707 docker-compose up -d
+L0709 H708 docker-compose down
+L0710 H709 docker-compose pull
+L0711 H710 docker-compose up -d
+L0712 H711 docker-compose down
+L0713 H712 docker-compose pull
+L0714 H713 docker-compose up -d
+L0715 H714 docker-compose down
+L0716 H715 docker-compose pull
+L0717 H716 docker-compose up -d
+L0718 H717 docker-compose down
+L0719 H718 docker-compose pull
+L0720 H719 docker-compose up -d
+L0721 H720 docker-compose down
+L0722 H721 docker-compose pull
+L0723 H722 docker-compose up -d
+L0724 H723 docker-compose down
+L0725 H724 docker-compose pull
+L0726 H725 ùdocker-compose up -d
+L0727 H726 docker-compose up -d
+L0728 H727 docker-compose down
+L0729 H728 docker-compose pull
+L0730 H729 docker-compose up -d
+L0731 H730 docker-compose down
+L0732 H731 docker-compose pull
+L0733 H732 docker-compose up -d
+L0734 H733 docker-compose down
+L0735 H734 docker-compose pull
+L0736 H735 docker-compose up -d
+L0737 H736 docker-compose down
+L0738 H737 docker-compose pull
+L0739 H738 docker-compose up -d
+L0740 H739 docker-compose down
+L0741 H740 docker-compose pull
+L0742 H741 docker-compose up -d
+L0743 H742 docker-compose down
+L0744 H743 docker-compose pull
+L0745 H744 docker-compose up -d
+L0746 H745 docker-compose down
+L0747 H746 docker-compose pull
+L0748 H747 docker-compose up -d
+L0749 H748 docker-compose down
+L0750 H749 docker-compose pull
+L0751 H750 docker-compose up -d
+L0752 H751 docker-compose down
+L0753 H752 docker-compose pull
+L0754 H753 docker-compose up -d
+L0755 H754 docker-compose down
+L0756 H755 docker-compose pull
+L0757 H756 docker-compose up -d
+L0758 H757 docker-compose down
+L0759 H758 docker-compose pull
+L0760 H759 docker-compose up -d
+L0761 H760 cd marcatempo
+L0762 H761 docker-compose down
+L0763 H762 docker-compose pull
+L0764 H763 docker-compose up -d
+L0765 H764 docker-compose down
+L0766 H765 docker-compose pull
+L0767 H766 docker-compose up -d
+L0768 H767 docker-compose down
+L0769 H768 docker-compose pull
+L0770 H769 docker-compose up -d
+L0771 H770 docker-compose down
+L0772 H771 docker-cmpose pull
+L0773 H772 docker-compose pull
+L0774 H773 docker-compose up -d
+L0775 H774 docker-compose down
+L0776 H775 docker-compose pull
+L0777 H776 docker-compose up -d
+L0778 H777 docker-compose down
+L0779 H778 docker-compose pull
+L0780 H779 docker-compose up -d
+L0781 H780 docker-compose down
+L0782 H781 docker-compose pull
+L0783 H782 docker-compose up -d
+L0784 H783 docker-compose down
+L0785 H784 docker-compose pyll
+L0786 H785 docker-compose pull
+L0787 H786 docker-compose up -d
+L0788 H787 cd marcatempo
+L0789 H788 docker-compose down
+L0790 H789 docker-compose pull
+L0791 H790 docker-compose up -d
+L0792 H791 docker-compose down
+L0793 H792 docker-compose pull
+L0794 H793 docker-compose up -d
+L0795 H794 docker-compose down
+L0796 H795 docker-compose pull
+L0797 H796 docker-compose up -d
+L0798 H797 docker-compose stop
+L0799 H798 docker run --rm -it -v "$PWD/data:/data" keinos/sqlite3 /data/attendance.db
+L0800 H799 cp data/attendance.db data/attendance.db.bak-2026-03-25
+L0801 H800 sqlite3 data/attendance.db
+L0802 H801 cd marcatempo
+L0803 H802 APPLIANCE:~#
+L0804 H803 v
+L0805 H804 APPLIANCE:~#
+L0806 H805 docker compose stop marcatempo
+L0807 H806 cp data/attendance.db data/attendance.db.bak-2026-03-25
+L0808 H807 sqlite3 data/attendance.db
+L0809 H808 docker run --rm -it -v "$PWD/data:/data" keinos/sqlite3 /data/attendance.db
+L0810 H809 docker run --rm -it -v "$PWD/data:/data" keinos/sqlite3 sqlite3 /data/attendance.db
+L0811 H810 docker compose up -d
+L0812 H811 docker compose stop marcatempo
+L0813 H812 docker run --rm -it --user root -v "$PWD/data:/data" keinos/sqlite3 sqlite3 /data/attendance.db
+L0814 H813 docker compose stop marcatempo
+L0815 H814 cd data
+L0816 H815 docker run --rm -it --user root -v "$PWD/data:/data" keinos/sqlite3 sqlite3 /data/attendance.db
+L0817 H816 cd ..
+L0818 H817 docker compose stop marcatempo
+L0819 H818 docker run --rm -it --user root -v "$PWD/data:/data" keinos/sqlite3 sqlite3 /data/attendance.db
+L0820 H819 docker compose up -d
+L0821 H820 docker-compose down
+L0822 H821 docker-compose pull
+L0823 H822 docker-compose up -d
+L0824 H823 docker-compose down
+L0825 H824 docker-compose pull
+L0826 H825 docker-compose up -d
+L0827 H826 docker-compose down
+L0828 H827 docker-compose pull
+L0829 H828 docker-compose up -d
+L0830 H829 docker-compose down
+L0831 H830 docker-compose pull
+L0832 H831 docker-compose up -d
+L0833 H832 docker-compose down
+L0834 H833 docker-compose pull
+L0835 H834 docker-compose up -d
+L0836 H835 cd marcatempo
+L0837 H836 docker-compose down
+L0838 H837 docker-compose pull
+L0839 H838 docker-compose up -d
+L0840 H839 docker-compose down
+L0841 H840 docker-compose pull
+L0842 H841 docker-compose up -d
+L0843 H842 docker-compose down
+L0844 H843 docker-compose pull
+L0845 H844 docker-compose up -d
+L0846 H845 docker-compose down
+L0847 H846 docker-compose pull
+L0848 H847 docker-compose up -d
+L0849 H848 docker-compose down
+L0850 H849 docker-compose pull
+L0851 H850 docker-compose up -d
+L0852 H851 docker-compose down
+L0853 H852 docker-compose pull
+L0854 H853 docker-compose up -d
+L0855 H854 docker-compose down
+L0856 H855 docker-compose pull
+L0857 H856 docker-compose up -d
+L0858 H857 curl "http://192.168.1.206:8080/api/attendances?start_date=2026-03-25&end_date=2026-03-25&employee_id=53"
+L0859 H858 Invoke-RestMethod "http://192.168.1.206/api/attendances?start_date=2026-03-25&end_date=2026-03-25&employee_id=53" | ConvertTo-Json -Depth 5
+L0860 H859 Invoke-RestMethod "http://192.168.1.206:8080/api/attendances?start_date=2026-03-25&end_date=2026-03-25&employee_id=53" | ConvertTo-Json -Depth 5
+L0861 H860 docker-compose down
+L0862 H861 docker-compose pull
+L0863 H862 docker-compose up -d
+L0864 H863 docker-compose down
+L0865 H864 docker-compose pull
+L0866 H865 docker-compose up -d
+L0867 H866 cd marcatempo
+L0868 H867 docker compose stop marcatempo
+L0869 H868 cp data/attendance.db data/attendance.db.bak-2026-03-30-pre-import
+L0870 H869 docker run --rm --user root -v /tmp/marcatempo-tools:/src -w /src golang:1.25 sh -lc 'go mod download'
+L0871 H870 docker run --rm --user root -v /tmp/marcatempo-tools:/src -v "$PWD/data:/data" -w /src golang:1.25 sh -lc 'go run shift_device_records.go -db /data/attendance.db -date 2026-03-30 -hours 1 -device-ids 1,2'
+L0872 H871 docker run --rm --user root -v /tmp/marcatempo-tools:/src -v "$PWD/data:/data" -v /tmp/anviz-import:/imports -w /src golang:1.25 sh -lc 'go run import_anviz_extract.go -db /data/attendance.db -file "/imports/30 Marzo - 245.xlsx" -device-id 1 -shift-date 2026-03-30 -shift-hours 1'
+L0873 H872 docker run --rm --user root -v /tmp/marcatempo-tools:/src -v "$PWD/data:/data" -v /tmp/anviz-import:/imports -w /src golang:1.25 sh -lc 'go run import_anviz_extract.go -db /data/attendance.db -file "/imports/30 Marzo - 246.xlsx" -device-id 2 -shift-date 2026-03-30 -shift-hours 1'
+L0874 H873 docker run --rm --user root \
+L0875 H874 -v /tmp/marcatempo-tools:/src \
+L0876 H875 -w /src \
+L0877 H876 --entrypoint /usr/local/go/bin/go \
+L0878 H877 golang:1.25 mod download
+L0879 H878 ls -la /tmp/marcatempo-tools
+L0880 H879 ls -la /tmp/anviz-import
+L0881 H880 ls -la /tmp/marcatempo-tools
+L0882 H881 ls -la /tmp/anviz-import
+L0883 H882 docker run --rm --user root \
+L0884 H883 -v /tmp/marcatempo-tools:/src \
+L0885 H884 -w /src \
+L0886 H885 --entrypoint /usr/local/go/bin/go \
+L0887 H886 golang:1.25 mod download
+L0888 H887 docker run --rm --user root \
+L0889 H888 -v /tmp/marcatempo-tools:/src \
+L0890 H889 -v "$PWD/data:/data" \
+L0891 H890 -w /src \
+L0892 H891 --entrypoint /usr/local/go/bin/go \
+L0893 H892 golang:1.25 run shift_device_records.go -db /data/attendance.db -date 2026-03-30 -hours 1 -device-ids 1,2
+L0894 H893 docker run --rm --user root \
+L0895 H894 -v /tmp/marcatempo-tools:/src \
+L0896 H895 -v "$PWD/data:/data" \
+L0897 H896 -v /tmp/anviz-import:/imports \
+L0898 H897 -w /src \
+L0899 H898 --entrypoint /usr/local/go/bin/go \
+L0900 H899 golang:1.25 run import_anviz_extract.go -db /data/attendance.db -file "/imports/30 Marzo - 245.xlsx" -device-id 1 -shift-date 2026-03-30 -shift-hours 1
+L0901 H900 docker run --rm --user root \
+L0902 H901 -v /tmp/marcatempo-tools:/src \
+L0903 H902 -v "$PWD/data:/data" \
+L0904 H903 -v /tmp/anviz-import:/imports \
+L0905 H904 -w /src \
+L0906 H905 --entrypoint /usr/local/go/bin/go \
+L0907 H906 golang:1.25 run import_anviz_extract.go -db /data/attendance.db -file "/imports/30 Marzo - 246.xlsx" -device-id 2 -shift-date 2026-03-30 -shift-hours 1
+L0908 H907 docker compose up -d
+L0909 H908 docker run --rm --user root -v "$PWD/data:/data" keinos/sqlite3 sqlite3 /data/attendance.db "
+L0910 H909 SELECT device_id, COUNT(*) AS cnt, MIN(timestamp), MAX(timestamp)
+L0911 H910 FROM records
+L0912 H911 WHERE source='device' AND timestamp LIKE '2026-03-30%'
+L0913 H912 GROUP BY device_id
+L0914 H913 ORDER BY device_id;
+L0915 H914 "
+L0916 H915 docker run --rm --user root \
+L0917 H916 -v /tmp/marcatempo-tools:/src \
+L0918 H917 -v "$PWD/data:/data" \
+L0919 H918 -w /src \
+L0920 H919 --entrypoint /usr/local/go/bin/go \
+L0921 H920 golang:1.25 run shift_device_records.go -db /data/attendance.db -date 2026-03-30 -hours -1 -device-ids 1,2
+L0922 H921 docker run --rm --user root -v "$PWD/data:/data" keinos/sqlite3 sqlite3 /data/attendance.db "
+L0923 H922 SELECT employee_id, employee_name, timestamp, action, device_id
+L0924 H923 FROM records
+L0925 H924 WHERE source='device'
+L0926 H925 AND timestamp LIKE '2026-03-30%'
+L0927 H926 AND employee_id IN (31,39)
+L0928 H927 ORDER BY employee_id, timestamp;
+L0929 H928 "
+L0930 H929 docker compose up -d
+L0931 H930 cd marcatempo
+L0932 H931 docker run --rm --user root \
+L0933 H932 -v /tmp/marcatempo-tools:/src \
+L0934 H933 -v "$PWD/data:/data" \
+L0935 H934 -w /src \
+L0936 H935 --entrypoint /usr/local/go/bin/go \
+L0937 H936 golang:1.25 run shift_device_records.go \
+L0938 H937 -db /data/attendance.db \
+L0939 H938 -from-ts 2026-03-30T10:30:00+02:00 \
+L0940 H939 -hours -1 \
+L0941 H940 -device-ids 1,2
+L0942 H941 scp "C:\Users\brt\Documents\Marcatempo\scripts\shift_device_records.go" root@192.168.1.206:/tmp/marcatempo-tools/
+L0943 H942 no
+L0944 H943 docker-compose pull marcatempo
+L0945 H944 docker-compose up -d marcatempo
+L0946 H945 docker run --rm --user root \
+L0947 H946 -v "$PWD/scripts:/src" \
+L0948 H947 -v "$PWD/data:/data" \
+L0949 H948 -w /src \
+L0950 H949 --entrypoint /usr/local/go/bin/go \
+L0951 H950 golang:1.25 run shift_device_records.go \
+L0952 H951 -db /data/attendance.db \
+L0953 H952 -from-ts 2026-03-30T10:30:00+02:00 \
+L0954 H953 -hours -1 \
+L0955 H954 -device-ids 1,2
+L0956 H955 grep -n "from-ts" /tmp/marcatempo-tools/shift_device_records.go
+L0957 H956 docker run --rm --user root \
+L0958 H957 -v /tmp/marcatempo-tools:/src \
+L0959 H958 -v "$PWD/data:/data" \
+L0960 H959 -w /src \
+L0961 H960 --entrypoint /usr/local/go/bin/go \
+L0962 H961 golang:1.25 run shift_device_records.go \
+L0963 H962 -db /data/attendance.db \
+L0964 H963 -from-ts 2026-03-30T10:30:00+02:00 \
+L0965 H964 -hours -1 \
+L0966 H965 -device-ids 1,2
+L0967 H966 docker run --rm --user root -v "$PWD/data:/data" keinos/sqlite3 sqlite3 /data/attendance.db "
+L0968 H967 SELECT device_id, action, COUNT(*) AS cnt, MIN(timestamp), MAX(timestamp)
+L0969 H968 FROM records
+L0970 H969 WHERE source='device'
+L0971 H970 AND timestamp >= '2026-03-30T10:30:00+02:00'
+L0972 H971 AND device_id IN (1,2)
+L0973 H972 GROUP BY device_id, action
+L0974 H973 ORDER BY device_id, action;
+L0975 H974 "
+L0976 H975 docker-compose up -d
+L0977 H976 history !more
+L0978 H977 history |more
+L0979 H978 
+L0980 H979 docker ps
+L0981 H980 history
+L0982 H981 history |more
+L0983 H982 docker ps
+L0984 H983 history |more
+L0985 H984 ls
+L0986 H985 cd marcatempo/
+L0987 H986 ls
+L0988 H987 cd scripts/
+L0989 H988 ls
+L0990 H989 ls -la
+L0991 H990 cd ..
+L0992 H991 ls
+L0993 H992 vi certs
+L0994 H993 cd certs/
+L0995 H994 ls
+L0996 H995 cd ..
+L0997 H996 ls
+L0998 H997 cd certs
+L0999 H998 ls
+L1000 H999 cd ..
+L1001 H1000 ls
+L1002 H1001 history |more
+L1003 H1002 cd marcatempo
+L1004 H1003 docker-compose stop marcatempo
+L1005 H1004 Copy-Item .\data\attendance.db .\data\backups\attendance.db.bak-2026-04-01-pre-anviz-direct-import
+L1006 H1005 docker-compose stop marcatempo
+L1007 H1006 mkdir -p ./data/backups
+L1008 H1007 cp ./data/attendance.db ./data/backups/attendance.db.bak-2026-04-01-pre-anviz-direct-import
+L1009 H1008 mkdir -p ./.gocache
+L1010 H1009 export GOCACHE="$(pwd)/.gocache"
+L1011 H1010 go run ./scripts/import_anviz_extract.go -file "./data/excels/30 marzo - 1 aprile mattina (245).xlsx" -device-id 1 -db "./data/attendance.db" -dry-run
+L1012 H1011 go run ./scripts/import_anviz_extract.go -file "./data/excels/30 marzo - 1 aprile mattina (246).xlsx" -device-id 2 -db "./data/attendance.db" -dry-run
+L1013 H1012 ls ./scripts/import_anviz_extract.go
+L1014 H1013 ls "./data/excels/30 marzo - 1 aprile mattina (245).xlsx"
+L1015 H1014 ls "./data/excels/30 marzo - 1 aprile mattina (246).xlsx"
+L1016 H1015 uname -m
+L1017 H1016 scp "c:\Users\brt\Documents\Marcatempo\scripts\import_anviz_extract_linux_amd64" user@SERVER:~/marcatempo/import_anviz_extract
+L1018 H1017 scp "c:\Users\brt\Downloads\30 marzo - 1 aprile mattina (245).xlsx" user@SERVER:~/marcatempo/data/excels/
+L1019 H1018 scp "c:\Users\brt\Downloads\30 marzo - 1 aprile mattina (246).xlsx" user@SERVER:~/marcatempo/data/excels/
+L1020 H1019 APPLIANCE:~/marcatempo#
+L1021 H1020 scp "c:\Users\brt\Documents\Marcatempo\scripts\import_anviz_extract_linux_amd64" root@192.168.1.206:~/marcatempo/import_anviz_extract
+L1022 H1021 cd ~/marcatempo
+L1023 H1022 mkdir -p ./data/excels
+L1024 H1023 chmod +x ./import_anviz_extract
+L1025 H1024 ./import_anviz_extract -file "./data/excels/30 marzo - 1 aprile mattina (245).xlsx" -device-id 1 -db "./data/attendance.db" -dry-run
+L1026 H1025 ./import_anviz_extract -file "./data/excels/30 marzo - 1 aprile mattina (246).xlsx" -device-id 2 -db "./data/attendance.db" -dry-run
+L1027 H1026 ./import_anviz_extract -file "./data/excels/30 marzo - 1 aprile mattina (245).xlsx" -device-id 1 -db "./data/attendance.db"
+L1028 H1027 ./import_anviz_extract -file "./data/excels/30 marzo - 1 aprile mattina (246).xlsx" -device-id 2 -db "./data/attendance.db"
+L1029 H1028 docker-compose start marcatempo
+L1030 H1029 ls -lah ./data/excels
+L1031 H1030 ./import_anviz_extract -file "./data/excels/30 marzo - 1 aprile mattina (245).xlsx" -device-id 1 -db "./data/attendance.db" -dry-run
+L1032 H1031 ./import_anviz_extract -file "./data/excels/30 marzo - 1 aprile mattina (246).xlsx" -device-id 2 -db "./data/attendance.db" -dry-run
+L1033 H1032 ./import_anviz_extract -file "./data/excels/30 marzo - 1 aprile mattina (245).xlsx" -device-id 1 -db "./data/attendance.db"
+L1034 H1033 ./import_anviz_extract -file "./data/excels/30 marzo - 1 aprile mattina (246).xlsx" -device-id 2 -db "./data/attendance.db"
+L1035 H1034 ls -lah ./data/excels
+L1036 H1035 docker-compose stop marcatempo
+L1037 H1036 ./import_anviz_extract -file "./data/excels/30 marzo - 1 aprile mattina (245).xlsx" -device-id 1 -db "./data/attendance.db" -dry-run
+L1038 H1037 ./import_anviz_extract -file "./data/excels/30 marzo - 1 aprile mattina (246).xlsx" -device-id 2 -db "./data/attendance.db" -dry-run
+L1039 H1038 ./import_anviz_extract -file "./data/excels/30 marzo - 1 aprile mattina (245).xlsx" -device-id 1 -db "./data/attendance.db"
+L1040 H1039 ./import_anviz_extract -file "./data/excels/30 marzo - 1 aprile mattina (246).xlsx" -device-id 2 -db "./data/attendance.db"
+L1041 H1040 docker-compose start marcatempo
+L1042 H1041 scp "c:\Users\brt\Documents\Marcatempo\scripts\fix_anviz_extract_dst_linux_amd64" root@192.168.1.206:~/marcatempo/fix_anviz_extract_dst
+L1043 H1042 cd marcatempo
+L1044 H1043 chmod +x ./fix_anviz_extract_dst
+L1045 H1044 ./fix_anviz_extract_dst -file "./data/excels/30 marzo - 1 aprile mattina (245).xlsx" -device-id 1 -db "./data/attendance.db" -min-time 10:30
+L1046 H1045 ./fix_anviz_extract_dst -file "./data/excels/30 marzo - 1 aprile mattina (246).xlsx" -device-id 2 -db "./data/attendance.db" -min-time 10:30
+L1047 H1046 docker-compose start marcatempo
+L1048 H1047 docker-compose up -d
+L1049 H1048 docker-compose pull
+L1050 H1049 docker-compose down
+L1051 H1050 docker-compose up -d
+L1052 H1051 docker ps
+L1053 H1052 cd ~/Marcatempo
+L1054 H1053 mkdir -p runtime/data
+L1055 H1054 mkdir -p runtime/data/backups
+L1056 H1055 mkdir -p runtime/certs
+L1057 H1056 docker-compose up -d
+L1058 H1057 cp certs/server.crt runtime/certs/
+L1059 H1058 cp certs/server.key runtime/certs/
+L1060 H1059 runtime/data/attendance.db
+L1061 H1060 pwd
+L1062 H1061 ls -la
+L1063 H1062 ls -la runtime/certs
+L1064 H1063 cp data/attendance.db runtime/data/
+L1065 H1064 cp -r data/backups/* runtime/data/backups/
+L1066 H1065 docker-compose up -d --force-recreate
+L1067 H1066 docker ps
+L1068 H1067 docker logs --tail 50 marcatempo_proxy
+L1069 H1068 docker logs --tail 50 marcatempo_app
+L1070 H1069 ls -la runtime/data
+L1071 H1070 ls -la runtime/certs
+L1072 H1071 APPLIANCE:~/marcatempo# docker ps
+L1073 H1072 CONTAINER ID   IMAGE                            COMMAND                  CREATED         STATUS         PORTS     NAMES
+L1074 H1073 79b04a4779cf   zibola/marcatempo-nginx:latest   "/docker-entrypoint.…"   9 seconds ago   Up 7 seconds             marcatempo_proxy
+L1075 H1074 2e6d2059c8cc   zibola/marcatempo:latest         "./marcatempo"           9 seconds ago   Up 8 seconds             marcatempo_app
+L1076 H1075 APPLIANCE:~/marcatempo# docker logs --tail 50 marcatempo_proxy
+L1077 H1076 /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+L1078 H1077 /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+L1079 H1078 /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+L1080 H1079 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+L1081 H1080 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+L1082 H1081 /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+L1083 H1082 /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+L1084 H1083 /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+L1085 H1084 /docker-entrypoint.sh: Configuration complete; ready for start up
+L1086 H1085 APPLIANCE:~/marcatempo# docker logs --tail 50 marcatempo_app
+L1087 H1086 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1088 H1087 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1089 H1088 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1090 H1089 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1091 H1090 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1092 H1091 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1093 H1092 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1094 H1093 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1095 H1094 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1096 H1095 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1097 H1096 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1098 H1097 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1099 H1098 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1100 H1099 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1101 H1100 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1102 H1101 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1103 H1102 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1104 H1103 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1105 H1104 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1106 H1105 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1107 H1106 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1108 H1107 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1109 H1108 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1110 H1109 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1111 H1110 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1112 H1111 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1113 H1112 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1114 H1113 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1115 H1114 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1116 H1115 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1117 H1116 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1118 H1117 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1119 H1118 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1120 H1119 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1121 H1120 APPLIANCE:~/marcatempo# ls -la runtime/data
+L1122 H1121 total 6132
+L1123 H1122 drwxr-xr-x    3 root     root          4096 Apr  1 16:35 .
+L1124 H1123 drwxr-xr-x    4 root     root          4096 Apr  1 16:19 ..
+L1125 H1124 -rw-r--r--    1 root     root       5464064 Apr  1 16:35 attendance.db
+L1126 H1125 -rw-r--r--    1 root     root         32768 Apr  1 16:35 attendance.db-shm
+L1127 H1126 -rw-r--r--    1 root     root        766352 Apr  1 16:35 attendance.db-wal
+L1128 H1127 drwxr-xr-x    2 root     root          4096 Apr  1 16:35 backups
+L1129 H1128 APPLIANCE:~/marcatempo# ls -la runtime/certs
+L1130 H1129 total 16
+L1131 H1130 drwxr-xr-x    2 root     root          4096 Apr  1 16:34 .
+L1132 H1131 drwxr-xr-x    4 root     root          4096 Apr  1 16:19 ..
+L1133 H1132 -rw-r--r--    1 root     root          1115 Apr  1 16:34 server.crt
+L1134 H1133 -rw-r--r--    1 root     root          1704 Apr  1 16:34 server.key
+L1135 H1134 APPLIANCE:~/marcatempo#
+L1136 H1135 ls -lh data/attendance.db
+L1137 H1136 ls -lh runtime/data/attendance.db
+L1138 H1137 docker logs --tail 20 marcatempo_app
+L1139 H1138 cd ~/marcatempo
+L1140 H1139 git checkout dev
+L1141 H1140 git pull --ff-only origin dev
+L1142 H1141 docker-compose up -d --build --force-recreate
+L1143 H1142 cd ~/marcatempo
+L1144 H1143 docker-compose pull
+L1145 H1144 docker-compose up -d --force-recreate
+L1146 H1145 docker ps
+L1147 H1146 docker logs --tail 50 marcatempo_app
+L1148 H1147 docker logs --tail 30 marcatempo_proxy
+L1149 H1148 cd ~/marcatempo
+L1150 H1149 docker-compose pull
+L1151 H1150 docker-compose up -d --force-recreate
+L1152 H1151 docker ps
+L1153 H1152 docker logs --tail 30 marcatempo_proxy
+L1154 H1153 docker logs --tail 20 marcatempo_app
+L1155 H1154 cd ~/marcatempo
+L1156 H1155 docker-compose pull
+L1157 H1156 docker-compose up -d --force-recreate
+L1158 H1157 cd ~/marcatempo
+L1159 H1158 docker-compose down
+L1160 H1159 cp .env .env.before-napoli-data-restore-2026-04-01
+L1161 H1160 sed -i 's#^MARCATEMPO_RUNTIME_DIR=.*#MARCATEMPO_RUNTIME_DIR=.#' .env
+L1162 H1161 grep MARCATEMPO_RUNTIME_DIR .env
+L1163 H1162 ls -lh data/attendance.db
+L1164 H1163 ls -lh data/attendance.db-wal
+L1165 H1164 ls -lh data/attendance.db-shm
+L1166 H1165 ls -lh certs/server.crt
+L1167 H1166 ls -lh certs/server.key
+L1168 H1167 docker-compose up -d --force-recreate
+L1169 H1168 docker ps
+L1170 H1169 docker logs --tail 30 marcatempo_app
+L1171 H1170 docker logs --tail 20 marcatempo_proxy
+L1172 H1171 go run scripts/import_anviz_extract.go -file 20260401_R.xlsx -device-id 1 -db runtime/data/attendance.db
+L1173 H1172 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1174 H1173 docker logs --tail 50 marcatempo_app
+L1175 H1174 cd ~/marcatempo
+L1176 H1175 go run scripts/import_anviz_extract.go -file 20260401_R.xlsx -device-id 1 -db data/attendance.db -dry-run
+L1177 H1176 cd ~/marcatempo
+L1178 H1177 ls -l import_anviz_extract
+L1179 H1178 ./import_anviz_extract -file 20260401_R.xlsx -device-id 1 -db data/attendance.db -dry-run
+L1180 H1179 ls -lh ~/marcatempo/20260401_R.xlsx
+L1181 H1180 cd ~/marcatempo
+L1182 H1181 ./import_anviz_extract -file 20260401_R.xlsx -device-id 1 -db data/attendance.db -dry-run
+L1183 H1182 docker-compose down
+L1184 H1183 docker-compose up -d
+L1185 H1184 cd ~/marcatempo
+L1186 H1185 docker-compose down
+L1187 H1186 mkdir -p runtime/data/backups
+L1188 H1187 mkdir -p runtime/certs
+L1189 H1188 mkdir -p runtime/imports
+L1190 H1189 cp -a data/attendance.db runtime/data/ 2>/dev/null || true
+L1191 H1190 cp -a data/attendance.db-wal runtime/data/ 2>/dev/null || true
+L1192 H1191 cp -a data/attendance.db-shm runtime/data/ 2>/dev/null || true
+L1193 H1192 cp -a data/backups/. runtime/data/backups/ 2>/dev/null || true
+L1194 H1193 cp -a certs/server.crt runtime/certs/ 2>/dev/null || true
+L1195 H1194 cp -a certs/server.key runtime/certs/ 2>/dev/null || true
+L1196 H1195 docker-compose up -d --force-recreate
+L1197 H1196 docker inspect marcatempo_app --format '{{range .Mounts}}{{println .Source "->" .Destination}}{{end}}'
+L1198 H1197 ls -lh runtime/data
+L1199 H1198 ls -lh runtime/certs
+L1200 H1199 docker logs --tail 30 marcatempo_app
+L1201 H1200 docker logs --tail 20 marcatempo_proxy
+L1202 H1201 cd ~/marcatempo
+L1203 H1202 pwd
+L1204 H1203 grep MARCATEMPO_RUNTIME_DIR .env
+L1205 H1204 docker inspect marcatempo_app --format '{{range .Mounts}}{{println .Source "->" .Destination}}{{end}}'
+L1206 H1205 find /root/marcatempo -maxdepth 4 -type f \( -name 'attendance.db' -o -name 'attendance.db-wal' -o -name 'attendance.db-shm' \) -exec ls -lh {} \;
+L1207 H1206 ls -lh /root/marcatempo/data
+L1208 H1207 ls -lh /root/marcatempo/data/data
+L1209 H1208 ls -lh /root/marcatempo/runtime/data
+L1210 H1209 cd ~/marcatempo
+L1211 H1210 docker-compose down
+L1212 H1211 mkdir -p recovery-2026-04-01/active
+L1213 H1212 mkdir -p recovery-2026-04-01/historical
+L1214 H1213 cp -a data/attendance.db recovery-2026-04-01/active/
+L1215 H1214 cp -a data/attendance.db-wal recovery-2026-04-01/active/ 2>/dev/null || true
+L1216 H1215 cp -a data/attendance.db-shm recovery-2026-04-01/active/ 2>/dev/null || true
+L1217 H1216 cp -a data/data/attendance.db recovery-2026-04-01/historical/
+L1218 H1217 cp -a data/data/attendance.db-wal recovery-2026-04-01/historical/ 2>/dev/null || true
+L1219 H1218 cp -a data/data/attendance.db-shm recovery-2026-04-01/historical/ 2>/dev/null || true
+L1220 H1219 cp -a data/data/attendance.db data/
+L1221 H1220 cp -a data/data/attendance.db-wal data/ 2>/dev/null || true
+L1222 H1221 cp -a data/data/attendance.db-shm data/ 2>/dev/null || true
+L1223 H1222 docker-compose up -d --force-recreate
+L1224 H1223 docker logs --tail 20 marcatempo_app
+L1225 H1224 ls -lh /root/marcatempo/data
+L1226 H1225 docker logs --tail 20 marcatempo_app
+L1227 H1226 cd ~/marcatempo
+L1228 H1227 docker-compose down
+L1229 H1228 cp -a data/attendance.db data/attendance.db.bak-before-import-2026-04-01
+L1230 H1229 cp -a data/attendance.db-wal data/attendance.db-wal.bak-before-import-2026-04-01 2>/dev/null || true
+L1231 H1230 cp -a data/attendance.db-shm data/attendance.db-shm.bak-before-import-2026-04-01 2>/dev/null || true
+L1232 H1231 ./import_anviz_extract -file data/excels/20260401_R.xlsx -device-id 1 -db data/attendance.db
+L1233 H1232 docker-compose up -d
+L1234 H1233 docker logs --tail 50 marcatempo_app
+L1235 H1234 cd ~/marcatempo
+L1236 H1235 docker-compose down
+L1237 H1236 cp -a data/attendance.db data/attendance.db.bak-before-import-2026-04-01
+L1238 H1237 cp -a data/attendance.db-wal data/attendance.db-wal.bak-before-import-2026-04-01 2>/dev/null || true
+L1239 H1238 cp -a data/attendance.db-shm data/attendance.db-shm.bak-before-import-2026-04-01 2>/dev/null || true
+L1240 H1239 ./import_anviz_extract -file data/excels/20260401_R.xlsx -device-id 1 -db data/attendance.db
+L1241 H1240 docker-compose up -d
+L1242 H1241 cd ~/marcatempo
+L1243 H1242 sed -i 's/^ANVIZ_AUTO_SYNC_STAFF=true$/ANVIZ_AUTO_SYNC_STAFF=false/' .env
+L1244 H1243 docker-compose up -d --force-recreate
+L1245 H1244 docker exec marcatempo_app printenv ANVIZ_AUTO_SYNC_STAFF
+L1246 H1245 cd marcatempo
+L1247 H1246 cd ~/marcatempo
+L1248 H1247 grep MARCATEMPO_RUNTIME_DIR .env
+L1249 H1248 docker inspect marcatempo_app --format '{{range .Mounts}}{{println .Source "->" .Destination}}{{end}}'
+L1250 H1249 cd ~/marcatempo
+L1251 H1250 grep MARCATEMPO_RUNTIME_DIR .env
+L1252 H1251 docker inspect marcatempo_app --format '{{range .Mounts}}{{println .Source "->" .Destination}}{{end}}'
+L1253 H1252 docker ps
+L1254 H1253 docker logs --tail 20 marcatempo_app
+L1255 H1254 cd ~/marcatempo
+L1256 H1255 mv data/data data/_archivio-db-copia-2026-04-01
+L1257 H1256 ls -lh data
+L1258 H1257 docker ps
+L1259 H1258 docker logs --tail 10 marcatempo_app
+L1260 H1259 cd ~/marcatempo
+L1261 H1260 docker-compose down
+L1262 H1261 mkdir -p migration-backup-2026-04-02/runtime-before-fix
+L1263 H1262 mkdir -p migration-backup-2026-04-02/active-data
+L1264 H1263 mkdir -p migration-backup-2026-04-02/active-certs
+L1265 H1264 cp -a runtime/data/attendance.db migration-backup-2026-04-02/runtime-before-fix/ 2>/dev/null || true
+L1266 H1265 cp -a runtime/data/attendance.db-wal migration-backup-2026-04-02/runtime-before-fix/ 2>/dev/null || true
+L1267 H1266 cp -a runtime/data/attendance.db-shm migration-backup-2026-04-02/runtime-before-fix/ 2>/dev/null || true
+L1268 H1267 cp -a data/attendance.db migration-backup-2026-04-02/active-data/
+L1269 H1268 cp -a data/attendance.db-wal migration-backup-2026-04-02/active-data/ 2>/dev/null || true
+L1270 H1269 cp -a data/attendance.db-shm migration-backup-2026-04-02/active-data/ 2>/dev/null || true
+L1271 H1270 cp -a certs/server.crt migration-backup-2026-04-02/active-certs/ 2>/dev/null || true
+L1272 H1271 cp -a certs/server.key migration-backup-2026-04-02/active-certs/ 2>/dev/null || true
+L1273 H1272 mkdir -p runtime/data/backups
+L1274 H1273 mkdir -p runtime/data/excels
+L1275 H1274 mkdir -p runtime/certs
+L1276 H1275 mkdir -p runtime/imports
+L1277 H1276 rm -f runtime/data/attendance.db runtime/data/attendance.db-wal runtime/data/attendance.db-shm
+L1278 H1277 cp -a data/attendance.db runtime/data/
+L1279 H1278 cp -a data/attendance.db-wal runtime/data/ 2>/dev/null || true
+L1280 H1279 cp -a data/attendance.db-shm runtime/data/ 2>/dev/null || true
+L1281 H1280 cp -a data/backups/. runtime/data/backups/ 2>/dev/null || true
+L1282 H1281 cp -a data/excels/. runtime/data/excels/ 2>/dev/null || true
+L1283 H1282 cp -a certs/server.crt runtime/certs/ 2>/dev/null || true
+L1284 H1283 cp -a certs/server.key runtime/certs/ 2>/dev/null || true
+L1285 H1284 sed -i 's#^MARCATEMPO_RUNTIME_DIR=.*#MARCATEMPO_RUNTIME_DIR=./runtime#' .env
+L1286 H1285 grep MARCATEMPO_RUNTIME_DIR .env
+L1287 H1286 ls -lh data
+L1288 H1287 ls -lh runtime/data
+L1289 H1288 docker-compose up -d --force-recreate
+L1290 H1289 docker inspect marcatempo_app --format '{{range .Mounts}}{{println .Source "->" .Destination}}{{end}}'
+L1291 H1290 ls -lh runtime/data
+L1292 H1291 docker ps
+L1293 H1292 docker logs --tail 20 marcatempo_app
+L1294 H1293 docker logs --tail 20 marcatempo_proxy
+L1295 H1294 docker inspect marcatempo_app --format '{{range .Mounts}}{{println .Source "->" .Destination}}{{end}}'
+L1296 H1295 ls -lh runtime/data
+L1297 H1296 cd ~/marcatempo
+L1298 H1297 mv data data.legacy-2026-04-02
+L1299 H1298 mv certs certs.legacy-2026-04-02
+L1300 H1299 docker-compose down
+L1301 H1300 docker-compose up-d
+L1302 H1301 docker-compose up -d
+L1303 H1302 cd ~/marcatempo
+L1304 H1303 docker-compose pull
+L1305 H1304 docker-compose up -d --force-recreate
+L1306 H1305 cd ~/marcatempo
+L1307 H1306 mkdir -p runtime/imports
+L1308 H1307 mkdir -p runtime/validation/pre-import-20260402_R
+L1309 H1308 cp runtime/data/attendance.db runtime/validation/pre-import-20260402_R/attendance.db
+L1310 H1309 cp runtime/data/attendance.db-wal runtime/validation/pre-import-20260402_R/attendance.db-wal 2>/dev/null || true
+L1311 H1310 cp runtime/data/attendance.db-shm runtime/validation/pre-import-20260402_R/attendance.db-shm 2>/dev/null || true
+L1312 H1311 ./import_anviz_extract -file runtime/imports/20260402_R.xlsx -device-id 1 -db runtime/data/attendance.db
+L1313 H1312 docker ps
+L1314 H1313 docker logs --tail 50 marcatempo_app
+L1315 H1314 docker logs --tail 20 marcatempo_proxy
+L1316 H1315 cd ~/marcatempo
+L1317 H1316 sed -i 's/^ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS=false$/ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS=true/' .env
+L1318 H1317 grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS .env
+L1319 H1318 docker-compose up -d --force-recreate
+L1320 H1319 docker exec marcatempo_app printenv ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+L1321 H1320 docker logs --tail 100 marcatempo_app
+L1322 H1321 docker exec marcatempo_app printenv ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+L1323 H1322 docker logs --tail 200 marcatempo_app | grep "DEDUPE pipeline"
+L1324 H1323 docker exec marcatempo_app printenv ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+L1325 H1324 docker logs --tail 200 marcatempo_app | grep "DEDUPE pipeline"
+L1326 H1325 cd ~/marcatempo
+L1327 H1326 printf '\nANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS=true\n' >> .env
+L1328 H1327 grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS .env
+L1329 H1328 docker-compose up -d --force-recreate
+L1330 H1329 docker exec marcatempo_app printenv ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+L1331 H1330 docker logs --tail 120 marcatempo_app
+L1332 H1331 docker-compose logs --tail10
+L1333 H1332 docker logs --tail 10
+L1334 H1333 docker exec marcatempo_app printenv ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+L1335 H1334 docker logs --tail 20 marcatempo_app
+L1336 H1335 docker exec marcatempo_app printenv ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+L1337 H1336 docker logs -f marcatempo_app | grep "DEDUPE pipeline"
+L1338 H1337 cd ~/marcatempo
+L1339 H1338 grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS .env
+L1340 H1339 printf '\nANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS=true\n' >> .env
+L1341 H1340 grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS .env
+L1342 H1341 docker-compose up -d --force-recreate
+L1343 H1342 docker exec marcatempo_app printenv ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+L1344 H1343 docker logs -f marcatempo_app | grep "DEDUPE pipeline"
+L1345 H1344 docker logs --tail 20 marcatempo_app
+L1346 H1345 docker exec marcatempo_app printenv ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+L1347 H1346 cd ~/marcatempo
+L1348 H1347 grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS .env
+L1349 H1348 cd ~/marcatempo
+L1350 H1349 sed -i '/ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS/d' .env
+L1351 H1350 printf '\nANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS=true\n' >> .env
+L1352 H1351 grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS .env
+L1353 H1352 docker-compose up -d --force-recreate
+L1354 H1353 docker exec marcatempo_app printenv ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+L1355 H1354 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1356 H1355 w_ts=818090986 action=I_pausa status=2 timestamp=2025-12-04T15:29:46+01:00
+L1357 H1356 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1358 H1357 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1359 H1358 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1360 H1359 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1361 H1360 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1362 H1361 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1363 H1362 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1364 H1363 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1365 H1364 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1366 H1365 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1367 H1366 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1368 H1367 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1369 H1368 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1370 H1369 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1371 H1370 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1372 H1371 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1373 H1372 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1374 H1373 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1375 H1374 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1376 H1375 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1377 H1376 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1378 H1377 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1379 H1378 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1380 H1379 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1381 H1380 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1382 H1381 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1383 H1382 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1384 H1383 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1385 H1384 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1386 H1385 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1387 H1386 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1388 H1387 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1389 H1388 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1390 H1389 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1391 H1390 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1392 H1391 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1393 H1392 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1394 H1393 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1395 H1394 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1396 H1395 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1397 H1396 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1398 H1397 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1399 H1398 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1400 H1399 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1401 H1400 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1402 H1401 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1403 H1402 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1404 H1403 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1405 H1404 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1406 H1405 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1407 H1406 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1408 H1407 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1409 H1408 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1410 H1409 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1411 H1410 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1412 H1411 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1413 H1412 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1414 H1413 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1415 H1414 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1416 H1415 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1417 H1416 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1418 H1417 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1419 H1418 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1420 H1419 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1421 H1420 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1422 H1421 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1423 H1422 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1424 H1423 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1425 H1424 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1426 H1425 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1427 H1426 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1428 H1427 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1429 H1428 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1430 H1429 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1431 H1430 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1432 H1431 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1433 H1432 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1434 H1433 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1435 H1434 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1436 H1435 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1437 H1436 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1438 H1437 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1439 H1438 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1440 H1439 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1441 H1440 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1442 H1441 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1443 H1442 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1444 H1443 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1445 H1444 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1446 H1445 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1447 H1446 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1448 H1447 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1449 H1448 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1450 H1449 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1451 H1450 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1452 H1451 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1453 H1452 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1454 H1453 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1455 H1454 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1456 H1455 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1457 H1456 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1458 H1457 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1459 H1458 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1460 H1459 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1461 H1460 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1462 H1461 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1463 H1462 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1464 H1463 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1465 H1464 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1466 H1465 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1467 H1466 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1468 H1467 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1469 H1468 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1470 H1469 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1471 H1470 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1472 H1471 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1473 H1472 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1474 H1473 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1475 H1474 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1476 H1475 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1477 H1476 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1478 H1477 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1479 H1478 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1480 H1479 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1481 H1480 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1482 H1481 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1483 H1482 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1484 H1483 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1485 H1484 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1486 H1485 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1487 H1486 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1488 H1487 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1489 H1488 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1490 H1489 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1491 H1490 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1492 H1491 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1493 H1492 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1494 H1493 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1495 H1494 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1496 H1495 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1497 H1496 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1498 H1497 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1499 H1498 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1500 H1499 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1501 H1500 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1502 H1501 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1503 H1502 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1504 H1503 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1505 H1504 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1506 H1505 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1507 H1506 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1508 H1507 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1509 H1508 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1510 H1509 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1511 H1510 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1512 H1511 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1513 H1512 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1514 H1513 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1515 H1514 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1516 H1515 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1517 H1516 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1518 H1517 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1519 H1518 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1520 H1519 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1521 H1520 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1522 H1521 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1523 H1522 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1524 H1523 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1525 H1524 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1526 H1525 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1527 H1526 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1528 H1527 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1529 H1528 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1530 H1529 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1531 H1530 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1532 H1531 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1533 H1532 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1534 H1533 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1535 H1534 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1536 H1535 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1537 H1536 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1538 H1537 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1539 H1538 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1540 H1539 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1541 H1540 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1542 H1541 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1543 H1542 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1544 H1543 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1545 H1544 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1546 H1545 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1547 H1546 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1548 H1547 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1549 H1548 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1550 H1549 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1551 H1550 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1552 H1551 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1553 H1552 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1554 H1553 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1555 H1554 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1556 H1555 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1557 H1556 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1558 H1557 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1559 H1558 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1560 H1559 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1561 H1560 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1562 H1561 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1563 H1562 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1564 H1563 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1565 H1564 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1566 H1565 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1567 H1566 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1568 H1567 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1569 H1568 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1570 H1569 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1571 H1570 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1572 H1571 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1573 H1572 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1574 H1573 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1575 H1574 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1576 H1575 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1577 H1576 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1578 H1577 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1579 H1578 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1580 H1579 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1581 H1580 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1582 H1581 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1583 H1582 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1584 H1583 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1585 H1584 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1586 H1585 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1587 H1586 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1588 H1587 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1589 H1588 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1590 H1589 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1591 H1590 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1592 H1591 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1593 H1592 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1594 H1593 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1595 H1594 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1596 H1595 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1597 H1596 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1598 H1597 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1599 H1598 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1600 H1599 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1601 H1600 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1602 H1601 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1603 H1602 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1604 H1603 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1605 H1604 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1606 H1605 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1607 H1606 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1608 H1607 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1609 H1608 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1610 H1609 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1611 H1610 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1612 H1611 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1613 H1612 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1614 H1613 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1615 H1614 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1616 H1615 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1617 H1616 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1618 H1617 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1619 H1618 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1620 H1619 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1621 H1620 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1622 H1621 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1623 H1622 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1624 H1623 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1625 H1624 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1626 H1625 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1627 H1626 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1628 H1627 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1629 H1628 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1630 H1629 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1631 H1630 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1632 H1631 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1633 H1632 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1634 H1633 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1635 H1634 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1636 H1635 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1637 H1636 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1638 H1637 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1639 H1638 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1640 H1639 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1641 H1640 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1642 H1641 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1643 H1642 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1644 H1643 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1645 H1644 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1646 H1645 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1647 H1646 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1648 H1647 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1649 H1648 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1650 H1649 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1651 H1650 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1652 H1651 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1653 H1652 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1654 H1653 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1655 H1654 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1656 H1655 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1657 H1656 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1658 H1657 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1659 H1658 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1660 H1659 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1661 H1660 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1662 H1661 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1663 H1662 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1664 H1663 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1665 H1664 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1666 H1665 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1667 H1666 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1668 H1667 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1669 H1668 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1670 H1669 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1671 H1670 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1672 H1671 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1673 H1672 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1674 H1673 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1675 H1674 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1676 H1675 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1677 H1676 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1678 H1677 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1679 H1678 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1680 H1679 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1681 H1680 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1682 H1681 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1683 H1682 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1684 H1683 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1685 H1684 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1686 H1685 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1687 H1686 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1688 H1687 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1689 H1688 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1690 H1689 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1691 H1690 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1692 H1691 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1693 H1692 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1694 H1693 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1695 H1694 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1696 H1695 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1697 H1696 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1698 H1697 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1699 H1698 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1700 H1699 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1701 H1700 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1702 H1701 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1703 H1702 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1704 H1703 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1705 H1704 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1706 H1705 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1707 H1706 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1708 H1707 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1709 H1708 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1710 H1709 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1711 H1710 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1712 H1711 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1713 H1712 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1714 H1713 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1715 H1714 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1716 H1715 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1717 H1716 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1718 H1717 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1719 H1718 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1720 H1719 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1721 H1720 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1722 H1721 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1723 H1722 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1724 H1723 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1725 H1724 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1726 H1725 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1727 H1726 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1728 H1727 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1729 H1728 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1730 H1729 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1731 H1730 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1732 H1731 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1733 H1732 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1734 H1733 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1735 H1734 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1736 H1735 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1737 H1736 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1738 H1737 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1739 H1738 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1740 H1739 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1741 H1740 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1742 H1741 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1743 H1742 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1744 H1743 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1745 H1744 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1746 H1745 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1747 H1746 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1748 H1747 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1749 H1748 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1750 H1749 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1751 H1750 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1752 H1751 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1753 H1752 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1754 H1753 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1755 H1754 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1756 H1755 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1757 H1756 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1758 H1757 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1759 H1758 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1760 H1759 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1761 H1760 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1762 H1761 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1763 H1762 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1764 H1763 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1765 H1764 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1766 H1765 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1767 H1766 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1768 H1767 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1769 H1768 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1770 H1769 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1771 H1770 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1772 H1771 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1773 H1772 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1774 H1773 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1775 H1774 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1776 H1775 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1777 H1776 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1778 H1777 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1779 H1778 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1780 H1779 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1781 H1780 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1782 H1781 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1783 H1782 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1784 H1783 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1785 H1784 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1786 H1785 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1787 H1786 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1788 H1787 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1789 H1788 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1790 H1789 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1791 H1790 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1792 H1791 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1793 H1792 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1794 H1793 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1795 H1794 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1796 H1795 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1797 H1796 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1798 H1797 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1799 H1798 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1800 H1799 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1801 H1800 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1802 H1801 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1803 H1802 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1804 H1803 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1805 H1804 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1806 H1805 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1807 H1806 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1808 H1807 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1809 H1808 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1810 H1809 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1811 H1810 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1812 H1811 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1813 H1812 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1814 H1813 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1815 H1814 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1816 H1815 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1817 H1816 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1818 H1817 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1819 H1818 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1820 H1819 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1821 H1820 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1822 H1821 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1823 H1822 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1824 H1823 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1825 H1824 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1826 H1825 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1827 H1826 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1828 H1827 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1829 H1828 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1830 H1829 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1831 H1830 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1832 H1831 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1833 H1832 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1834 H1833 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1835 H1834 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1836 H1835 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1837 H1836 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1838 H1837 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1839 H1838 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1840 H1839 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1841 H1840 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1842 H1841 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1843 H1842 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1844 H1843 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1845 H1844 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1846 H1845 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1847 H1846 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1848 H1847 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1849 H1848 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1850 H1849 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1851 H1850 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1852 H1851 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1853 H1852 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1854 H1853 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1855 H1854 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1856 H1855 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1857 H1856 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1858 H1857 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1859 H1858 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1860 H1859 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1861 H1860 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1862 H1861 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1863 H1862 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1864 H1863 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1865 H1864 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1866 H1865 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1867 H1866 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1868 H1867 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1869 H1868 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1870 H1869 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1871 H1870 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1872 H1871 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1873 H1872 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1874 H1873 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1875 H1874 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1876 H1875 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1877 H1876 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1878 H1877 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1879 H1878 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1880 H1879 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1881 H1880 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1882 H1881 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1883 H1882 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1884 H1883 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1885 H1884 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1886 H1885 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1887 H1886 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1888 H1887 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1889 H1888 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1890 H1889 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1891 H1890 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1892 H1891 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1893 H1892 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1894 H1893 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1895 H1894 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1896 H1895 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1897 H1896 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1898 H1897 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1899 H1898 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1900 H1899 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1901 H1900 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1902 H1901 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1903 H1902 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1904 H1903 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1905 H1904 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1906 H1905 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1907 H1906 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1908 H1907 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1909 H1908 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1910 H1909 cd ~/marcatempo
+L1911 H1910 docker-compose pull
+L1912 H1911 docker-compose up -d --force-recreate
+L1913 H1912 docker logs --tail 40 marcatempo_app
+L1914 H1913 cd ~/marcatempo
+L1915 H1914 docker-compose pull
+L1916 H1915 docker-compose up -d --force-recreate
+L1917 H1916 docker logs --tail 10 marcatempo_app
+L1918 H1917 docker logs --tail 5 marcatempo_app
+L1919 H1918 docker logs --tail 10 marcatempo_app
+L1920 H1919 docker logs --since "2026-04-02T17:45:00" marcatempo_app
+L1921 H1920 docker logs --since "2026-04-02T16:00:00" marcatempo_app | grep "device=2" | grep "Attendance record scaricato\|DEDUPE pipeline resolved\|DEDUPE pipeline commit ok"
+L1922 H1921 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1923 H1922 ip a
+L1924 H1923 docker-compose pull
+L1925 H1924 docker-compose down
+L1926 H1925 docker-compose up -d
+L1927 H1926 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1928 H1927 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1929 H1928 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1930 H1929 cd marcatempo
+L1931 H1930 docker-compose up -d --force-recreate
+L1932 H1931 grep "ANVIZ_.*SYNC_STAFF" .env
+L1933 H1932 docker logs --tail 200 marcatempo_app | grep "staff sync"
+L1934 H1933 docker-compose pull
+L1935 H1934 docker-compose down
+L1936 H1935 docker-compose up -d
+L1937 H1936 docker logs --tail 400 marcatempo_app 2>&1 | grep -E "Attendance record scaricato|DEDUPE pipeline resolved|DEDUPE pipeline commit ok" | tail -n 50
+L1938 H1937 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1939 H1938 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L1940 H1939 APPLIANCE:~/marcatempo#
+L1941 H1940 docker inspect marcatempo_app --format '{{range .Config.Env}}{{println .}}{{end}}' | grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+L1942 H1941 cd ~/marcatempo
+L1943 H1942 grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS .env
+L1944 H1943 docker-compose up -d --force-recreate
+L1945 H1944 docker inspect marcatempo_app --format '{{range .Config.Env}}{{println .}}{{end}}' | grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+L1946 H1945 cd ~/marcatempo
+L1947 H1946 grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS .env
+L1948 H1947 docker-compose up -d --force-recreate
+L1949 H1948 docker inspect marcatempo_app --format '{{range .Config.Env}}{{println .}}{{end}}' | grep ANVIZ_SIMPLIFIED_DEVICE_RAW_ACTIONS
+L1950 H1949 raw_action=pausa ... kind=grouped
+L1951 H1950 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1952 H1951 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1953 H1952 docker logs --tail 200 marcatempo_app 2>&1 | tail -n 10
+L1954 H1953 docker-compose down
+L1955 H1954 cd ~/marcatempo
+L1956 H1955 docker-compose up -d --force-recreate
+L1957 H1956 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1958 H1957 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1959 H1958 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1960 H1959 SELECT employee_id, parsed_timestamp, action, status_code
+L1961 H1960 FROM device_raw_records
+L1962 H1961 WHERE employee_id = 156 AND date(parsed_timestamp) = '2026-04-03'
+L1963 H1962 ORDER BY parsed_timestamp;
+L1964 H1963 SELECT employee_id, timestamp, action, status_code, device_id, raw_device_timestamp
+L1965 H1964 FROM records
+L1966 H1965 WHERE employee_id = 156 AND source = 'device' AND date(timestamp) = '2026-04-03'
+L1967 H1966 ORDER BY timestamp;
+L1968 H1967 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1969 H1968 sqlite3 data/attendance.db "
+L1970 H1969 SELECT device_id, employee_id, parsed_timestamp, action, status_code, raw_device_timestamp
+L1971 H1970 FROM device_raw_records
+L1972 H1971 WHERE employee_id = 156
+L1973 H1972 AND date(parsed_timestamp) = '2026-04-03'
+L1974 H1973 ORDER BY parsed_timestamp;
+L1975 H1974 "
+L1976 H1975 curl -s -c /tmp/system.cookie \
+L1977 H1976 -H "Content-Type: application/json" \
+L1978 H1977 -d '{"password":"brt2026"}' \
+L1979 H1978 http://127.0.0.1:8080/api/system/login
+L1980 H1979 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L1981 H1980 docker exec -it marcatempo_app sh -c "
+L1982 H1981 sqlite3 /app/data/attendance.db '
+L1983 H1982 DELETE FROM device_raw_records WHERE employee_id = 156;
+L1984 H1983 DELETE FROM records WHERE employee_id = 156;
+L1985 H1984 SELECT \"records=\" || (SELECT COUNT(*) FROM records WHERE employee_id = 156) || \", raw=\" || (SELECT COUNT(*) FROM device_raw_records WHERE employee_id = 156);
+L1986 H1985 '"
+L1987 H1986 docker exec marcatempo_app env | grep SIMPLIFIED
+L1988 H1987 docker run --rm -v $(pwd)/runtime/data:/data keinos/sqlite3 sqlite3 /data/attendance.db "DELETE FROM records WHERE employee_id = 156 AND date(timestamp) = '2026-04-03'; DELETE FROM device_raw_records WHERE employee_id = 156 AND date(parsed_timestamp) = '2026-04-03';"
+L1989 H1988 sudo sqlite3 runtime/data/attendance.db "DELETE FROM records WHERE employee_id = 156 AND date(timestamp) = '2026-04-03'; DELETE FROM device_raw_records WHERE employee_id = 156 AND date(parsed_timestamp) = '2026-04-03';"
+L1990 H1989 ls -l runtime/data/attendance.db
+L1991 H1990 sudo chmod 666 runtime/data/attendance.db
+L1992 H1991 docker run --rm \
+L1993 H1992 -v $(pwd)/runtime/data:/app/data \
+L1994 H1993 -v $(pwd)/scripts:/app/scripts \
+L1995 H1994 golang:1.22-alpine \
+L1996 H1995 sh -c "cd /app && go run scripts/clean_156.go"
+L1997 H1996 cd ~/marcatempo
+L1998 H1997 docker pull zibola/marcatempo:latest
+L1999 H1998 docker-compose up -d
+L2000 H1999 docker run --rm \
+L2001 H2000 -v $(pwd)/runtime/data:/app/data \
+L2002 H2001 -v $(pwd)/scripts:/app/scripts \
+L2003 H2002 golang:1.22-alpine \
+L2004 H2003 sh -c "cd /app && go run scripts/clean_156.go"
+L2005 H2004 mkdir -p scripts
+L2006 H2005 cat << 'EOF' > scripts/clean_156.go
+L2007 H2006 package main
+L2008 H2007 import (
+L2009 H2008 "database/sql"
+L2010 H2009 "fmt"
+L2011 H2010 "log"
+L2012 H2011 "os"
+L2013 H2012 _ "modernc.org/sqlite"
+L2014 H2013 )
+L2015 H2014 func main() {
+L2016 H2015 dbPath := os.Getenv("DB_PATH")
+L2017 H2016 if dbPath == "" {
+L2018 H2017 dbPath = "data/attendance.db"
+L2019 H2018 }
+L2020 H2019 db, err := sql.Open("sqlite", dbPath)
+L2021 H2020 if err != nil {
+L2022 H2021 log.Fatalf("Impossibile aprire il database: %v", err)
+L2023 H2022 }
+L2024 H2023 defer db.Close()
+L2025 H2024 empID := 156
+L2026 H2025 today := "2026-04-03"
+L2027 H2026 fmt.Printf("--- PULIZIA TEST PER ID %d (Giorno: %s) ---\n", empID, today)
+L2028 H2027 var countRecords, countRaw int
+L2029 H2028 db.QueryRow("SELECT COUNT(*) FROM records WHERE employee_id = ? AND date(timestamp) = ?", empID, today).Scan(&countRecords)
+L2030 H2029 db.QueryRow("SELECT COUNT(*) FROM device_raw_records WHERE employee_id = ? AND date(parsed_timestamp) = ?", empID, today).Scan(&countRaw)
+L2031 H2030 fmt.Printf("Trovati prima: records=%d, raw=%d\n", countRecords, countRaw)
+L2032 H2031 if countRecords == 0 && countRaw == 0 {
+L2033 H2032 fmt.Println("Nessun record trovato per oggi. Nulla da cancellare.")
+L2034 H2033 return
+L2035 H2034 }
+L2036 H2035 res1, _ := db.Exec("DELETE FROM records WHERE employee_id = ? AND date(timestamp) = ?", empID, today)
+L2037 H2036 res2, _ := db.Exec("DELETE FROM device_raw_records WHERE employee_id = ? AND date(parsed_timestamp) = ?", empID, today)
+L2038 H2037 a1, _ := res1.RowsAffected()
+L2039 H2038 a2, _ := res2.RowsAffected()
+L2040 H2039 fmt.Printf("CANCELLATI: records=%d, device_raw_records=%d\n", a1, a2)
+L2041 H2040 }
+L2042 H2041 EOF
+L2043 H2042 ccat << 'EOF' > scripts/clean_156.go
+L2044 H2043 package main
+L2045 H2044 import (
+L2046 H2045 "database/sql"
+L2047 H2046 "fmt"
+L2048 H2047 "log"
+L2049 H2048 "os"
+L2050 H2049 _ "modernc.org/sqlite"
+L2051 H2050 )
+L2052 H2051 func main() {
+L2053 H2052 dbPath := os.Getenv("DB_PATH")
+L2054 H2053 if dbPath == "" {
+L2055 H2054 dbPath = "data/attendance.db"
+L2056 H2055 }
+L2057 H2056 db, err := sql.Open("sqlite", dbPath)
+L2058 H2057 if err != nil {
+L2059 H2058 log.Fatalf("Errore apertura DB: %v", err)
+L2060 H2059 }
+L2061 H2060 defer db.Close()
+L2062 H2061 empID := 156
+L2063 H2062 today := "2026-04-03"
+L2064 H2063 fmt.Printf("--- PULIZIA TEST ID %d (%s) ---\n", empID, today)
+L2065 H2064 var c1, c2 int
+L2066 H2065 db.QueryRow("SELECT COUNT(*) FROM records WHERE employee_id = ? AND date(timestamp) = ?", empID, today).Scan(&c1)
+L2067 H2066 db.QueryRow("SELECT COUNT(*) FROM device_raw_records WHERE employee_id = ? AND date(parsed_timestamp) = ?", empID, today).Scan(&c2)
+L2068 H2067 fmt.Printf("Prima: records=%d, raw=%d\n", c1, c2)
+L2069 H2068 if c1 == 0 && c2 == 0 {
+L2070 H2069 fmt.Println("Nulla da cancellare.")
+L2071 H2070 return
+L2072 H2071 }
+L2073 H2072 db.Exec("DELETE FROM records WHERE employee_id = ? AND date(timestamp) = ?", empID, today)
+L2074 H2073 db.Exec("DELETE FROM device_raw_records WHERE employee_id = ? AND date(parsed_timestamp) = ?", empID, today)
+L2075 H2074 fmt.Println("Cancellazione completata.")
+L2076 H2075 }
+L2077 H2076 EOF
+L2078 H2077 docker run --rm \
+L2079 H2078 -v $(pwd)/runtime/data:/app/data \
+L2080 H2079 golang:1.22-alpine \
+L2081 H2080 sh -c "
+L2082 H2081 echo 'package main
+L2083 H2082 import (
+L2084 H2083 \"database/sql\"
+L2085 H2084 \"fmt\"
+L2086 H2085 \"os\"
+L2087 H2086 _ \"modernc.org/sqlite\"
+L2088 H2087 )
+L2089 H2088 func main() {
+L2090 H2089 db, _ := sql.Open(\"sqlite\", \"data/attendance.db\")
+L2091 H2090 defer db.Close()
+L2092 H2091 empID := 156
+L2093 H2092 today := \"2026-04-03\"
+L2094 H2093 res1, _ := db.Exec(\"DELETE FROM records WHERE employee_id = ? AND date(timestamp) = ?\", empID, today)
+L2095 H2094 res2, _ := db.Exec(\"DELETE FROM device_raw_records WHERE employee_id = ? AND date(parsed_timestamp) = ?\", empID, today)
+L2096 H2095 a1, _ := res1.RowsAffected()
+L2097 H2096 a2, _ := res2.RowsAffected()
+L2098 H2097 fmt.Printf(\"PULIZIA COMPLETATA: records=%d, raw=%d\n\", a1, a2)
+L2099 H2098 }' > clean.go && go run clean.go"
+L2100 H2099 docker run --rm -v $(pwd)/runtime/data:/data alpine sh -c "apk add --no-cache sqlite && sqlite3 /data/attendance.db \"DELETE FROM records WHERE employee_id = 156 AND date(timestamp) = '2026-04-03'; DELETE FROM device_raw_records WHERE employee_id = 156 AND date(parsed_timestamp) = '2026-04-03';\""
+L2101 H2100 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L2102 H2101 docker restart marcatempo_app
+L2103 H2102 docker-compose restart
+L2104 H2103 docker logs marcatempo_app --since 5m | grep -i "sync"
+L2105 H2104 docker logs marcatempo_app --since 2m | grep -E "record|success|error|156"
+L2106 H2105 cdocker logs marcatempo_app --since 2m | grep -E "record|success|error|156"
+L2107 H2106 docker logs marcatempo_app --since 2m | grep -E "record|success|error|156"
+L2108 H2107 docker-compose restart
+L2109 H2108 docker logs marcatempo_app --since 2m | grep -E "record|success|error|156"
+L2110 H2109 docker-compose restart
+L2111 H2110 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L2112 H2111 docker-compose restart
+L2113 H2112 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L2114 H2113 docker-compose pull
+L2115 H2114 docker-compose down
+L2116 H2115 docker-compose up -d
+L2117 H2116 docker-compose restart
+L2118 H2117 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L2119 H2118 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L2120 H2119 docker logs -f marcatempo_app
+L2121 H2120 docker-compose restart
+L2122 H2121 docker logs marcatempo_app --since 5m | grep -Ei "Anviz|sync|device|bootstrap|Migrazione"
+L2123 H2122 docker exec -it marcatempo_app sqlite3 /app/data/attendance.db "SELECT timestamp, action, employee_id FROM records WHERE employee_id IN (39, 28, 156, 85) ORDER BY timestamp DESC LIMIT 10;"
+L2124 H2123 docker-compose down
+L2125 H2124 docker-compose up -d
+L2126 H2125 docker-compose restart
+L2127 H2126 docker-compose up -d
+L2128 H2127 docker logs marcatempo_app --since 2m | grep "starting sync"
+L2129 H2128 cd ~/marcatempo/scripts
+L2130 H2129 go run rebuild_testing_records.go \
+L2131 H2130 -employees 28,38,39,45,62,84,98,89,40,15 \
+L2132 H2131 -from 2026-04-02 \
+L2133 H2132 -to 2026-04-03 \
+L2134 H2133 -device-id 1
+L2135 H2134 cd ~/marcatempo
+L2136 H2135 mkdir -p backup-fix-2026-04-03
+L2137 H2136 cp -a runtime/data/attendance.db backup-fix-2026-04-03/
+L2138 H2137 cp -a runtime/data/attendance.db-wal backup-fix-2026-04-03/ 2>/dev/null || true
+L2139 H2138 cp -a runtime/data/attendance.db-shm backup-fix-2026-04-03/ 2>/dev/null || true
+L2140 H2139 cd ~/marcatempo/scripts
+L2141 H2140 cat > rebuild_testing_records.go <<'EOF'
+L2142 H2141 package main
+L2143 H2142 import (
+L2144 H2143 "database/sql"
+L2145 H2144 "errors"
+L2146 H2145 "flag"
+L2147 H2146 "fmt"
+L2148 H2147 "log"
+L2149 H2148 "os"
+L2150 H2149 "path/filepath"
+L2151 H2150 "sort"
+L2152 H2151 "strconv"
+L2153 H2152 "strings"
+L2154 H2153 "time"
+L2155 H2154 _ "modernc.org/sqlite"
+L2156 H2155 )
+L2157 H2156 type rawCandidate struct {
+L2158 H2157 DeviceID           int
+L2159 H2158 EmployeeID         int
+L2160 H2159 EmployeeName       string
+L2161 H2160 RawDeviceTimestamp int64
+L2162 H2161 ParsedTimestamp    time.Time
+L2163 H2162 Action             string
+L2164 H2163 StatusCode         int
+L2165 H2164 ImportedAt         time.Time
+L2166 H2165 ID                 int64
+L2167 H2166 }
+L2168 H2167 type deviceTimelineRecord struct {
+L2169 H2168 Timestamp  time.Time
+L2170 H2169 Action     string
+L2171 H2170 StatusCode int
+L2172 H2171 }
+L2173 H2172 type resolution struct {
+L2174 H2173 FinalAction     string
+L2175 H2174 FinalStatusCode int
+L2176 H2175 }
+L2177 H2176 func main() {
+L2178 H2177 var dbPath, employees, fromDate, toDate string
+L2179 H2178 var deviceID int
+L2180 H2179 var apply bool
+L2181 H2180 flag.StringVar(&dbPath, "db", filepath.Join("..", "runtime", "data", "attendance.db"), "DB path")
+L2182 H2181 flag.StringVar(&employees, "employees", "", "Comma-separated employee IDs")
+L2183 H2182 flag.StringVar(&fromDate, "from", "", "YYYY-MM-DD")
+L2184 H2183 flag.StringVar(&toDate, "to", "", "YYYY-MM-DD")
+L2185 H2184 flag.IntVar(&deviceID, "device-id", 0, "Optional device_id filter")
+L2186 H2185 flag.BoolVar(&apply, "apply", false, "Apply changes")
+L2187 H2186 flag.Parse()
+L2188 H2187 ids, err := parseIDs(employees)
+L2189 H2188 if err != nil {
+L2190 H2189 log.Fatalf("employees non valido: %v", err)
+L2191 H2190 }
+L2192 H2191 if _, err := time.Parse("2006-01-02", fromDate); err != nil {
+L2193 H2192 log.Fatalf("from non valido: %v", err)
+L2194 H2193 }
+L2195 H2194 if _, err := time.Parse("2006-01-02", toDate); err != nil {
+L2196 H2195 log.Fatalf("to non valido: %v", err)
+L2197 H2196 }
+L2198 H2197 db, err := sql.Open("sqlite", dbPath+"?_pragma=busy_timeout(5000)")
+L2199 H2198 if err != nil {
+L2200 H2199 log.Fatalf("open db: %v", err)
+L2201 H2200 }
+L2202 H2201 defer db.Close()
+L2203 H2202 rawRows, err := loadRaw(db, ids, fromDate, toDate, deviceID)
+L2204 H2203 if err != nil {
+L2205 H2204 log.Fatalf("load raw: %v", err)
+L2206 H2205 }
+L2207 H2206 if len(rawRows) == 0 {
+L2208 H2207 log.Fatalf("nessun raw trovato")
+L2209 H2208 }
+L2210 H2209 selected, dupGroups := selectPreferred(rawRows)
+L2211 H2210 sort.SliceStable(selected, func(i, j int) bool {
+L2212 H2211 if selected[i].ParsedTimestamp.Equal(selected[j].ParsedTimestamp) {
+L2213 H2212 if selected[i].EmployeeID == selected[j].EmployeeID {
+L2214 H2213 if selected[i].DeviceID == selected[j].DeviceID {
+L2215 H2214 return selected[i].RawDeviceTimestamp < selected[j].RawDeviceTimestamp
+L2216 H2215 }
+L2217 H2216 return selected[i].DeviceID < selected[j].DeviceID
+L2218 H2217 }
+L2219 H2218 return selected[i].EmployeeID < selected[j].EmployeeID
+L2220 H2219 }
+L2221 H2220 return selected[i].ParsedTimestamp.Before(selected[j].ParsedTimestamp)
+L2222 H2221 })
+L2223 H2222 log.Printf("raw trovati=%d selezionati=%d gruppi duplicati=%d apply=%v", len(rawRows), len(selected), dupGroups, apply)
+L2224 H2223 if !apply {
+L2225 H2224 for i, row := range selected {
+L2226 H2225 if i >= 25 {
+L2227 H2226 break
+L2228 H2227 }
+L2229 H2228 log.Printf("KEEP device=%d employee=%d raw_ts=%d ts=%s raw_action=%s raw_status=%d imported=%s",
+L2230 H2229 row.DeviceID, row.EmployeeID, row.RawDeviceTimestamp, row.ParsedTimestamp.Format(time.RFC3339),
+L2231 H2230 row.Action, row.StatusCode, fmtTime(row.ImportedAt))
+L2232 H2231 }
+L2233 H2232 log.Printf("dry-run completato")
+L2234 H2233 return
+L2235 H2234 }
+L2236 H2235 tx, err := db.Begin()
+L2237 H2236 if err != nil {
+L2238 H2237 log.Fatalf("begin tx: %v", err)
+L2239 H2238 }
+L2240 H2239 defer func() { _ = tx.Rollback() }()
+L2241 H2240 deleted, err := deleteRecords(tx, ids, fromDate, toDate, deviceID)
+L2242 H2241 if err != nil {
+L2243 H2242 log.Fatalf("delete records: %v", err)
+L2244 H2243 }
+L2245 H2244 inserted := 0
+L2246 H2245 for _, row := range selected {
+L2247 H2246 res, err := resolve(tx, row.EmployeeID, row.ParsedTimestamp, row.Action, row.StatusCode)
+L2248 H2247 if err != nil {
+L2249 H2248 log.Fatalf("resolve employee=%d ts=%s: %v", row.EmployeeID, row.ParsedTimestamp.Format(time.RFC3339), err)
+L2250 H2249 }
+L2251 H2250 _, err = tx.Exec(`
+L2252 H2251 INSERT INTO records (employee_id, employee_name, timestamp, action, status_code, source, device_id, raw_device_timestamp, latitude, longitude)
+L2253 H2252 VALUES (?, ?, ?, ?, ?, 'device', ?, ?, NULL, NULL)
+L2254 H2253 `,
+L2255 H2254 row.EmployeeID,
+L2256 H2255 row.EmployeeName,
+L2257 H2256 row.ParsedTimestamp.Format(time.RFC3339),
+L2258 H2257 res.FinalAction,
+L2259 H2258 res.FinalStatusCode,
+L2260 H2259 row.DeviceID,
+L2261 H2260 row.RawDeviceTimestamp,
+L2262 H2261 )
+L2263 H2262 if err != nil {
+L2264 H2263 log.Fatalf("insert final employee=%d ts=%s: %v", row.EmployeeID, row.ParsedTimestamp.Format(time.RFC3339), err)
+L2265 H2264 }
+L2266 H2265 inserted++
+L2267 H2266 }
+L2268 H2267 if err := tx.Commit(); err != nil {
+L2269 H2268 log.Fatalf("commit: %v", err)
+L2270 H2269 }
+L2271 H2270 log.Printf("ricostruzione completata: eliminati=%d reinseriti=%d", deleted, inserted)
+L2272 H2271 }
+L2273 H2272 func parseIDs(s string) ([]int, error) {
+L2274 H2273 parts := strings.Split(s, ",")
+L2275 H2274 out := make([]int, 0, len(parts))
+L2276 H2275 for _, p := range parts {
+L2277 H2276 p = strings.TrimSpace(p)
+L2278 H2277 if p == "" {
+L2279 H2278 continue
+L2280 H2279 }
+L2281 H2280 id, err := strconv.Atoi(p)
+L2282 H2281 if err != nil {
+L2283 H2282 return nil, err
+L2284 H2283 }
+L2285 H2284 out = append(out, id)
+L2286 H2285 }
+L2287 H2286 if len(out) == 0 {
+L2288 H2287 return nil, errors.New("nessun id")
+L2289 H2288 }
+L2290 H2289 return out, nil
+L2291 H2290 }
+L2292 H2291 func placeholders(n int) string {
+L2293 H2292 x := make([]string, n)
+L2294 H2293 for i := range x {
+L2295 H2294 x[i] = "?"
+L2296 H2295 }
+L2297 H2296 return strings.Join(x, ",")
+L2298 H2297 }
+L2299 H2298 func loadRaw(db *sql.DB, ids []int, fromDate, toDate string, deviceID int) ([]rawCandidate, error) {
+L2300 H2299 args := make([]interface{}, 0, len(ids)+3)
+L2301 H2300 for _, id := range ids {
+L2302 H2301 args = append(args, id)
+L2303 H2302 }
+L2304 H2303 args = append(args, fromDate, toDate)
+L2305 H2304 q := fmt.Sprintf(`
+L2306 H2305 SELECT id, device_id, employee_id, employee_name, raw_device_timestamp, parsed_timestamp, action, status_code, imported_at
+L2307 H2306 FROM device_raw_records
+L2308 H2307 WHERE employee_id IN (%s)
+L2309 H2308 AND date(parsed_timestamp) >= date(?)
+L2310 H2309 AND date(parsed_timestamp) <= date(?)
+L2311 H2310 `, placeholders(len(ids)))
+L2312 H2311 if deviceID > 0 {
+L2313 H2312 q += " AND device_id = ?"
+L2314 H2313 args = append(args, deviceID)
+L2315 H2314 }
+L2316 H2315 q += " ORDER BY parsed_timestamp ASC, imported_at ASC, id ASC"
+L2317 H2316 rows, err := db.Query(q, args...)
+L2318 H2317 if err != nil {
+L2319 H2318 return nil, err
+L2320 H2319 }
+L2321 H2320 defer rows.Close()
+L2322 H2321 var out []rawCandidate
+L2323 H2322 for rows.Next() {
+L2324 H2323 var r rawCandidate
+L2325 H2324 var parsedTS, importedTS string
+L2326 H2325 if err := rows.Scan(&r.ID, &r.DeviceID, &r.EmployeeID, &r.EmployeeName, &r.RawDeviceTimestamp, &parsedTS, &r.Action, &r.StatusCode, &importedTS); err != nil {
+L2327 H2326 return nil, err
+L2328 H2327 }
+L2329 H2328 if r.EmployeeName == "" {
+L2330 H2329 r.EmployeeName = fmt.Sprintf("Utente %d", r.EmployeeID)
+L2331 H2330 }
+L2332 H2331 r.ParsedTimestamp, err = time.Parse(time.RFC3339, parsedTS)
+L2333 H2332 if err != nil {
+L2334 H2333 return nil, err
+L2335 H2334 }
+L2336 H2335 r.ImportedAt, _ = time.Parse(time.RFC3339, importedTS)
+L2337 H2336 out = append(out, r)
+L2338 H2337 }
+L2339 H2338 return out, rows.Err()
+L2340 H2339 }
+L2341 H2340 func score(action string) int {
+L2342 H2341 switch strings.ToLower(strings.TrimSpace(action)) {
+L2343 H2342 case "in_out", "pausa":
+L2344 H2343 return 30
+L2345 H2344 case "in", "out", "i_pausa", "f_pausa", "u_trasf", "r_trasf", "i_break", "f_break":
+L2346 H2345 return 20
+L2347 H2346 default:
+L2348 H2347 return 10
+L2349 H2348 }
+L2350 H2349 func selectPreferred(rows []rawCandidate) ([]rawCandidate, int) {
+L2351 H2350 best := map[string]rawCandidate{}
+L2352 H2351 groupSizes := map[string]int{}
+L2353 H2352 for _, row := range rows {
+L2354 H2353 key := fmt.Sprintf("%d|%d|%d", row.DeviceID, row.EmployeeID, row.RawDeviceTimestamp)
+L2355 H2354 groupSizes[key]++
+L2356 H2355 cur, ok := best[key]
+L2357 H2356 if !ok {
+L2358 H2357 best[key] = row
+L2359 H2358 continue
+L2360 H2359 }
+L2361 H2360 if score(row.Action) > score(cur.Action) {
+L2362 H2361 best[key] = row
+L2363 H2362 continue
+L2364 H2363 }
+L2365 H2364 if score(row.Action) == score(cur.Action) {
+L2366 H2365 if !row.ImportedAt.IsZero() && !cur.ImportedAt.IsZero() && row.ImportedAt.Before(cur.ImportedAt) {
+L2367 H2366 best[key] = row
+L2368 H2367 continue
+L2369 H2368 }
+L2370 H2369 if row.ID < cur.ID {
+L2371 H2370 best[key] = row
+L2372 H2371 }
+L2373 H2372 out := make([]rawCandidate, 0, len(best))
+L2374 H2373 dupGroups := 0
+L2375 H2374 for k, row := range best {
+L2376 H2375 out = append(out, row)
+L2377 H2376 if groupSizes[k] > 1 {
+L2378 H2377 dupGroups++
+L2379 H2378 }
+L2380 H2379 return out, dupGroups
+L2381 H2380 }
+L2382 H2381 func deleteRecords(tx *sql.Tx, ids []int, fromDate, toDate string, deviceID int) (int64, error) {
+L2383 H2382 args := make([]interface{}, 0, len(ids)+3)
+L2384 H2383 for _, id := range ids {
+L2385 H2384 args = append(args, id)
+L2386 H2385 }
+L2387 H2386 args = append(args, fromDate, toDate)
+L2388 H2387 q := fmt.Sprintf(`
+L2389 H2388 DELETE FROM records
+L2390 H2389 WHERE source = 'device'
+L2391 H2390 AND employee_id IN (%s)
+L2392 H2391 AND date(timestamp) >= date(?)
+L2393 H2392 AND date(timestamp) <= date(?)
+L2394 H2393 `, placeholders(len(ids)))
+L2395 H2394 if deviceID > 0 {
+L2396 H2395 q += " AND device_id = ?"
+L2397 H2396 args = append(args, deviceID)
+L2398 H2397 }
+L2399 H2398 res, err := tx.Exec(q, args...)
+L2400 H2399 if err != nil {
+L2401 H2400 return 0, err
+L2402 H2401 }
+L2403 H2402 return res.RowsAffected()
+L2404 H2403 }
+L2405 H2404 func canonicalStatus(action string) int {
+L2406 H2405 switch action {
+L2407 H2406 case "In":
+L2408 H2407 return 0
+L2409 H2408 case "Out":
+L2410 H2409 return 1
+L2411 H2410 case "I_pausa":
+L2412 H2411 return 2
+L2413 H2412 case "F_pausa":
+L2414 H2413 return 3
+L2415 H2414 case "U_trasf":
+L2416 H2415 return 4
+L2417 H2416 case "R_trasf":
+L2418 H2417 return 5
+L2419 H2418 case "I_break":
+L2420 H2419 return 6
+L2421 H2420 case "F_break":
+L2422 H2421 return 7
+L2423 H2422 default:
+L2424 H2423 return -1
+L2425 H2424 }
+L2426 H2425 func normalizeRaw(action string, status int) string {
+L2427 H2426 a := strings.ToLower(strings.TrimSpace(action))
+L2428 H2427 switch a {
+L2429 H2428 case "in", "entrata":
+L2430 H2429 return "In"
+L2431 H2430 case "out", "uscita":
+L2432 H2431 return "Out"
+L2433 H2432 case "i_pausa", "inizio_pausa", "iniziopausa":
+L2434 H2433 return "I_pausa"
+L2435 H2434 case "f_pausa", "fine_pausa", "finepausa":
+L2436 H2435 return "F_pausa"
+L2437 H2436 case "u_trasf", "inizio_trasferta":
+L2438 H2437 return "U_trasf"
+L2439 H2438 case "r_trasf", "ritorno_trasferta":
+L2440 H2439 return "R_trasf"
+L2441 H2440 case "i_break":
+L2442 H2441 return "I_break"
+L2443 H2442 case "f_break":
+L2444 H2443 return "F_break"
+L2445 H2444 case "in_out":
+L2446 H2445 return "in_out"
+L2447 H2446 case "pausa":
+L2448 H2447 return "pausa"
+L2449 H2448 default:
+L2450 H2449 switch status {
+L2451 H2450 case 0:
+L2452 H2451 return "In"
+L2453 H2452 case 1:
+L2454 H2453 return "Out"
+L2455 H2454 case 2:
+L2456 H2455 return "I_pausa"
+L2457 H2456 case 3:
+L2458 H2457 return "F_pausa"
+L2459 H2458 case 4:
+L2460 H2459 return "U_trasf"
+L2461 H2460 case 5:
+L2462 H2461 return "R_trasf"
+L2463 H2462 case 6:
+L2464 H2463 return "I_break"
+L2465 H2464 case 7:
+L2466 H2465 return "F_break"
+L2467 H2466 default:
+L2468 H2467 return strings.TrimSpace(action)
+L2469 H2468 }
+L2470 H2469 func loadTimeline(tx *sql.Tx, employeeID int, timestamp time.Time) ([]deviceTimelineRecord, error) {
+L2471 H2470 loc, err := time.LoadLocation("Europe/Rome")
+L2472 H2471 if err != nil || loc == nil {
+L2473 H2472 loc = time.Local
+L2474 H2473 }
+L2475 H2474 localTS := timestamp.In(loc)
+L2476 H2475 dayStart := time.Date(localTS.Year(), localTS.Month(), localTS.Day(), 0, 0, 0, 0, loc)
+L2477 H2476 dayEnd := dayStart.Add(24 * time.Hour)
+L2478 H2477 rows, err := tx.Query(`
+L2479 H2478 SELECT timestamp, action, status_code
+L2480 H2479 FROM records
+L2481 H2480 WHERE employee_id = ?
+L2482 H2481 AND timestamp >= ?
+L2483 H2482 AND timestamp < ?
+L2484 H2483 ORDER BY timestamp ASC, id ASC
+L2485 H2484 `, employeeID, dayStart.Format(time.RFC3339), dayEnd.Format(time.RFC3339), timestamp.Format(time.RFC3339))
+L2486 H2485 if err != nil {
+L2487 H2486 return nil, err
+L2488 H2487 }
+L2489 H2488 defer rows.Close()
+L2490 H2489 var out []deviceTimelineRecord
+L2491 H2490 for rows.Next() {
+L2492 H2491 var rec deviceTimelineRecord
+L2493 H2492 var ts string
+L2494 H2493 if err := rows.Scan(&ts, &rec.Action, &rec.StatusCode); err != nil {
+L2495 H2494 return nil, err
+L2496 H2495 }
+L2497 H2496 rec.Timestamp, err = time.Parse(time.RFC3339, ts)
+L2498 H2497 if err != nil {
+L2499 H2498 return nil, err
+L2500 H2499 }
+L2501 H2500 out = append(out, rec)
+L2502 H2501 }
+L2503 H2502 return out, rows.Err()
+L2504 H2503 }
+L2505 H2504 func resolveGrouped(rawAction string, timeline []deviceTimelineRecord) (string, int) {
+L2506 H2505 workOpen := false
+L2507 H2506 pauseOpen := false
+L2508 H2507 sawPauseMarker := false
+L2509 H2508 for _, item := range timeline {
+L2510 H2509 switch item.Action {
+L2511 H2510 case "In":
+L2512 H2511 workOpen = true
+L2513 H2512 case "Out":
+L2514 H2513 workOpen = false
+L2515 H2514 pauseOpen = false
+L2516 H2515 case "I_pausa":
+L2517 H2516 sawPauseMarker = true
+L2518 H2517 if workOpen {
+L2519 H2518 pauseOpen = true
+L2520 H2519 }
+L2521 H2520 case "F_pausa":
+L2522 H2521 sawPauseMarker = true
+L2523 H2522 if workOpen {
+L2524 H2523 pauseOpen = false
+L2525 H2524 }
+L2526 H2525 switch rawAction {
+L2527 H2526 case "in_out":
+L2528 H2527 if pauseOpen || workOpen || sawPauseMarker {
+L2529 H2528 return "Out", 1
+L2530 H2529 }
+L2531 H2530 return "In", 0
+L2532 H2531 case "pausa":
+L2533 H2532 if pauseOpen {
+L2534 H2533 return "F_pausa", 3
+L2535 H2534 }
+L2536 H2535 if workOpen {
+L2537 H2536 return "I_pausa", 2
+L2538 H2537 }
+L2539 H2538 return "I_pausa", 2
+L2540 H2539 default:
+L2541 H2540 return rawAction, canonicalStatus(rawAction)
+L2542 H2541 }
+L2543 H2542 func resolve(tx *sql.Tx, employeeID int, timestamp time.Time, rawAction string, rawStatus int) (resolution, error) {
+L2544 H2543 norm := normalizeRaw(rawAction, rawStatus)
+L2545 H2544 switch norm {
+L2546 H2545 case "in_out", "pausa":
+L2547 H2546 timeline, err := loadTimeline(tx, employeeID, timestamp)
+L2548 H2547 if err != nil {
+L2549 H2548 return resolution{}, err
+L2550 H2549 }
+L2551 H2550 finalAction, finalStatus := resolveGrouped(norm, timeline)
+L2552 H2551 return resolution{FinalAction: finalAction, FinalStatusCode: finalStatus}, nil
+L2553 H2552 default:
+L2554 H2553 return resolution{FinalAction: norm, FinalStatusCode: canonicalStatus(norm)}, nil
+L2555 H2554 }
+L2556 H2555 func fmtTime(t time.Time) string {
+L2557 H2556 if t.IsZero() {
+L2558 H2557 return "-"
+L2559 H2558 }
+L2560 H2559 return t.Format(time.RFC3339)
+L2561 H2560 }
+L2562 H2561 EOF
+L2563 H2562 cd ~/marcatempo/scripts
+L2564 H2563 go run rebuild_testing_records.go \
+L2565 H2564 -employees 28,38,39,45,62,84,98,89,40,15 \
+L2566 H2565 -from 2026-04-02 \
+L2567 H2566 -to 2026-04-03 \
+L2568 H2567 -device-id 1
+L2569 H2568 uname -m
+L2570 H2569 x86_64
+L2571 H2570 cd ~/marcatempo/scripts
+L2572 H2571 chmod +x rebuild_testing_records_linux_amd64
+L2573 H2572 ./rebuild_testing_records_linux_amd64 \
+L2574 H2573 -employees 28,38,39,45,62,84,98,89,40,15 \
+L2575 H2574 -from 2026-04-02 \
+L2576 H2575 -to 2026-04-03 \
+L2577 H2576 -device-id 1
+L2578 H2577 cd ~/marcatempo/scripts
+L2579 H2578 ./rebuild_testing_records_linux_amd64 \
+L2580 H2579 -db ../runtime/data/attendance.db \
+L2581 H2580 -employees 28,38,39,45,62,84,98,89,40,15 \
+L2582 H2581 -from 2026-04-02 \
+L2583 H2582 -to 2026-04-03 \
+L2584 H2583 -device-id 1
+L2585 H2584 cd ~/marcatempo/scripts
+L2586 H2585 chmod +x replace_records_from_extract_linux_amd64
+L2587 H2586 cd ~/marcatempo/scripts
+L2588 H2587 ./replace_records_from_extract_linux_amd64 \
+L2589 H2588 -file ./Aprile_2026_245.xlsx \
+L2590 H2589 -db ../runtime/data/attendance.db \
+L2591 H2590 -employees 28,38,39,45,62,84,98,89,40,15 \
+L2592 H2591 -from 2026-04-02 \
+L2593 H2592 -to 2026-04-03 \
+L2594 H2593 -device-id 1
+L2595 H2594 cd ~/marcatempo/scripts
+L2596 H2595 ls -l
+L2597 H2596 cd ~/marcatempo/scripts
+L2598 H2597 ./replace_records_from_extract_linux_amd64 \
+L2599 H2598 -file "./Aprile 2026 (245).xlsx" \
+L2600 H2599 -db ../runtime/data/attendance.db \
+L2601 H2600 -employees 28,38,39,45,62,84,98,89,40,15 \
+L2602 H2601 -from 2026-04-02 \
+L2603 H2602 -to 2026-04-03 \
+L2604 H2603 -device-id 1
+L2605 H2604 cd ~/marcatempo/scripts
+L2606 H2605 ./replace_records_from_extract_linux_amd64 \
+L2607 H2606 -file "./Aprile 2026 (245).xlsx" \
+L2608 H2607 -db ../runtime/data/attendance.db \
+L2609 H2608 -employees 28,38,39,45,62,84,98,89,40,15 \
+L2610 H2609 -from 2026-04-02 \
+L2611 H2610 -to 2026-04-03 \
+L2612 H2611 -device-id 1 \
+L2613 H2612 -apply
+L2614 H2613 APPLIANCE:~/marcatempo/scripts# ./replace_records_from_extract_linux_amd64 \
+L2615 H2614 >   -file "./Aprile 2026 (245).xlsx" \
+L2616 H2615 >   -db ../runtime/data/attendance.db \
+L2617 H2616 >   -employees 28,38,39,45,62,84,98,89,40,15 \
+L2618 H2617 >   -from 2026-04-02 \
+L2619 H2618 >   -to 2026-04-03 \
+L2620 H2619 >   -device-id 1 \
+L2621 H2620 >   -apply
+L2622 H2621 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L2623 H2622 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L2624 H2623 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L2625 H2624 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L2626 H2625 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L2627 H2626 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L2628 H2627 APPLIANCE:~/marcatempo/scripts#
+L2629 H2628 cd ~/marcatempo/scripts
+L2630 H2629 ./replace_records_from_extract_linux_amd64 \
+L2631 H2630 -file "./Aprile 2026 (245).xlsx" \
+L2632 H2631 -db ../runtime/data/attendance.db \
+L2633 H2632 -employees 85 \
+L2634 H2633 -from 2026-04-02 \
+L2635 H2634 -to 2026-04-03 \
+L2636 H2635 -device-id 1
+L2637 H2636 cd ~/marcatempo/scripts
+L2638 H2637 ./replace_records_from_extract_linux_amd64 \
+L2639 H2638 -file "./Aprile 2026 (245).xlsx" \
+L2640 H2639 -db ../runtime/data/attendance.db \
+L2641 H2640 -employees 85 \
+L2642 H2641 -from 2026-04-02 \
+L2643 H2642 -to 2026-04-03 \
+L2644 H2643 -device-id 1 \
+L2645 H2644 -apply
+L2646 H2645 docker-compose pull
+L2647 H2646 docker-compose down
+L2648 H2647 docker-compose up -d
+L2649 H2648 cd marcatempo
+L2650 H2649 docker-compose pull marcatempo
+L2651 H2650 docke-compose up -d 
+L2652 H2651 docker-compose up -d
+L2653 H2652 docker-compose down
+L2654 H2653 docker-compose up -d
+L2655 H2654 docker compose down
+L2656 H2655 docker compose --env-file .env.napoli up -d --build
+L2657 H2656 docker compose --env-file .env.napoli config | Select-String "ANVIZ_DEVICES|ANVIZ_SYNC_ENABLED|ANVIZ_MANUAL_SYNC_STAFF"
+L2658 H2657 docker-compose up -d
+L2659 H2658 docker compose ps
+L2660 H2659 docker compose logs --since 10m nginx
+L2661 H2660 docker compose logs --since 10m marcatempo
+L2662 H2661 docker compose exec nginx wget -S -O- http://marcatempo:8080/admin
+L2663 H2662 docker compose ps
+L2664 H2663 docker compose logs --since 10m nginx
+L2665 H2664 docker compose logs --since 10m marcatempo
+L2666 H2665 docker compose exec nginx wget -S -O- http://marcatempo:8080/admin
+L2667 H2666 docker compose down
+L2668 H2667 docker compose --env-file .env.napoli up -d --build
+L2669 H2668 docker-compose down
+L2670 H2669 docker-compose up -d
+L2671 H2670 pwd
+L2672 H2671 ls -la
+L2673 H2672 ls -la Dockerfile Dockerfile.nginx docker-compose.yml
+L2674 H2673 docker compose --env-file .env.napoli down
+L2675 H2674 docker compose --env-file .env.napoli up -d --force-recreate
+L2676 H2675 docker compose --env-file .env.napoli config | grep -E "ANVIZ_DEVICES|ANVIZ_SYNC_ENABLED|ANVIZ_MANUAL_SYNC_STAFF"
+L2677 H2676 docker compose logs --since 5m nginx
+L2678 H2677 docker compose logs --since 5m marcatempo
+L2679 H2678 grep -n "proxy_pass" /root/marcatempo/nginx.conf
+L2680 H2679 sed -i 's|proxy_pass http://127.0.0.1:8080;|proxy_pass http://marcatempo:8080;|g' /root/marcatempo/nginx.conf
+L2681 H2680 docker compose --env-file .env.napoli up -d --force-recreate nginx
+L2682 H2681 docker compose logs --since 2m nginx
+L2683 H2682 # verifica che esista il blocco location dedicato
+L2684 H2683 grep -n "location = /api/admin/sync-now" /root/marcatempo/nginx.conf
+L2685 H2684 # ricrea nginx
+L2686 H2685 docker compose --env-file .env.napoli up -d --force-recreate nginx
+L2687 H2686 # test config e log
+L2688 H2687 docker compose exec nginx nginx -t
+L2689 H2688 docker compose --env-file .env.napoli up -d --force-recreate nginx
+L2690 H2689 docker compose exec nginx nginx -t
+L2691 H2690 docker-compose pull
+L2692 H2691 docker-compose up -d
+L2693 H2692 docker compose --env-file .env.napoli up -d --build --force-recreate marcatempo nginx
+L2694 H2693 docker compose --env-file .env.napoli logs --since 2m marcatempo nginx
+L2695 H2694 docker-compose pull
+L2696 H2695 docker-compose up -d
+L2697 H2696 docker-compose pull
+L2698 H2697 docker-compose up -d
+L2699 H2698 docker-compose pull
+L2700 H2699 docker-compose up -d
+L2701 H2700 docker-compose pull
+L2702 H2701 docker-compose up -d
+L2703 H2702 docker-compose pull
+L2704 H2703 docker-compose up -d
+L2705 H2704 docker-compose pull
+L2706 H2705 docker-compose up -d
+L2707 H2706 docker-compose pull
+L2708 H2707 docker-compose up -d
+L2709 H2708 docker compose --env-file .env.napoli up -d --build --force-recreate
+L2710 H2709 docker compose --env-file .env.napoli logs --since 5m marcatempo
+L2711 H2710 docker-compose pull
+L2712 H2711 docker-compose up -d
+L2713 H2712 docker compose --env-file .env.napoli up -d --force-recreate
+L2714 H2713 docker-compose pull
+L2715 H2714 docker-compose up -d
+L2716 H2715 docker-compose pull
+L2717 H2716 docker-compose up -d
+L2718 H2717 docker-compose pull
+L2719 H2718 docker-compose up -d
+L2720 H2719 docker-compose pull
+L2721 H2720 docker-compose up -d
+L2722 H2721 docker-compose pull
+L2723 H2722 docker-compose up -d
+L2724 H2723 docker-compose pull
+L2725 H2724 docker-compose up -d
+L2726 H2725 docker-compose pull
+L2727 H2726 docker-compose up -d
+L2728 H2727 docker-compose pull
+L2729 H2728 docker-compose up -d
+L2730 H2729 cd marcatempo
+L2731 H2730 docker-compose pull
+L2732 H2731 docker-compose up -d
+L2733 H2732 docker-compose pull
+L2734 H2733 docker-compose up- d
+L2735 H2734 docker-compose up -d
+L2736 H2735 docker-compose pull
+L2737 H2736 docker-compose up -d
+L2738 H2737 docker-compose pull
+L2739 H2738 docker-compose up -d
+L2740 H2739 docker-compose pull
+L2741 H2740 docker-compose up -d
+L2742 H2741 docker-compose pull
+L2743 H2742 docker-compose up -d
+L2744 H2743 docker-compose pull
+L2745 H2744 docker-compose up -d
+L2746 H2745 docker-compose pull
+L2747 H2746 docker-compose up -d
+L2748 H2747 docker-compose pull
+L2749 H2748 docker-compose up -d
+L2750 H2749 docker-compose pull
+L2751 H2750 docker-compos up -d
+L2752 H2751 docker-compose up -d
+L2753 H2752 docker-compose pull
+L2754 H2753 docker-compose up -d
+L2755 H2754 docker-compose pull
+L2756 H2755 docker-compose up -d
+L2757 H2756 docker-compose pull
+L2758 H2757 docker-compose up -d
+L2759 H2758 docker-compose pull
+L2760 H2759 docker-compose up -d
+L2761 H2760 docker compose --env-file .env.napoli up -d --force-recreate marcatempo
+L2762 H2761 docker-compose pull
+L2763 H2762 docker-compose up -d
+L2764 H2763 cd marcatempo
+L2765 H2764 docker-compose pull
+L2766 H2765 docker-compose up -d
+L2767 H2766 docker run --rm --user root -v "$PWD/runtime/data:/data" keinos/sqlite3 sqlite3 /data/attendance.db "
+L2768 H2767 SELECT id, pin, name, is_admin
+L2769 H2768 FROM employees
+L2770 H2769 WHERE id IN (43, 60)
+L2771 H2770 ORDER BY id;
+L2772 H2771 "
+L2773 H2772 docker logs marcatempo_app --tail 100
+L2774 H2773 docker exec marcatempo_app printenv | grep EMPLOYEE_ALIAS
+L2775 H2774 docker compose --env-file .env.napoli stop marcatempo
+L2776 H2775 docker compose --env-file .env.napoli up -d --force-recreate marcatempo
+L2777 H2776 docker exec marcatempo_app printenv | grep EMPLOYEE_ALIAS
+L2778 H2777 docker run --rm --user root -v "$PWD/runtime/data:/data" keinos/sqlite3 sqlite3 /data/attendance.db "
+L2779 H2778 SELECT alias_employee_id, canonical_employee_id, enabled
+L2780 H2779 FROM employee_aliases
+L2781 H2780 ORDER BY alias_employee_id;
+L2782 H2781 "
+L2783 H2782 cd marcatempo
+L2784 H2783 docker-compose pull
+L2785 H2784 docker-compose up -d
+L2786 H2785 docker-compose pull
+L2787 H2786 docker-compose up -d
+L2788 H2787 docker-compose down
+L2789 H2788 docker-compose up -d
+L2790 H2789 curl -s https://https://192.168.1.206:8080/api/system/device-diagnostics
+L2791 H2790 docker compose logs -f marcatempo
+L2792 H2791 curl -k -i "https://192.168.1.206/api/admin/pending-validations?status=pending"curl -k -i "https://192.168.1.206/api/admin/pending-validations?status=pending"curl -k -i "https://192.168.1.206/api/admin/pending-validations?status=pending"
+L2793 H2792 wget --no-check-certificate -S -O - "https://192.168.1.206/api/admin/pending-validations?status=pending"
+L2794 H2793 busybox wget -S -O - "https://192.168.1.206/api/admin/pending-validations?status=pending"
+L2795 H2794 docker-compose pull
+L2796 H2795 docker-compose up -d
+L2797 H2796 docker compose logs --since=20m marcatempo | grep -E "ANVIZ sync run|login successful|timeout|unreachable|attendance chunk summary|finished sync"
+L2798 H2797 docker exec marcatempo_app printenv ANVIZ_AUTO_ATTENDANCE_MODE
+L2799 H2798 docker exec marcatempo_app printenv ANVIZ_MANUAL_ATTENDANCE_MODE
+L2800 H2799 docker exec marcatempo_app printenv ANVIZ_COMMAND_DELAY_MS
+L2801 H2800 docker compose --env-file .env.napoli up -d --force-recreate marcatempo
+L2802 H2801 docker exec marcatempo_app printenv ANVIZ_AUTO_ATTENDANCE_MODE
+L2803 H2802 docker exec marcatempo_app printenv ANVIZ_MANUAL_ATTENDANCE_MODE
+L2804 H2803 docker exec marcatempo_app printenv ANVIZ_COMMAND_DELAY_MS
+L2805 H2804 busybox nc -zvw3 192.168.1.245 5010
+L2806 H2805 busybox nc -zvw3 192.168.1.246 5010
+L2807 H2806 docker exec marcatempo_app printenv ANVIZ_AUTO_ATTENDANCE_MODE
+L2808 H2807 docker exec marcatempo_app printenv ANVIZ_MANUAL_ATTENDANCE_MODE
+L2809 H2808 docker exec marcatempo_app printenv ANVIZ_COMMAND_DELAY_MS
+L2810 H2809 docker exec marcatempo_app printenv ANVIZ_DEVICES
+L2811 H2810 docker compose logs --since=20m marcatempo | grep -E "ANVIZ sync run|login successful|timeout|unreachable|attendance chunk summary|finished sync"
+L2812 H2811 docker-compose pull
+L2813 H2812 docker-compose up -d
+L2814 H2813 docker compose --env-file .env.napoli up -d --force-recreate marcatempo
+L2815 H2814 cd marcatempo
+L2816 H2815 docker compose logs --since=30m marcatempo | grep "device=1\|device=2"
+L2817 H2816 for i in 1 2 3 4 5; do nc -zvw3 192.168.1.245 5010; sleep 2; done
+L2818 H2817 for i in 1 2 3 4 5; do nc -zvw3 192.168.1.246 5010; sleep 2; done
+L2819 H2818 docker-compose restart
+L2820 H2819 docker-compose down
+L2821 H2820 docker-compose up -d
+L2822 H2821 docker-compose restart
+L2823 H2822 docker exec marcatempo_app printenv ANVIZ_SYNC_ENABLED
+L2824 H2823 docker exec marcatempo_app printenv ANVIZ_AUTO_ATTENDANCE_MODE
+L2825 H2824 docker exec marcatempo_app printenv ANVIZ_MANUAL_ATTENDANCE_MODE
+L2826 H2825 docker exec marcatempo_app printenv ANVIZ_COMMAND_DELAY_MS
+L2827 H2826 docker exec marcatempo_app printenv ANVIZ_HEALTHCHECK_ENABLED
+L2828 H2827 docker exec marcatempo_app printenv ANVIZ_DEVICES
+L2829 H2828 docker compose --env-file .env.napoli up -d --force-recreate marcatempo
+L2830 H2829 APPLIANCE:~/marcatempo# docker exec marcatempo_app printenv ANVIZ_SYNC_ENABLED
+L2831 H2830 docker exec marcatempo_app printenv ANVIZ_MANUAL_ATTENDANCE_MODE
+L2832 H2831 docker exec marcatempo_app printenv ANVIZ_COMMAND_DELAY_MS
+L2833 H2832 docker exec marcatempo_app printenv ANVIZ_HEALTHCHECK_ENABLED
+L2834 H2833 docker exec marcatempo_app printenv ANVIZ_DEVICES
+L2835 H2834 true
+L2836 H2835 APPLIANCE:~/marcatempo# docker exec marcatempo_app printenv ANVIZ_AUTO_ATTENDANCE_MODE
+L2837 H2836 all
+L2838 H2837 APPLIANCE:~/marcatempo# docker exec marcatempo_app printenv ANVIZ_MANUAL_ATTENDANCE_MODE
+L2839 H2838 all
+L2840 H2839 APPLIANCE:~/marcatempo# docker exec marcatempo_app printenv ANVIZ_COMMAND_DELAY_MS
+L2841 H2840 5000
+L2842 H2841 APPLIANCE:~/marcatempo# docker exec marcatempo_app printenv ANVIZ_HEALTHCHECK_ENABLED
+L2843 H2842 APPLIANCE:~/marcatempo# docker exec marcatempo_app printenv ANVIZ_DEVICES
+L2844 H2843 1@192.168.1.245,2@192.168.1.246
+L2845 H2844 APPLIANCE:~/marcatempo# docker compose --env-file .env.napoli up -d --force-recreate marcatempo
+L2846 H2845 [+] Running 1/1
+L2847 H2846 ✔ Container marcatempo_app  Started                                                                                                                                                                     1.1s
+L2848 H2847 APPLIANCE:~/marcatempo#
+L2849 H2848 docker compose --env-file .env.napoli up -d --force-recreate marcatempo
+L2850 H2849 docker-compose down
+L2851 H2850 docker-compose up -d
+L2852 H2851 docker-compose restart
+L2853 H2852 docker-compose down
+L2854 H2853 docker-compose up -d
+L2855 H2854 docker-compose restart
+L2856 H2855 docker-compose pull
+L2857 H2856 docker-compose up -d
+L2858 H2857 docker-compose down
+L2859 H2858 docker-compose restart
+L2860 H2859 docker-compose up -d
+L2861 H2860 docker exec marcatempo_app sh -lc 'echo "DEVICES=<$ANVIZ_DEVICES>"; echo "ACTIVE_IDS=<$ANVIZ_ACTIVE_DEVICE_IDS>"; echo "SYNC=<$ANVIZ_SYNC_ENABLED>"'
+L2862 H2861 docker compose --env-file .env.napoli config | grep -E "ANVIZ_DEVICES|ANVIZ_ACTIVE_DEVICE_IDS|ANVIZ_SYNC_ENABLED"
+L2863 H2862 docker compose logs --since=30m marcatempo | grep -E "Configurazione device Anviz caricata|nessun device e attivo|ANVIZ_ACTIVE_DEVICE_IDS="
+L2864 H2863 docker compose ps
+L2865 H2864 docker compose down
+L2866 H2865 docker compose --env-file .env.napoli up -d --force-recreate marcatempo nginx
+L2867 H2866 docker exec marcatempo_app sh -lc 'echo "DEVICES=<$ANVIZ_DEVICES>"; echo "ACTIVE_IDS=<$ANVIZ_ACTIVE_DEVICE_IDS>"; echo "SYNC=<$ANVIZ_SYNC_ENABLED>"'
+L2868 H2867 docker compose logs --since=5m marcatempo | grep -E "Configurazione device Anviz caricata|attivi="
+L2869 H2868 docker inspect -f '{{.State.StartedAt}}' marcatempo_app
+L2870 H2869 docker compose logs --tail=300 marcatempo | grep -E "Configurazione device Anviz caricata|ANVIZ sync run|Server in ascolto"
+L2871 H2870 docker-compose pull
+L2872 H2871 docker-compose up -d
+L2873 H2872 docker-compose down
+L2874 H2873 docker-compose up -d
+L2875 H2874 ls -la .env*
+L2876 H2875 grep '^ANVIZ_' .env
+L2877 H2876 grep '^ANVIZ_' .env.napoli
+L2878 H2877 diff -u .env .env.napoli
+L2879 H2878 docker compose config | grep ANVIZ
+L2880 H2879 docker compose --env-file .env.napoli config | grep ANVIZ
+L2881 H2880 cp .env .env.backup-$(date +%F-%H%M%S)
+L2882 H2881 cp .env.napoli .env
+L2883 H2882 docker compose config | grep ANVIZ
+L2884 H2883 docker compose up -d --force-recreate marcatempo
+L2885 H2884 docker inspect marcatempo_app --format '{{range .Config.Env}}{{println .}}{{end}}' | grep '^ANVIZ_'
+L2886 H2885 docker logs marcatempo_app 2>&1 | grep -E 'Configurazione device Anviz|ANVIZ_DEVICES non impostato|Anviz background sync'
+L2887 H2886 docker-compose down
+L2888 H2887 docker-compose up -d
+L2889 H2888 cp .env.napoli .env
+L2890 H2889 docker-compose up -d
+L2891 H2890 docker-compose down
+L2892 H2891 docker-compose up -d
+L2893 H2892 docker-compose down
+L2894 H2893 docker-compose up -d
+L2895 H2894 docker-compose pull
+L2896 H2895 docker-compose up -d
+L2897 H2896 docker-compose pull
+L2898 H2897 docker-compose up -d
+L2899 H2898 docker-compose pull
+L2900 H2899 docker-compose up -d
+L2901 H2900 cd marcatempo
+L2902 H2901 docker-compose pull
+L2903 H2902 docker-compose up -d
+L2904 H2903 docker-compose pull
+L2905 H2904 docker-compose up -d
+L2906 H2905 docker-compose pull
+L2907 H2906 docker-compose up -d
+L2908 H2907 docker-compose pull
+L2909 H2908 docker-compose up -d
+L2910 H2909 cd marcatempo
+L2911 H2910 docker-compose down
+L2912 H2911 docker-compose up -d
+L2913 H2912 git fetch origin
+L2914 H2913 git status --short
+L2915 H2914 git pull --ff-only origin dev
+L2916 H2915 apk add openssh sqlite gzip
+L2917 H2916 rc-update add sshd
+L2918 H2917 rc-service sshd start
+L2919 H2918 mkdir -p /srv/sftp/backup_napoli/files
+L2920 H2919 chown -R root:root /srv/sftp
+L2921 H2920 chmod 755 /srv/sftp /srv/sftp/backup_napoli /srv/sftp/backup_napoli/files
+L2922 H2921 mkdir -p /srv/sftp/backup_napoli/files
+L2923 H2922 addgroup sftpbackup
+L2924 H2923 adduser -D -h /backup_napoli/files -s /sbin/nologin -G sftpbackup backup_napoli
+L2925 H2924 id backup_napoli
+L2926 H2925 passwd brt2026
+L2927 H2926 passwd backup_napoli
+L2928 H2927 find / -type f \( -name "*.db" -o -name "*.sqlite" -o -name "*.sqlite3" \) 2>/dev/null
+L2929 H2928 vi /etc/ssh/sshd_config
+L2930 H2929 sshd -t
+L2931 H2930 rc-service sshd restart
+L2932 H2931 nl -ba /etc/ssh/sshd_config | sed -n '96,104p'
+L2933 H2932 cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+L2934 H2933 sed -i '96c Match User backup_napoli' /etc/ssh/sshd_config
+L2935 H2934 sed -i '101c\    X11Forwarding no' /etc/ssh/sshd_config
+L2936 H2935 nl -ba /etc/ssh/sshd_config | sed -n '96,101p'
+L2937 H2936 sshd -t
+L2938 H2937 rc-service sshd restart
+L2939 H2938 cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak2
+L2940 H2939 sed -i '96,101d' /etc/ssh/sshd_config
+L2941 H2940 cat >> /etc/ssh/sshd_config <<'EOF'
+L2942 H2941 Match User backup_napoli
+L2943 H2942 ChrootDirectory /srv/sftp/backup_napoli
+L2944 H2943 ForceCommand internal-sftp -d /files
+L2945 H2944 DisableForwarding yes
+L2946 H2945 PermitTTY no
+L2947 H2946 X11Forwarding no
+L2948 H2947 EOF
+L2949 H2948 tail -20 /etc/ssh/sshd_config
+L2950 H2949 sshd -t
+L2951 H2950 rc-service sshd restart
+L2952 H2951 nl -ba /etc/ssh/sshd_config | tail -25
+L2953 H2952 cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak4
+L2954 H2953 sed -i '136,140d' /etc/ssh/sshd_config
+L2955 H2954 sed -i '126d' /etc/ssh/sshd_config
+L2956 H2955 nl -ba /etc/ssh/sshd_config | tail -20
+L2957 H2956 sshd -t
+L2958 H2957 rc-service sshd restart
+L2959 H2958 cat > /usr/local/bin/export-napoli-backups.sh <<'EOF'
+L2960 H2959 #!/bin/sh
+L2961 H2960 set -eu
+L2962 H2961 SRC="/root/marcatempo/runtime/data/backups"
+L2963 H2962 DEST="/srv/sftp/backup_napoli/files"
+L2964 H2963 mkdir -p "$DEST"
+L2965 H2964 for f in "$SRC"/attendance_backup_*.db; do
+L2966 H2965 [ -e "$f" ] || exit 0
+L2967 H2966 base="$(basename "$f")"
+L2968 H2967 if [ ! -f "$DEST/$base.gz" ] || [ "$f" -nt "$DEST/$base.gz" ]; then
+L2969 H2968 gzip -c "$f" > "$DEST/$base.gz"
+L2970 H2969 fi
+L2971 H2970 done
+L2972 H2971 chmod 644 "$DEST"/*.gz 2>/dev/null || true
+L2973 H2972 find "$DEST" -type f -name 'attendance_backup_*.db.gz' -mtime +30 -delete
+L2974 H2973 EOF
+L2975 H2974 chmod +x /usr/local/bin/export-napoli-backups.sh
+L2976 H2975 /usr/local/bin/export-napoli-backups.sh
+L2977 H2976 ls -lh /srv/sftp/backup_napoli/files
+L2978 H2977 crontab -e
+L2979 H2978 crontab -l
+L2980 H2979 crontab -l > /root/root.cron.backup
+L2981 H2980 cat > /tmp/root.cron <<'EOF'
+L2982 H2981 # do daily/weekly/monthly maintenance
+L2983 H2982 # min   hour    day     month   weekday command
+L2984 H2983 */15    *       *       *       *       run-parts /etc/periodic/15min
+L2985 H2984 0       *       *       *       *       run-parts /etc/periodic/hourly
+L2986 H2985 0       2       *       *       *       run-parts /etc/periodic/daily
+L2987 H2986 0       3       *       *       6       run-parts /etc/periodic/weekly
+L2988 H2987 0       5       1       *       *       run-parts /etc/periodic/monthly
+L2989 H2988 EOF
+L2990 H2989 crontab /tmp/root.cron
+L2991 H2990 crontab -l
+L2992 H2991 ln -sf /usr/local/bin/export-napoli-backups.sh /etc/periodic/daily/export-napoli-backups
+L2993 H2992 rc-update add crond
+L2994 H2993 rc-service crond restart
+L2995 H2994 ls -l /etc/periodic/daily/export-napoli-backups
+L2996 H2995 crontab -l > /root/root.cron.bad
+L2997 H2996 cat > /tmp/root.cron <<'EOF'
+L2998 H2997 # do daily/weekly/monthly maintenance
+L2999 H2998 # min   hour    day     month   weekday command
+L3000 H2999 */15    *       *       *       *       run-parts /etc/periodic/15min
+L3001 H3000 0       *       *       *       *       run-parts /etc/periodic/hourly
+L3002 H3001 0       2       *       *       *       run-parts /etc/periodic/daily
+L3003 H3002 0       3       *       *       6       run-parts /etc/periodic/weekly
+L3004 H3003 0       5       1       *       *       run-parts /etc/periodic/monthly
+L3005 H3004 EOF
+L3006 H3005 > 0       5       1       *       *       run-parts /etc/periodic/monthly
+L3007 H3006 > EOF
+L3008 H3007 ln -sf /usr/local/bin/export-napoli-backups.sh /etc/periodic/daily/export-napoli-backups
+L3009 H3008 rc-update add crond
+L3010 H3009 rc-service crond restart
+L3011 H3010 crontab -l
+L3012 H3011 ls -l /etc/periodic/daily/export-napoli-backups
+L3013 H3012 run-parts /etc/periodic/daily
+L3014 H3013 ls -lh /srv/sftp/backup_napoli/files
+L3015 H3014 reset
+L3016 H3015 sftp backup_napoli@127.0.0.1
+L3017 H3016 ls -ld /srv /srv/sftp /srv/sftp/backup_napoli /srv/sftp/backup_napoli/files
+L3018 H3017 cd Marcatempo
+L3019 H3018 cd marcatempo
+L3020 H3019 docker compose build marcatempo
+L3021 H3020 uname -m
+L3022 H3021 docker compose ps
+L3023 H3022 docker pull zibola/marcatempo-audit:20260720
+L3024 H3023 docker run --rm --read-only --network none \
+L3025 H3024 -v "$PWD/runtime/data:/data:ro" \
+L3026 H3025 zibola/marcatempo-audit:20260720 \
+L3027 H3026 -db /data/attendance.db \
+L3028 H3027 -label Napoli
+L3029 H3028 cp -a .env ".env.bak-$(date +%Y%m%d_%H%M%S)"
+L3030 H3029 sed -i 's|^EMPLOYEE_ALIAS_MAPPINGS=.*|EMPLOYEE_ALIAS_MAPPINGS=[MAPPATURE_PERSONALE_OMESSE]|' .env
+L3031 H3030 sed -i 's|^EMPLOYEE_ALIAS_REPLACE=.*|EMPLOYEE_ALIAS_REPLACE=true|' .env
+L3032 H3031 grep '^EMPLOYEE_ALIAS_' .env
+L3033 H3032 docker compose up -d --no-deps --force-recreate marcatempo
+L3034 H3033 docker inspect marcatempo_app \
+L3035 H3034 --format '{{range .Config.Env}}{{println .}}{{end}}' \
+L3036 H3035 | grep '^EMPLOYEE_ALIAS_'
+L3037 H3036 docker compose logs --since=5m marcatempo | grep 'Alias dipendenti'
+L3038 H3037 docker run --rm --read-only --network none \
+L3039 H3038 -v "$PWD/runtime/data:/data:ro" \
+L3040 H3039 zibola/marcatempo-audit:20260720 \
+L3041 H3040 -db /data/attendance.db \
+L3042 H3041 -label Napoli-post-alias
+L3043 H3042 docker pull zibola/marcatempo-audit:20260720-v2
+L3044 H3043 docker run --rm --read-only --network none \
+L3045 H3044 -v "$PWD/runtime/data:/data:ro" \
+L3046 H3045 zibola/marcatempo-audit:20260720-v2 \
+L3047 H3046 -db /data/attendance.db -export-csv \
+L3048 H3047 > badge-inventory-napoli.csv
+L3049 H3048 ls -lh badge-inventory-napoli.csv
+L3050 H3049 ssh root@192.168.1.206 "mkdir -p /root/marcatempo/runtime/imports"
+L3051 H3050 scp "C:\Users\brt\Documents\Marcatempo\runtime\imports\badge-history-approved.csv" root@192.168.1.206:/root/marcatempo/runtime/imports/
+L3052 H3051 sha256sum runtime/imports/badge-history-approved.csv
+L3053 H3052 docker pull zibola/marcatempo-badge-migration:20260720
+L3054 H3053 docker run --rm --read-only --network none \
+L3055 H3054 -v "$PWD/runtime/data:/data:ro" \
+L3056 H3055 -v "$PWD/runtime/imports:/imports:ro" \
+L3057 H3056 zibola/marcatempo-badge-migration:20260720 \
+L3058 H3057 -db /data/attendance.db \
+L3059 H3058 -file /imports/badge-history-approved.csv
+L3060 H3059 cd ~/marcatempo
+L3061 H3060 TS=$(date +%Y%m%d_%H%M%S)
+L3062 H3061 docker stop marcatempo_app
+L3063 H3062 docker run --rm --read-only --network none \
+L3064 H3063 -v "$PWD/runtime/data:/data" \
+L3065 H3064 -v "$PWD/runtime/imports:/imports:ro" \
+L3066 H3065 zibola/marcatempo-badge-migration:20260720 \
+L3067 H3066 -db /data/attendance.db \
+L3068 H3067 -file /imports/badge-history-approved.csv \
+L3069 H3068 -apply \
+L3070 H3069 -backup "/data/backups/manual/badge-history-napoli-$TS.db" \
+L3071 H3070 -actor "migration-napoli-$TS"
+L3072 H3071 RC=$?
+L3073 H3072 docker start marcatempo_app
+L3074 H3073 echo "Codice migrazione: $RC"
+L3075 H3074 docker run --rm --read-only --network none \
+L3076 H3075 -v "$PWD/runtime/data:/data:ro" \
+L3077 H3076 -v "$PWD/runtime/imports:/imports:ro" \
+L3078 H3077 zibola/marcatempo-badge-migration:20260720 \
+L3079 H3078 -db /data/attendance.db \
+L3080 H3079 -file /imports/badge-history-approved.csv
+L3081 H3080 APPLIANCE:~/marcatempo# docker run --rm --read-only --network none \
+L3082 H3081 >   -v "$PWD/runtime/data:/data:ro" \
+L3083 H3082 >   -v "$PWD/runtime/imports:/imports:ro" \
+L3084 H3083 >   zibola/marcatempo-badge-migration:20260720 \
+L3085 H3084 >   -db /data/attendance.db \
+L3086 H3085 >   -file /imports/badge-history-approved.csv
+L3087 H3086 Manifest righe: 124
+L3088 H3087 Persone: 118
+L3089 H3088 ID Anviz: 124
+L3090 H3089 Versione schema esistente: 0
+L3091 H3090 Assegnazioni esistenti: 0
+L3092 H3091 ID manifest assenti da employees: 0
+L3093 H3092 Records totali: 37336
+L3094 H3093 Raw records totali: 43189
+L3095 H3094 Records coperti dal manifest: 37296
+L3096 H3095 Raw coperti dal manifest: 43147
+L3097 H3096 Records non coperti negli ID gestiti: 0
+L3098 H3097 Raw non coperti negli ID gestiti: 0
+L3099 H3098 ID records esclusi dal manifest: 156
+L3100 H3099 ID raw esclusi dal manifest: 156
+L3101 H3100 DRY-RUN OK: nessuna modifica eseguita
+L3102 H3101 APPLIANCE:~/marcatempo#
+L3103 H3102 cd ~/marcatempo
+L3104 H3103 TS=$(date +%Y%m%d_%H%M%S)
+L3105 H3104 docker stop marcatempo_app
+L3106 H3105 docker run --rm --read-only --network none \
+L3107 H3106 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=128m \
+L3108 H3107 -e TMPDIR=/tmp \
+L3109 H3108 -v "$PWD/runtime/data:/data" \
+L3110 H3109 -v "$PWD/runtime/imports:/imports:ro" \
+L3111 H3110 zibola/marcatempo-badge-migration:20260720 \
+L3112 H3111 -db /data/attendance.db \
+L3113 H3112 -file /imports/badge-history-approved.csv \
+L3114 H3113 -apply \
+L3115 H3114 -backup "/data/backups/manual/badge-history-napoli-$TS.db" \
+L3116 H3115 -actor "migration-napoli-$TS"
+L3117 H3116 RC=$?
+L3118 H3117 docker start marcatempo_app
+L3119 H3118 echo "Codice migrazione: $RC"
+L3120 H3119 docker ps --filter name=marcatempo_app
+L3121 H3120 docker run --rm --read-only --network none \
+L3122 H3121 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=128m \
+L3123 H3122 -e TMPDIR=/tmp \
+L3124 H3123 -v "$PWD/runtime/data:/data:ro" \
+L3125 H3124 -v "$PWD/runtime/imports:/imports:ro" \
+L3126 H3125 zibola/marcatempo-badge-migration:20260720 \
+L3127 H3126 -db /data/attendance.db \
+L3128 H3127 -file /imports/badge-history-approved.csv
+L3129 H3128 docker ps --filter name=marcatempo_app
+L3130 H3129 docker run --rm --read-only --network none \
+L3131 H3130 --tmpfs /tmp:rw,size=128m \
+L3132 H3131 -e TMPDIR=/tmp \
+L3133 H3132 -v "$PWD/runtime/data:/data:ro" \
+L3134 H3133 -v "$PWD/runtime/imports:/imports:ro" \
+L3135 H3134 zibola/marcatempo-badge-migration:20260720 \
+L3136 H3135 -db /data/attendance.db \
+L3137 H3136 -file /imports/badge-history-approved.csv
+L3138 H3137 cd ~/marcatempo
+L3139 H3138 sha256sum marcatempo-20260720-badge-shadow.tar
+L3140 H3139 docker load -i marcatempo-20260720-badge-shadow.tar
+L3141 H3140 docker image inspect zibola/marcatempo:20260720-badge-shadow \
+L3142 H3141 --format 'Nuova={{.Id}} arch={{.Architecture}}'
+L3143 H3142 docker inspect marcatempo_app \
+L3144 H3143 --format 'Attuale={{.Image}}'
+L3145 H3144 docker compose config | grep -E 'image:|BADGE_HISTORY_MODE|EMPLOYEE_ALIAS'
+L3146 H3145 MARCATEMPO_IMAGE=zibola/marcatempo:20260720-badge-shadow
+L3147 H3146 BADGE_HISTORY_MODE=shadow
+L3148 H3147 TS=$(date +%Y%m%d_%H%M%S)
+L3149 H3148 cp docker-compose.yml "docker-compose.yml.pre-badge-shadow-$TS"
+L3150 H3149 cp .env ".env.pre-badge-shadow-$TS"
+L3151 H3150 sed -i 's|image: zibola/marcatempo:latest|image: ${MARCATEMPO_IMAGE:-zibola/marcatempo:latest}|' docker-compose.yml
+L3152 H3151 grep -q 'BADGE_HISTORY_MODE' docker-compose.yml || \
+L3153 H3152 sed -i '/EMPLOYEE_ALIAS_REPLACE/a\      - BADGE_HISTORY_MODE=${BADGE_HISTORY_MODE:-off}' docker-compose.yml
+L3154 H3153 sed -i '/^MARCATEMPO_IMAGE=/d;/^BADGE_HISTORY_MODE=/d' .env
+L3155 H3154 printf '\nMARCATEMPO_IMAGE=zibola/marcatempo:20260720-badge-shadow\nBADGE_HISTORY_MODE=shadow\n' >> .env
+L3156 H3155 docker compose config | grep -E 'image:|BADGE_HISTORY_MODE|EMPLOYEE_ALIAS'
+L3157 H3156 docker image tag \
+L3158 H3157 sha256:75e0e19a3afdb203f756a47b05ede15e4304e616584da510727dd689b425fe62 \
+L3159 H3158 zibola/marcatempo:pre-badge-shadow-20260720
+L3160 H3159 docker compose up -d --no-deps --force-recreate marcatempo
+L3161 H3160 docker ps --filter name=marcatempo_app
+L3162 H3161 docker inspect marcatempo_app \
+L3163 H3162 --format 'Immagine={{.Config.Image}} stato={{.State.Status}}'
+L3164 H3163 docker logs --since 5m marcatempo_app 2>&1 |
+L3165 H3164 grep -E 'BADGE_HISTORY_SHADOW|Database SQLite|WARN|panic|fatal'
+L3166 H3165 docker inspect marcatempo_app \
+L3167 H3166 --format '{{range .Config.Env}}{{println .}}{{end}}' |
+L3168 H3167 grep -E 'BADGE_HISTORY_MODE|EMPLOYEE_ALIAS'
+L3169 H3168 docker logs --since 10m --tail 100 marcatempo_app
+L3170 H3169 APPLIANCE:~/marcatempo# docker logs --since 10m --tail 100 marcatempo_app
+L3171 H3170 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3172 H3171 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3173 H3172 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3174 H3173 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3175 H3174 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3176 H3175 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3177 H3176 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3178 H3177 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3179 H3178 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3180 H3179 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3181 H3180 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3182 H3181 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3183 H3182 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3184 H3183 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3185 H3184 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3186 H3185 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3187 H3186 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3188 H3187 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3189 H3188 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3190 H3189 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3191 H3190 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3192 H3191 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3193 H3192 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3194 H3193 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3195 H3194 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3196 H3195 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3197 H3196 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3198 H3197 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3199 H3198 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3200 H3199 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3201 H3200 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3202 H3201 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3203 H3202 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3204 H3203 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3205 H3204 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3206 H3205 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3207 H3206 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3208 H3207 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3209 H3208 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3210 H3209 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3211 H3210 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3212 H3211 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3213 H3212 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3214 H3213 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3215 H3214 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3216 H3215 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3217 H3216 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3218 H3217 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3219 H3218 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3220 H3219 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3221 H3220 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3222 H3221 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3223 H3222 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3224 H3223 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3225 H3224 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3226 H3225 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3227 H3226 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3228 H3227 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3229 H3228 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3230 H3229 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3231 H3230 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3232 H3231 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3233 H3232 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3234 H3233 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3235 H3234 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3236 H3235 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3237 H3236 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3238 H3237 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3239 H3238 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3240 H3239 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3241 H3240 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3242 H3241 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3243 H3242 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3244 H3243 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3245 H3244 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3246 H3245 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3247 H3246 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3248 H3247 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3249 H3248 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3250 H3249 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3251 H3250 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3252 H3251 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3253 H3252 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3254 H3253 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3255 H3254 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3256 H3255 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3257 H3256 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3258 H3257 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3259 H3258 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3260 H3259 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3261 H3260 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3262 H3261 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3263 H3262 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3264 H3263 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3265 H3264 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3266 H3265 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3267 H3266 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3268 H3267 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3269 H3268 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3270 H3269 [OUTPUT DI LOG OMESSO DALLA COPIA CONDIVISIBILE]
+L3271 H3270 APPLIANCE:~/marcatempo#
+L3272 H3271 docker inspect marcatempo_app --format '{{range .Config.Env}}{{println .}}{{end}}' | grep '^BADGE_HISTORY_MODE='
+L3273 H3272 docker logs marcatempo_app 2>&1 | grep 'BADGE_HISTORY_SHADOW'
+L3274 H3273 docker-compose up -d
+L3275 H3274 docker logs --since 15m marcatempo_app 2>&1 |
+L3276 H3275 grep -E 'starting sync|finished sync|attendance chunk summary' |
+L3277 H3276 tail -n 10
+L3278 H3277 cd ~/marcatempo
+L3279 H3278 TS=$(date +%Y%m%d_%H%M%S)
+L3280 H3279 cp .env ".env.pre-stop-sync-$TS"
+L3281 H3280 sed -i '/^ANVIZ_SYNC_ENABLED=/d' .env
+L3282 H3281 printf '\nANVIZ_SYNC_ENABLED=false\n' >> .env
+L3283 H3282 docker compose config |
+L3284 H3283 grep -E 'ANVIZ_SYNC_ENABLED|BADGE_HISTORY_MODE|EMPLOYEE_ALIAS|image:'
+L3285 H3284 docker compose up -d --no-deps --force-recreate marcatempo
+L3286 H3285 docker logs --since 3m marcatempo_app 2>&1 |
+L3287 H3286 grep -E 'background sync disabilitato|BADGE_HISTORY_SHADOW'
+L3288 H3287 docker logs --since 10m marcatempo_app 2>&1 |
+L3289 H3288 grep -E 'mode=manual|new-records diagnostic|finished sync|scope=attendance' |
+L3290 H3289 tail -n 30
+L3291 H3290 cd ~/marcatempo
+L3292 H3291 sed -i '/^ANVIZ_SYNC_ENABLED=/d' .env
+L3293 H3292 printf '\nANVIZ_SYNC_ENABLED=true\n' >> .env
+L3294 H3293 docker compose up -d --no-deps --force-recreate marcatempo
+L3295 H3294 cd ~/Marcatempo
+L3296 H3295 docker compose -f docker-compose.host.yml config |
+L3297 H3296 grep -E 'network_mode|BADGE_HISTORY_MODE|image:'
+L3298 H3297 docker compose -f docker-compose.host.yml up -d \
+L3299 H3298 --no-deps --force-recreate marcatempo
+L3300 H3299 docker inspect marcatempo_app \
+L3301 H3300 --format 'rete={{.HostConfig.NetworkMode}} stato={{.State.Status}}'
+L3302 H3301 docker logs --since 3m marcatempo_app 2>&1 |
+L3303 H3302 grep -E 'BADGE_HISTORY_ACTIVE|BADGE_HISTORY_SHADOW|Server in ascolto|fatal|panic'
+L3304 H3303 wget -q -O /dev/null http://127.0.0.1:8080/ &&
+L3305 H3304 echo "FERRARA RAGGIUNGIBILE"
+L3306 H3305 cd ~/marcatempo
+L3307 H3306 sha256sum -c marcatempo-20260720-badge-active.tar.sha256
+L3308 H3307 docker load -i marcatempo-20260720-badge-active.tar
+L3309 H3308 sed -i 's/\r$//' marcatempo-20260720-badge-active.tar.sha256
+L3310 H3309 sha256sum -c marcatempo-20260720-badge-active.tar.sha256
+L3311 H3310 docker image inspect zibola/marcatempo:20260720-badge-active \
+L3312 H3311 --format 'immagine={{.Id}} arch={{.Architecture}}'
+L3313 H3312 TS=$(date +%Y%m%d_%H%M%S)
+L3314 H3313 CURRENT_IMAGE=$(docker inspect marcatempo_app --format '{{.Image}}')
+L3315 H3314 docker image tag "$CURRENT_IMAGE" \
+L3316 H3315 "zibola/marcatempo:pre-badge-active-$TS"
+L3317 H3316 cp .env ".env.pre-badge-active-$TS"
+L3318 H3317 sed -i '/^MARCATEMPO_IMAGE=/d;/^BADGE_HISTORY_MODE=/d' .env
+L3319 H3318 printf '\nMARCATEMPO_IMAGE=zibola/marcatempo:20260720-badge-active\nBADGE_HISTORY_MODE=active\n' >> .env
+L3320 H3319 docker compose config |
+L3321 H3320 grep -E 'BADGE_HISTORY_MODE|EMPLOYEE_ALIAS|image:'
+L3322 H3321 docker compose up -d --no-deps --force-recreate marcatempo
+L3323 H3322 timeout 60 sh -c '
+L3324 H3323 until docker logs marcatempo_app 2>&1 |
+L3325 H3324 grep -q "Server in ascolto sulla porta 8080"
+L3326 H3325 do
+L3327 H3326 sleep 1
+L3328 H3327 done
+L3329 H3328 '
+L3330 H3329 docker logs marcatempo_app 2>&1 |
+L3331 H3330 grep -E 'BADGE_HISTORY_ACTIVE|avvio annullato|Server in ascolto|panic|fatal' |
+L3332 H3331 head -n 10
+L3333 H3332 docker exec marcatempo_proxy \
+L3334 H3333 wget -q -O /dev/null http://marcatempo:8080/ &&
+L3335 H3334 echo "NAPOLI ACTIVE RAGGIUNGIBILE"
+L3336 H3335 docker logs --since 30m marcatempo_app 2>&1 |
+L3337 H3336 grep -E 'Errore lettura presenze|BADGE_HISTORY_ACTIVE.*fallito|interval_missing|ambiguous|panic|fatal'
+L3338 H3337 cd ~/marcatempo
+L3339 H3338 docker load -i marcatempo-badge-admin-20260720.tar
+L3340 H3339 docker run --rm --read-only --network none \
+L3341 H3340 --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
+L3342 H3341 -v "$PWD/runtime/data:/data:ro" \
+L3343 H3342 zibola/marcatempo-badge-admin:20260720 \
+L3344 H3343 -db /data/attendance.db \
+L3345 H3344 -list-current > badge-current-napoli-active.csv
+L3346 H3345 wc -l badge-current-napoli-active.csv
+L3347 H3346 head -n 3 badge-current-napoli-active.csv
+L3348 H3347 docker run --rm --read-only --network none \
+L3349 H3348 --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
+L3350 H3349 -v "$PWD/runtime/data:/data:ro" \
+L3351 H3350 zibola/marcatempo-badge-admin:20260720 \
+L3352 H3351 -db /data/attendance.db \
+L3353 H3352 -person-key [IDENTIFICATIVO_OMESSO] \
+L3354 H3353 -anviz-id [IDENTIFICATIVO_OMESSO] \
+L3355 H3354 -card-serial [IDENTIFICATIVO_OMESSO] \
+L3356 H3355 -effective-at 2026-05-29T07:23:22Z \
+L3357 H3356 -reason correction \
+L3358 H3357 -actor verifica-produzione
+L3359 H3358 cd marcatempo
+L3360 H3359 docker logs --since 24h marcatempo_app 2>&1 |
+L3361 H3360 grep -E 'Errore lettura presenze|interval_missing|ambiguous|panic|fatal'
+L3362 H3361 docker ps
+L3363 H3362 unname
+L3364 H3363 uname
+L3365 H3364 history !more
+L3366 H3365 ip a
+L3367 H3366 date 
+L3368 H3367 cd marcatempo
+L3369 H3368 docker compose up -d --force-recreate marcatempo
+L3370 H3369 cp .env ".env.bak.badge-$(date +%Y%m%d-%H%M%S)"
+L3371 H3370 if ! grep '^EMPLOYEE_ALIAS_MAPPINGS=' .env | grep -q '[MAPPATURE_PERSONALE_OMESSE]'; then
+L3372 H3371 if grep -q '^EMPLOYEE_ALIAS_MAPPINGS=' .env; then
+L3373 H3372 sed -i '/^EMPLOYEE_ALIAS_MAPPINGS=/s/$/,[MAPPATURE_PERSONALE_OMESSE]/' .env
+L3374 H3373 else
+L3375 H3374 printf '%s\n' 'EMPLOYEE_ALIAS_MAPPINGS=[MAPPATURE_PERSONALE_OMESSE]' >> .env
+L3376 H3375 fi
+L3377 H3376 fi
+L3378 H3377 grep '^EMPLOYEE_ALIAS_MAPPINGS=' .env
+L3379 H3378 docker compose up -d --force-recreate marcatempo
+L3380 H3379 docker compose exec -T marcatempo printenv EMPLOYEE_ALIAS_MAPPINGS
+L3381 H3380 cd marcatempo
+L3382 H3381 grep '^EMPLOYEE_ALIAS_MAPPINGS=' .env
+L3383 H3382 docker compose exec -T marcatempo printenv EMPLOYEE_ALIAS_MAPPINGS
+L3384 H3383 docker compose up -d --force-recreate marcatempo.
+L3385 H3384 docker compose exec -T marcatempo printenv BADGE_HISTORY_MODE
+L3386 H3385 docker build -f Dockerfile.badge-admin -t zibola/marcatempo-badge-admin:20260720 .
+L3387 H3386 docker run --rm --read-only --network none \
+L3388 H3387 --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
+L3389 H3388 -v "$PWD/runtime/data:/data:ro" \
+L3390 H3389 zibola/marcatempo-badge-admin:20260720 \
+L3391 H3390 -db /data/attendance.db -list-current |
+L3392 H3391 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L3393 H3392 docker run --rm --network none \
+L3394 H3393 -v "$PWD/runtime/data:/data:ro" \
+L3395 H3394 keinos/sqlite3 sqlite3 /data/attendance.db \
+L3396 H3395 "SELECT employee_id, MIN(timestamp), MAX(timestamp), COUNT(*) FROM records WHERE employee_id IN (29,65) GROUP BY employee_id;"
+L3397 H3396 docker run --rm --read-only --network none \
+L3398 H3397 --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
+L3399 H3398 -v "$PWD/runtime/data:/data:ro" \
+L3400 H3399 zibola/marcatempo-badge-admin:20260720 \
+L3401 H3400 -db /data/attendance.db \
+L3402 H3401 -person-key [IDENTIFICATIVO_OMESSO] \
+L3403 H3402 -anviz-id [IDENTIFICATIVO_OMESSO] \
+L3404 H3403 -card-serial [IDENTIFICATIVO_OMESSO] \
+L3405 H3404 -effective-at 2026-10-01T00:00:00+02:00 \
+L3406 H3405 -reason reassigned \
+L3407 H3406 -actor operatore
+L3408 H3407 if docker compose stop marcatempo; then
+L3409 H3408 docker run --rm --read-only --network none \
+L3410 H3409 --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
+L3411 H3410 -v "$PWD/runtime/data:/data" \
+L3412 H3411 zibola/marcatempo-badge-admin:20260720 \
+L3413 H3412 -db /data/attendance.db \
+L3414 H3413 -person-key [IDENTIFICATIVO_OMESSO] \
+L3415 H3414 -anviz-id [IDENTIFICATIVO_OMESSO] \
+L3416 H3415 -card-serial [IDENTIFICATIVO_OMESSO] \
+L3417 H3416 -effective-at 2026-10-01T00:00:00+02:00 \
+L3418 H3417 -reason reassigned \
+L3419 H3418 -actor operatore \
+L3420 H3419 -apply \
+L3421 H3420 -backup "/data/backups/manual/badge-reassign-[PERSONA_OMESSA]-$(date +%Y%m%d_%H%M%S).db"
+L3422 H3421 rc=$?
+L3423 H3422 docker compose start marcatempo
+L3424 H3423 echo "Esito riassegnazione: $rc"
+L3425 H3424 fi
+L3426 H3425 halt
+L3427 H3426 cd marcatempo
+L3428 H3427 shutdown - h now
+L3429 H3428 Halt
+L3430 H3429 su
+L3431 H3430 Halt
+L3432 H3431 halt
+L3433 H3432 cd Marcatempo
+L3434 H3433 cd marcatempo
+L3435 H3434 cat /etc/alpine-release
+L3436 H3435 ssh -V
+L3437 H3436 cd marcatempo
+L3438 H3437 docker-compose stop
+L3439 H3438 docker-compose -f docker-compose.yml build --pull nginx
+L3440 H3439 docker-compose -f docker-compose.yml run --rm --no-deps nginx nginx -v
+L3441 H3440 docker-compose -f docker-compose.yml up -d --no-deps --no-build nginx
+L3442 H3441 docker exec marcatempo_proxy nginx -v
+L3443 H3442 docker-compose -f docker-compose.yml ps
+L3444 H3443 docker ps -a --filter name=marcatempo
+L3445 H3444 docker logs --tail 50 marcatempo_proxy
+L3446 H3445 docker logs --tail 80 marcatempo_app
+L3447 H3446 docker start marcatempo_app
+L3448 H3447 docker ps -a --filter name=marcatempo
+L3449 H3448 docker restart marcatempo_proxy
+L3450 H3449 docker ps -a --filter name=marcatempo
+L3451 H3450 hostname
+L3452 H3451 pwd
+L3453 H3452 df -h /root
+L3454 H3453 docker inspect --format '{{.Name}} {{range .Mounts}}{{.Source}} -> {{.Destination}}; {{end}}' marcatempo_app marcatempo_proxy
+L3455 H3454 mt_backup=$(mktemp -d /root/backup-napoli-XXXXXX)
+L3456 H3455 echo "$mt_backup"
+L3457 H3456 umask 077
+L3458 H3457 docker inspect marcatempo_app marcatempo_proxy > /root/backup-napoli-MaNFLB/configurazione-container.json
+L3459 H3458 docker inspect --format '{{.Name}} {{.State.Running}}' marcatempo_app marcatempo_proxy > /root/backup-napoli-MaNFLB/stato-iniziale.txt
+L3460 H3459 docker save -o /root/backup-napoli-MaNFLB/immagini.tar "$(docker inspect -f '{{.Image}}' marcatempo_app)" "$(docker inspect -f '{{.Image}}' marcatempo_proxy)"
+L3461 H3460 ls -lh /root/backup-napoli-MaNFLB/immagini.tar
+L3462 H3461 (
+L3463 H3462 set -e
+L3464 H3463 umask 077
+L3465 H3464 mt_state=/root/backup-napoli-MaNFLB/stato-prima-copia.txt
+L3466 H3465 docker inspect --format '{{.Name}} {{.State.Running}}' marcatempo_app marcatempo_proxy > "$mt_state"
+L3467 H3466 trap 'set +e; while read -r nome attivo; do if [ "$attivo" = true ]; then docker start "${nome#/}"; fi; done < "$mt_state"' 0
+L3468 H3467 docker stop --time 60 marcatempo_proxy marcatempo_app
+L3469 H3468 docker cp -a marcatempo_app:/app/data /root/backup-napoli-MaNFLB/dati
+L3470 H3469 docker cp -a marcatempo_proxy:/etc/nginx/certs /root/backup-napoli-MaNFLB/certificati
+L3471 H3470 docker cp -a marcatempo_proxy:/etc/nginx/nginx.conf /root/backup-napoli-MaNFLB/nginx.conf
+L3472 H3471 tar -czf /root/backup-napoli-MaNFLB/progetto.tar.gz -C /root marcatempo
+L3473 H3472 docker export -o /root/backup-napoli-MaNFLB/filesystem-app.tar marcatempo_app
+L3474 H3473 docker export -o /root/backup-napoli-MaNFLB/filesystem-proxy.tar marcatempo_proxy
+L3475 H3474 )
+L3476 H3475 docker ps -a --filter name=marcatempo
+L3477 H3476 ls -lh /root/backup-napoli-MaNFLB
+L3478 H3477 docker ps -a --filter name=marcatempo
+L3479 H3478 ls -lh /root/backup-napoli-MaNFLB/dati/attendance.db*
+L3480 H3479 tar -tzf /root/backup-napoli-MaNFLB/progetto.tar.gz >/dev/null && echo "Archivio progetto leggibile"
+L3481 H3480 APPLIANCE:~/marcatempo# tar -tzf /root/backup-napoli-MaNFLB/progetto.tar.gz >/dev/null && echo "Archivio progetto leggibile"
+L3482 H3481 Archivio progetto leggibile
+L3483 H3482 APPLIANCE:~/marcatempo#
+L3484 H3483 docker ps -a --filter name=marcatempo
+L3485 H3484 ls -lh /root/backup-napoli-MaNFLB/dati/attendance.db*
+L3486 H3485 (
+L3487 H3486 set -e
+L3488 H3487 umask 077
+L3489 H3488 cd /root
+L3490 H3489 tar -czf backup-napoli-MaNFLB.tar.gz backup-napoli-MaNFLB
+L3491 H3490 tar -tzf backup-napoli-MaNFLB.tar.gz >/dev/null
+L3492 H3491 sha256sum backup-napoli-MaNFLB.tar.gz > backup-napoli-MaNFLB.tar.gz.sha256
+L3493 H3492 ls -lh backup-napoli-MaNFLB.tar.gz*
+L3494 H3493 )
+L3495 H3494 APPLIANCE:~/marcatempo# (
+L3496 H3495 > set -e
+L3497 H3496 > umask 077
+L3498 H3497 > cd /root
+L3499 H3498 > tar -czf backup-napoli-MaNFLB.tar.gz backup-napoli-MaNFLB
+L3500 H3499 > tar -tzf backup-napoli-MaNFLB.tar.gz >/dev/null
+L3501 H3500 > sha256sum backup-napoli-MaNFLB.tar.gz > backup-napoli-MaNFLB.tar.gz.sha256
+L3502 H3501 > ls -lh backup-napoli-MaNFLB.tar.gz*
+L3503 H3502 > )
+L3504 H3503 -rw-------    1 root     root      402.1M Nov 19 12:58 backup-napoli-MaNFLB.tar.gz
+L3505 H3504 -rw-------    1 root     root          94 Nov 19 12:59 backup-napoli-MaNFLB.tar.gz.sha256
+L3506 H3505 APPLIANCE:~/marcatempo#
+L3507 H3506 cd /root && sha256sum -c backup-napoli-MaNFLB.tar.gz.sha256
+L3508 H3507 echo "$SSH_CONNECTION"
+L3509 H3508 cat /etc/alpine-release
+L3510 H3509 uname -m
+L3511 H3510 cat /etc/apk/repositories
+L3512 H3511 df -h /boot
+L3513 H3512 docker ps -a --filter name=marcatempo
+L3514 H3513 awk '$2 == "/boot" || $2 == "/boot/efi" { print $1, $2, $3 }' /etc/fstab
+L3515 H3514 ls -lh /boot
+L3516 H3515 apk info -e syslinux grub grub-bios grub-efi
+L3517 H3516 if [ -d /sys/firmware/efi ]; then echo "Avvio UEFI"; else echo "Avvio BIOS"; fi
+L3518 H3517 df -h /boot/efi
+L3519 H3518 ls -lh /boot/efi/EFI
+L3520 H3519 if command -v efibootmgr >/dev/null 2>&1; then efibootmgr -v; else echo "efibootmgr non installato"; fi
+L3521 H3520 apk update && apk add --upgrade apk-tools efibootmgr && efibootmgr -v && apk upgrade --simulate
+L3522 H3521 APPLIANCE:~# apk update && apk add --upgrade apk-tools efibootmgr && efibootmgr -v && apk upgrade --simulate
+L3523 H3522 v3.23.8-62-g00cb9201603 [http://dl-cdn.alpinelinux.org/alpine/v3.23/main]
+L3524 H3523 v3.23.8-61-g951df3fa4c2 [http://dl-cdn.alpinelinux.org/alpine/v3.23/community]
+L3525 H3524 OK: 27628 distinct packages available
+L3526 H3525 (1/8) Upgrading musl (1.2.5-r21 -> 1.2.5-r24)
+L3527 H3526 (2/8) Upgrading zlib (1.3.2-r0 -> 1.4-r0)
+L3528 H3527 (3/8) Upgrading libapk (3.0.5-r0 -> 3.0.9-r0)
+L3529 H3528 (4/8) Upgrading ca-certificates-bundle (20251003-r0 -> 20261020-r0)
+L3530 H3529 (5/8) Upgrading apk-tools (3.0.5-r0 -> 3.0.9-r0)
+L3531 H3530 (6/8) Installing efivar-libs (39-r1)
+L3532 H3531 (7/8) Installing popt (1.19-r4)
+L3533 H3532 (8/8) Installing efibootmgr (18-r2)
+L3534 H3533 Executing busybox-1.37.0-r30.trigger
+L3535 H3534 Executing ca-certificates-20251003-r0.trigger
+L3536 H3535 OK: 519.5 MiB in 93 packages
+L3537 H3536 BootCurrent: 0009
+L3538 H3537 Timeout: 2 seconds
+L3539 H3538 BootOrder: 0009,0002,0005,0003
+L3540 H3539 Boot0002  UEFI: Built-in EFI Shell      VenMedia(5023b95c-db26-429b-a648-bd47664c8012)0000424f
+L3541 H3540 dp: 04 03 14 00 5c b9 23 50 26 db 9b 42 a6 48 bd 47 66 4c 80 12 / 7f ff 04 00
+L3542 H3541 data: 00 00 42 4f
+L3543 H3542 Boot0003  Hard Drive    BBS(HD,,0x0)0000474f00004e4faf000000080000006f00530061006e004400690073006b002000530053004400200050004c005500530020003200340030004700420000000501090002000000007fff040002010c00d041030a0000000001010600001803120a000000ffff00007fff040001043e00ef47642dc93ba041ac194d51d01b4ce63900310031003100310037003800340032003100330031002000200020002000200020002000200000007fff04000000424f
+L3544 H3543 dp: 05 01 09 00 02 00 00 00 00 / 7f ff 04 00
+L3545 H3544 data: 00 00 47 4f 00 00 4e 4f af 00 00 00 08 00 00 00 6f 00 53 00 61 00 6e 00 44 00 69 00 73 00 6b 00 20 00 53 00 53 00 44 00 20 00 50 00 4c 00 55 00 53 00 20 00 32 00 34 00 30 00 47 00 42 00 00 00 05 01 09 00 02 00 00 00 00 7f ff 04 00 02 01 0c 00 d0 41 03 0a 00 00 00 00 01 01 06 00 00 18 03 12 0a 00 00 00 ff ff 00 00 7f ff 04 00 01 04 3e 00 ef 47 64 2d c9 3b a0 41 ac 19 4d 51 d0 1b 4c e6 39 00 31 00 31 00 31 00 31 00 37 00 38 00 34 00 32 00 31 00 33 00 31 00 20 00 20 00 20 00 20 00 20 00 20 00 20 00 20 00 00 00 7f ff 04 00 00 00 42 4f
+L3546 H3545 Boot0005  UEFI OS       VenHw(99e275e7-75a0-4b37-a2e6-c5385e6c00cb)
+L3547 H3546 dp: 01 04 14 00 e7 75 e2 99 a0 75 37 4b a2 e6 c5 38 5e 6c 00 cb / 7f ff 04 00
+L3548 H3547 Boot0009* UEFI OS       HD(1,GPT,87b8182e-d876-4a20-8bec-a21f05d19483,0x800,0x100000)/\EFI\BOOT\BOOTX64.EFI
+L3549 H3548 dp: 04 01 2a 00 01 00 00 00 00 08 00 00 00 00 00 00 00 00 10 00 00 00 00 00 2e 18 b8 87 76 d8 20 4a 8b ec a2 1f 05 d1 94 83 02 02 / 04 04 30 00 5c 00 45 00 46 00 49 00 5c 00 42 00 4f 00 4f 00 54 00 5c 00 42 00 4f 00 4f 00 54 00 58 00 36 00 34 00 2e 00 45 00 46 00 49 00 00 00 / 7f ff 04 00
+L3550 H3549 ( 1/37) Upgrading alpine-baselayout-data (3.7.1-r8 -> 3.7.2-r0)
+L3551 H3550 ( 2/37) Upgrading alpine-baselayout (3.7.1-r8 -> 3.7.2-r0)
+L3552 H3551 ( 3/37) Upgrading libcap2 (2.77-r0 -> 2.78-r0)
+L3553 H3552 ( 4/37) Upgrading alpine-release (3.23.3-r0 -> 3.23.8-r0)
+L3554 H3553 ( 5/37) Upgrading libcrypto3 (3.5.5-r0 -> 3.5.9-r0)
+L3555 H3554 ( 6/37) Upgrading libssl3 (3.5.5-r0 -> 3.5.9-r0)
+L3556 H3555 ( 7/37) Upgrading musl-utils (1.2.5-r21 -> 1.2.5-r24)
+L3557 H3556 ( 8/37) Upgrading alpine-base (3.23.3-r0 -> 3.23.8-r0)
+L3558 H3557 ( 9/37) Upgrading ca-certificates (20251003-r0 -> 20261020-r0)
+L3559 H3558 (10/37) Upgrading libseccomp (2.6.0-r1 -> 2.6.1-r0)
+L3560 H3559 (11/37) Upgrading runc (1.4.0-r3 -> 1.4.4-r0)
+L3561 H3560 (12/37) Upgrading containerd (2.2.0-r5 -> 2.2.0-r8)
+L3562 H3561 (13/37) Upgrading libblkid (2.41.2-r0 -> 2.41.6-r1)
+L3563 H3562 (14/37) Upgrading libmount (2.41.2-r0 -> 2.41.6-r1)
+L3564 H3563 (15/37) Upgrading pcre2 (10.47-r0 -> 10.49-r0)
+L3565 H3564 (16/37) Upgrading glib (2.86.3-r0 -> 2.86.5-r0)
+L3566 H3565 (17/37) Upgrading containerd-openrc (2.2.0-r5 -> 2.2.0-r8)
+L3567 H3566 (18/37) Upgrading docker-engine (29.1.3-r2 -> 29.5.2-r0)
+L3568 H3567 (19/37) Upgrading docker-openrc (29.1.3-r2 -> 29.5.2-r0)
+L3569 H3568 (20/37) Upgrading docker-cli (29.1.3-r2 -> 29.5.2-r0)
+L3570 H3569 (21/37) Upgrading docker-cli-buildx (0.30.1-r3 -> 0.30.1-r6)
+L3571 H3570 (22/37) Upgrading docker (29.1.3-r2 -> 29.5.2-r0)
+L3572 H3571 (23/37) Upgrading docker-cli-compose (2.40.3-r3 -> 2.40.3-r6)
+L3573 H3572 (24/37) Upgrading libuuid (2.41.2-r0 -> 2.41.6-r1)
+L3574 H3573 (25/37) Upgrading xz-libs (5.8.2-r0 -> 5.8.4-r0)
+L3575 H3574 (26/37) Upgrading gzip (1.14-r2 -> 1.14-r3)
+L3576 H3575 (27/37) Upgrading linux-lts (6.18.16-r0 -> 6.18.64-r0)
+L3577 H3576 (28/37) Upgrading openssh-keygen (10.2_p1-r0 -> 10.2_p1-r1)
+L3578 H3577 (29/37) Upgrading openssh-client-common (10.2_p1-r0 -> 10.2_p1-r1)
+L3579 H3578 (30/37) Upgrading openssh-client-default (10.2_p1-r0 -> 10.2_p1-r1)
+L3580 H3579 (31/37) Upgrading openssh-sftp-server (10.2_p1-r0 -> 10.2_p1-r1)
+L3581 H3580 (32/37) Upgrading openssh-server-common (10.2_p1-r0 -> 10.2_p1-r1)
+L3582 H3581 (33/37) Upgrading openssh-server-common-openrc (10.2_p1-r0 -> 10.2_p1-r1)
+L3583 H3582 (34/37) Upgrading openssh-server (10.2_p1-r0 -> 10.2_p1-r1)
+L3584 H3583 (35/37) Upgrading openssh (10.2_p1-r0 -> 10.2_p1-r1)
+L3585 H3584 (36/37) Upgrading openssl (3.5.5-r0 -> 3.5.9-r0)
+L3586 H3585 (37/37) Upgrading sqlite (3.51.2-r0 -> 3.53.4-r0)
+L3587 H3586 OK: 526.7 MiB in 93 packages
+L3588 H3587 APPLIANCE:~#
+L3589 H3588 apk update && apk add --upgrade apk-tools efibootmgr && efibootmgr -v && apk upgrade --simulate
+L3590 H3589 apk upgrade
+L3591 H3590 grub-script-check /boot/grub/grub.cfg && echo "Configurazione GRUB valida"
+L3592 H3591 sshd -t && echo "Configurazione SSH valida"
+L3593 H3592 rc-update show
+L3594 H3593 docker inspect --format '{{.Name}} stato={{.State.Status}} riavvio={{.HostConfig.RestartPolicy.Name}}' marcatempo_app marcatempo_proxy
+L3595 H3594 reboot
+L3596 H3595 cat /etc/alpine-release
+L3597 H3596 uname -r
+L3598 H3597 docker version --format 'Docker server: {{.Server.Version}}'
+L3599 H3598 docker ps -a --filter name=marcatempo
+L3600 H3599 df -h / /usr /boot/efi
+L3601 H3600 mt_secureboot=/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c
+L3602 H3601 if [ -r "$mt_secureboot" ]; then
+L3603 H3602 od -An -j 4 -N 1 -t u1 "$mt_secureboot"
+L3604 H3603 else
+L3605 H3604 echo "Stato Secure Boot non disponibile"
+L3606 H3605 fi
+L3607 H3606 awk '$3 == "efivarfs" { print $1, $2, $4 }' /proc/mounts
+L3608 H3607 efibootmgr
+L3609 H3608 dmesg | grep -iE 'secure.?boot' || echo "Nessuna indicazione Secure Boot nel log"
+L3610 H3609 (
+L3611 H3610 set -e
+L3612 H3611 umask 077
+L3613 H3612 mt_backup=/root/backup-napoli-MaNFLB
+L3614 H3613 cd "$mt_backup"
+L3615 H3614 if [ -e napoli-avvio-prima-3.24.tar.gz ]; then
+L3616 H3615 echo "Il backup di avvio esiste già: fermarsi qui."
+L3617 H3616 exit 1
+L3618 H3617 fi
+L3619 H3618 efibootmgr -v > napoli-efi-voci-prima-3.24.txt
+L3620 H3619 tar -czf "$mt_backup/napoli-avvio-prima-3.24.tar.gz" -C / boot etc/fstab etc/default/grub etc/grub.d etc/apk/repositories
+L3621 H3620 sha256sum napoli-avvio-prima-3.24.tar.gz > napoli-avvio-prima-3.24.tar.gz.sha256
+L3622 H3621 cp -p /etc/apk/repositories "$mt_backup/repositories-prima-3.24"
+L3623 H3622 sed -i 's|http://dl-cdn.alpinelinux.org/alpine/v3\.23/|https://dl-cdn.alpinelinux.org/alpine/v3.24/|g' /etc/apk/repositories
+L3624 H3623 apk update
+L3625 H3624 apk upgrade --available --simulate
+L3626 H3625 )
+L3627 H3626 rc-service nftables status
+L3628 H3627 nft list ruleset
+L3629 H3628 (
+L3630 H3629 set -e
+L3631 H3630 if ! awk '$2 == "/boot/efi" && $3 == "vfat" && $4 ~ /(^|,)rw(,|$)/ {ok=1} END {exit !ok}' /proc/mounts; then
+L3632 H3631 echo "La partizione EFI non risulta montata in scrittura: fermarsi qui."
+L3633 H3632 exit 1
+L3634 H3633 fi
+L3635 H3634 apk upgrade --available
+L3636 H3635 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=alpine --boot-directory=/boot --no-nvram
+L3637 H3636 cp /boot/efi/EFI/alpine/grubx64.efi /boot/efi/EFI/boot/bootx64.efi.nuovo
+L3638 H3637 cmp -s /boot/efi/EFI/alpine/grubx64.efi /boot/efi/EFI/boot/bootx64.efi.nuovo
+L3639 H3638 mv -f /boot/efi/EFI/boot/bootx64.efi.nuovo /boot/efi/EFI/boot/bootx64.efi
+L3640 H3639 grub-mkconfig -o /boot/grub/grub.cfg
+L3641 H3640 grub-script-check /boot/grub/grub.cfg
+L3642 H3641 sshd -t
+L3643 H3642 sync
+L3644 H3643 echo "Aggiornamento completato; configurazioni GRUB e SSH valide"
+L3645 H3644 )
+L3646 H3645 efibootmgr | sed -n '1,3p'
+L3647 H3646 rc-update show
+L3648 H3647 docker inspect --format '{{.Name}} stato={{.State.Status}} riavvio={{.HostConfig.RestartPolicy.Name}}' marcatempo_app marcatempo_proxy
+L3649 H3648 reboot
+L3650 H3649 cat /etc/alpine-release
+L3651 H3650 uname -r
+L3652 H3651 docker version --format 'Docker server: {{.Server.Version}}'
+L3653 H3652 docker ps -a --filter name=marcatempo
+L3654 H3653 cd /root/marcatempo && docker-compose -f docker-compose.yml config --services && sed -n '/^[[:space:]]*image:/p' docker-compose.yml
+L3655 H3654 (
+L3656 H3655 set -e
+L3657 H3656 printf '%s\n' \
+L3658 H3657 '0c0d092fd80b1ded4ce29bc3f14d343acee4f59a9fff891c8582c349255ebd6b  /root/marcatempo-security-20261119-install.tar.gz' \
+L3659 H3658 'dc1eb335dc8100381e34b397fcd6c5beb25d32bce2ee348627fe664957ecdd50  /root/marcatempo-security-20261119-sorgenti-strumenti.tar.gz' | sha256sum -c -
+L3660 H3659 tar -xOzf /root/marcatempo-security-20261119-install.tar.gz marcatempo-security-20261119-linux-amd64.tar | docker load
+L3661 H3660 tar -xOzf /root/marcatempo-security-20261119-install.tar.gz marcatempo-nginx-security-20261119-linux-amd64.tar | docker load
+L3662 H3661 )
+L3663 H3662 (
+L3664 H3663 set -e
+L3665 H3664 umask 077
+L3666 H3665 mt_rollback=$(mktemp -d /root/ripristino-napoli-XXXXXX)
+L3667 H3666 cp -p /root/marcatempo/docker-compose.yml "$mt_rollback/docker-compose.yml"
+L3668 H3667 if [ -f /root/marcatempo/.env ]; then
+L3669 H3668 cp -p /root/marcatempo/.env "$mt_rollback/.env"
+L3670 H3669 fi
+L3671 H3670 docker inspect marcatempo_app marcatempo_proxy > "$mt_rollback/container-prima.json"
+L3672 H3671 sed \
+L3673 H3672 -e 's|^\([[:space:]]*image:[[:space:]]*\).*zibola/marcatempo:latest.*$|\1marcatempo:20261119-security|' \
+L3674 H3673 -e 's|^\([[:space:]]*image:[[:space:]]*\).*zibola/marcatempo-nginx:latest.*$|\1marcatempo-nginx:20261119-security|' \
+L3675 H3674 /root/marcatempo/docker-compose.yml > "$mt_rollback/docker-compose.nuovo.yml"
+L3676 H3675 docker-compose --project-directory /root/marcatempo -f "$mt_rollback/docker-compose.nuovo.yml" config --images
+L3677 H3676 echo "$mt_rollback"
+L3678 H3677 )
+L3679 H3678 (
+L3680 H3679 set -e
+L3681 H3680 umask 077
+L3682 H3681 cd /root/marcatempo
+L3683 H3682 mt_rollback=/root/ripristino-napoli-NlFjAE
+L3684 H3683 if [ -e "$mt_rollback/dati" ]; then
+L3685 H3684 echo "La copia dati esiste già: fermarsi qui."
+L3686 H3685 exit 1
+L3687 H3686 fi
+L3688 H3687 docker inspect --format '{{.Name}} {{.State.Running}}' marcatempo_app marcatempo_proxy > "$mt_rollback/stato-prima-cambio.txt"
+L3689 H3688 trap 'set +e; while read -r nome attivo; do if [ "$attivo" = true ]; then docker start "${nome#/}"; fi; done < "$mt_rollback/stato-prima-cambio.txt"' 0
+L3690 H3689 docker stop --timeout 60 marcatempo_proxy marcatempo_app
+L3691 H3690 cp -a /root/marcatempo/runtime/data "$mt_rollback/dati"
+L3692 H3691 cp -p "$mt_rollback/docker-compose.nuovo.yml" docker-compose.yml
+L3693 H3692 docker-compose -f docker-compose.yml up -d --no-build --pull never
+L3694 H3693 )
+L3695 H3694 docker ps -a --filter name=marcatempo
+L3696 H3695 (
+L3697 H3696 set -e
+L3698 H3697 umask 077
+L3699 H3698 mt_rollback=/root/ripristino-napoli-NlFjAE
+L3700 H3699 cd /root/marcatempo
+L3701 H3700 if [ -e "$mt_rollback/sorgenti-prima-allineamento.tar.gz" ]; then
+L3702 H3701 echo "Il backup sorgenti esiste già: fermarsi qui."
+L3703 H3702 exit 1
+L3704 H3703 fi
+L3705 H3704 mt_stage=$(mktemp -d /root/allineamento-napoli-XXXXXX)
+L3706 H3705 tar -xzf /root/marcatempo-security-20261119-sorgenti-strumenti.tar.gz -C "$mt_stage"
+L3707 H3706 for mt_config in docker-compose.host.yml docker-compose.yml nginx.conf nginx.host.conf .env; do
+L3708 H3707 if [ -f "$mt_config" ]; then
+L3709 H3708 sha256sum "$mt_config"
+L3710 H3709 fi
+L3711 H3710 done > "$mt_stage/configurazione-prima.sha256"
+L3712 H3711 tar --exclude='./runtime' --exclude='./data' --exclude='./certs' --exclude='./.git' --exclude='./.gocache' --exclude='./.gomodcache' --exclude='./.gotmp' \
+L3713 H3712 -czf "$mt_rollback/sorgenti-prima-allineamento.tar.gz" -C /root/marcatempo .
+L3714 H3713 cp -R "$mt_stage/payload/." /root/marcatempo/
+L3715 H3714 chmod 750 /root/marcatempo/tools/replace_device_from_extract
+L3716 H3715 sha256sum -c "$mt_stage/payload.sha256" > "$mt_stage/verifica-copia.txt"
+L3717 H3716 sha256sum -c "$mt_stage/configurazione-prima.sha256" > "$mt_stage/verifica-configurazione.txt"
+L3718 H3717 echo "Sorgenti verificati e configurazione della sede invariata"
+L3719 H3718 ./tools/replace_device_from_extract -h
+L3720 H3719 echo "$mt_stage"
+L3721 H3720 )
+L3722 H3721 (
+L3723 H3722 set -e
+L3724 H3723 umask 077
+L3725 H3724 cd /root
+L3726 H3725 tar -czf ripristino-napoli-NlFjAE.tar.gz ripristino-napoli-NlFjAE
+L3727 H3726 sha256sum ripristino-napoli-NlFjAE.tar.gz > ripristino-napoli-NlFjAE.tar.gz.sha256
+L3728 H3727 ls -lh ripristino-napoli-NlFjAE.tar.gz*
+L3729 H3728 )
+L3730 H3729 history
+L3731 H3730 nginx
+L3732 H3731 3439 docker-compose -f docker-compose.yml run --rm --no-deps
+L3733 H3732 history >> elencoComandiNovembreNapoli.txt

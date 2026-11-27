@@ -1,0 +1,628 @@
+L0001 H0 ip a
+L0002 H1 halt
+L0003 H2 ip a
+L0004 H3 ssh localhost
+L0005 H4 cd\
+L0006 H5 cd roor
+L0007 H6 vi etc\
+L0008 H7 ls
+L0009 H8 cd \
+L0010 H9 ls
+L0011 H10 cd root
+L0012 H11 ls
+L0013 H12 cd \
+L0014 H13 ls
+L0015 H14 èwd
+L0016 H15 pwd
+L0017 H16 cd /
+L0018 H17 ls
+L0019 H18 cd etc/ssh
+L0020 H19 vi sshd_config
+L0021 H20 reboot
+L0022 H21 ip a
+L0023 H22 git fetch origin
+L0024 H23 git clone https://github.com/adrianapollio/Marcatempo.git Marcatempo
+L0025 H24 apk add git
+L0026 H25 git clone https://github.com/adrianapollio/Marcatempo.git Marcatempo
+L0027 H26 cd Marcatempo
+L0028 H27 git checkout dev
+L0029 H28 git pull --ff-only origin dev
+L0030 H29 MARCATEMPO_RUNTIME_DIR=./runtime
+L0031 H30 ANVIZ_SYNC_ENABLED=false
+L0032 H31 mkdir -p runtime/data
+L0033 H32 mkdir -p runtime/data/backups
+L0034 H33 mkdir -p runtime/certs
+L0035 H34 runtime/certs/server.crt
+L0036 H35 runtime/certs/server.key
+L0037 H36 ls -la .env
+L0038 H37 ls -lh runtime/data
+L0039 H38 ls -lh runtime/certs
+L0040 H39 scp root@appliance2:/root/Marcatempo/runtime/certs/server.crt /root/Marcatempo/runtime/certs/
+L0041 H40 scp root@appliance2:/root/Marcatempo/runtime/certs/server.key /root/Marcatempo/runtime/certs/
+L0042 H41 scp root@192.168.0.156:/root/Marcatempo/runtime/certs/server.crt /root/Marcatempo/runtime/certs/
+L0043 H42 ls -lh /root/Marcatempo/runtime/certs
+L0044 H43 scp root@192.168.0.156:/root/Marcatempo/runtime/certs/server.key /root/Marcatempo/runtime/certs/
+L0045 H44 ls -lh /root/Marcatempo/runtime/certs
+L0046 H45 pwd
+L0047 H46 ls -la /root/Marcatempo
+L0048 H47 ls -la /root/Marcatempo/runtime
+L0049 H48 ls -la /root/Marcatempo/runtime/data
+L0050 H49 ls -lh /root/Marcatempo/runtime/data
+L0051 H50 ls -lh /root/Marcatempo/runtime/certs
+L0052 H51 cd /root/Marcatempo
+L0053 H52 docker compose -f docker-compose.host.yml up -d --build
+L0054 H53 docker-compose -f docker-compose.host.yml up -d --build
+L0055 H54 docker --version
+L0056 H55 cat /etc/os-release
+L0057 H56 apk add docker docker-cli-compose
+L0058 H57 cat /etc/apk/repositories
+L0059 H58 apk update
+L0060 H59 apk add docker docker-cli-compose
+L0061 H60 echo "http://dl-cdn.alpinelinux.org/alpine/v3.23/community" >> /etc/apk/repositories
+L0062 H61 apk update
+L0063 H62 apk add docker docker-cli-compose
+L0064 H63 rc-update add docker default
+L0065 H64 rc-service docker start
+L0066 H65 docker --version
+L0067 H66 docker compose version
+L0068 H67 docker compose -f docker-compose.host.yml up -d --build
+L0069 H68 docker ps
+L0070 H69 docker logs --tail 100 marcatempo_app
+L0071 H70 docker logs --tail 50 marcatempo_proxy
+L0072 H71 cd /root/Marcatempo
+L0073 H72 grep ANVIZ_SYNC_ENABLED .env
+L0074 H73 docker exec marcatempo_app printenv ANVIZ_SYNC_ENABLED
+L0075 H74 docker exec marcatempo_app printenv ANVIZ_DEVICES
+L0076 H75 cd /root/Marcatempo
+L0077 H76 sed -i 's/^ANVIZ_SYNC_ENABLED=.*/ANVIZ_SYNC_ENABLED=false/' .env
+L0078 H77 docker compose -f docker-compose.host.yml down
+L0079 H78 docker compose -f docker-compose.host.yml up -d --build
+L0080 H79 grep ANVIZ_SYNC_ENABLED .env
+L0081 H80 docker exec marcatempo_app printenv ANVIZ_SYNC_ENABLED
+L0082 H81 docker exec marcatempo_app printenv ANVIZ_DEVICES
+L0083 H82 ANVIZ_SYNC_ENABLED=true
+L0084 H83 DOCKER-SRV04:~/Marcatempo# grep ANVIZ_SYNC_ENABLED .env
+L0085 H84 cd /root/Marcatempo
+L0086 H85 grep ANVIZ_SYNC_ENABLED .env
+L0087 H86 docker exec marcatempo_app printenv ANVIZ_SYNC_ENABLED
+L0088 H87 docker logs --tail 100 marcatempo_app
+L0089 H88 cd /root/Marcatempo
+L0090 H89 sed -i 's/^ANVIZ_SYNC_ENABLED=false/ANVIZ_SYNC_ENABLED=true/' .env
+L0091 H90 grep ANVIZ_SYNC_ENABLED .env
+L0092 H91 docker compose -f docker-compose.host.yml down
+L0093 H92 docker compose -f docker-compose.host.yml up -d --build
+L0094 H93 docker exec marcatempo_app printenv ANVIZ_SYNC_ENABLED
+L0095 H94 docker logs --tail 100 marcatempo_app
+L0096 H95 docker compose --env-file .env -f docker-compose.host.yml stop marcatempo
+L0097 H96 sed -i 's/^ANVIZ_SYNC_ENABLED=.*/ANVIZ_SYNC_ENABLED=false/' .env
+L0098 H97 grep ANVIZ_SYNC_ENABLED .env
+L0099 H98 cd Marcatempo
+L0100 H99 docker compose --env-file .env -f docker-compose.host.yml up -d --force-recreate marcatempo
+L0101 H100 docker compose --env-file .env -f docker-compose.host.yml stop marcatempo
+L0102 H101 docker ps --filter name=marcatempo_app
+L0103 H102 halt
+L0104 H103 docker ps
+L0105 H104 cd ~/Marcatempo
+L0106 H105 git fetch origin
+L0107 H106 git checkout dev
+L0108 H107 git pull --ff-only origin dev
+L0109 H108 docker compose --env-file .env -f docker-compose.host.yml up -d --build
+L0110 H109 docker logs --tail 100 marcatempo_app
+L0111 H110 docker logs --tail 50 marcatempo_proxy
+L0112 H111 cd ~/Marcatempo
+L0113 H112 grep ANVIZ_HEALTHCHECK_ENABLED .env
+L0114 H113 sed -i 's/^ANVIZ_HEALTHCHECK_ENABLED=.*/ANVIZ_HEALTHCHECK_ENABLED=false/' .env
+L0115 H114 grep ANVIZ_HEALTHCHECK_ENABLED .env
+L0116 H115 cd ~/Marcatempo
+L0117 H116 docker compose --env-file .env -f docker-compose.host.yml up -d --build --force-recreate marcatempo
+L0118 H117 docker exec marcatempo_app printenv ANVIZ_HEALTHCHECK_ENABLED
+L0119 H118 docker logs --tail 100 marcatempo_app
+L0120 H119 docker logs -f marcatempo_app
+L0121 H120 grep ANVIZ_HEALTHCHECK_ENABLED .env
+L0122 H121 ip addr
+L0123 H122 ip route
+L0124 H123 ping -c 10 192.168.0.158
+L0125 H124 nc -vz 192.168.0.158 5010
+L0126 H125 arp -an | grep 192.168.0.158
+L0127 H126 git fetch origin
+L0128 H127 git pull --ff-only origin dev
+L0129 H128 cd ~/Marcatempo
+L0130 H129 docker compose --env-file .env -f docker-compose.host.yml up -d --build --force-recreate
+L0131 H130 docker logs --tail 50 marcatempo_app
+L0132 H131 docker logs -f marcatempo_app
+L0133 H132 docker logs --tail 50 marcatempo_app
+L0134 H133 docker logs -f marcatempo_app
+L0135 H134 sed -i 's/ANVIZ_HEALTHCHECK_ENABLED=${ANVIZ_HEALTHCHECK_ENABLED:-true}/ANVIZ_HEALTHCHECK_ENABLED=${ANVIZ_HEALTHCHECK_ENABLED:-false}/' docker-compose.yml
+L0136 H135 grep ANVIZ_HEALTHCHECK_ENABLED docker-compose.yml
+L0137 H136 grep ANVIZ_HEALTHCHECK_ENABLED docker-compose.host.yml
+L0138 H137 docker logs -f marcatempo_app
+L0139 H138 docker ps --filter name=marcatempo
+L0140 H139 docker logs --tail 50 marcatempo_app
+L0141 H140 docker logs --tail 20 marcatempo_proxy
+L0142 H141 cd marcatempo
+L0143 H142 cd Marcatempo
+L0144 H143 docker pull zibola/marcatempo-audit:20260720
+L0145 H144 ocker run --rm --read-only --network none \
+L0146 H145 -v "$PWD/runtime/data:/data:ro" \
+L0147 H146 zibola/marcatempo-audit:20260720 \
+L0148 H147 -db /data/attendance.db \
+L0149 H148 -label Ferrara
+L0150 H149 docker run --rm --read-only --network none \
+L0151 H150 -v "$PWD/runtime/data:/data:ro" \
+L0152 H151 zibola/marcatempo-audit:20260720 \
+L0153 H152 -db /data/attendance.db \
+L0154 H153 -label Ferrara
+L0155 H154 docker pull zibola/marcatempo-audit:20260720-v2
+L0156 H155 docker run --rm --read-only --network none \
+L0157 H156 -v "$PWD/runtime/data:/data:ro" \
+L0158 H157 zibola/marcatempo-audit:20260720-v2 \
+L0159 H158 -db /data/attendance.db -export-csv \
+L0160 H159 > badge-inventory-ferrara.csv
+L0161 H160 ls -lh badge-inventory-ferrara.csv
+L0162 H161 ssh root@192.168.1.206 "mkdir -p /root/marcatempo/runtime/imports"
+L0163 H162 sha256sum runtime/imports/badge-history-approved.csv
+L0164 H163 docker pull zibola/marcatempo-badge-migration:20260720
+L0165 H164 docker run --rm --read-only --network none \
+L0166 H165 -v "$PWD/runtime/data:/data:ro" \
+L0167 H166 -v "$PWD/runtime/imports:/imports:ro" \
+L0168 H167 zibola/marcatempo-badge-migration:20260720 \
+L0169 H168 -db /data/attendance.db \
+L0170 H169 -file /imports/badge-history-approved.csv
+L0171 H170 cd ~/Marcatempo
+L0172 H171 TS=$(date +%Y%m%d_%H%M%S)
+L0173 H172 cd ~/Marcatempo
+L0174 H173 TS=$(date +%Y%m%d_%H%M%S)
+L0175 H174 docker stop marcatempo_app
+L0176 H175 docker run --rm --read-only --network none \
+L0177 H176 -v "$PWD/runtime/data:/data" \
+L0178 H177 -v "$PWD/runtime/imports:/imports:ro" \
+L0179 H178 zibola/marcatempo-badge-migration:20260720 \
+L0180 H179 -db /data/attendance.db \
+L0181 H180 -file /imports/badge-history-approved.csv \
+L0182 H181 -apply \
+L0183 H182 -backup "/data/backups/manual/badge-history-ferrara-$TS.db" \
+L0184 H183 -actor "migration-ferrara-$TS"
+L0185 H184 RC=$?
+L0186 H185 docker start marcatempo_app
+L0187 H186 if [ "$RC" -ne 0 ]; then
+L0188 H187 echo "MIGRAZIONE FALLITA - applicazione riavviata"
+L0189 H188 else
+L0190 H189 echo "MIGRAZIONE COMPLETATA - applicazione riavviata"
+L0191 H190 fi
+L0192 H191 docker ps --filter name=marcatempo_app
+L0193 H192 docker run --rm --read-only --network none \
+L0194 H193 -v "$PWD/runtime/data:/data:ro" \
+L0195 H194 -v "$PWD/runtime/imports:/imports:ro" \
+L0196 H195 zibola/marcatempo-badge-migration:20260720 \
+L0197 H196 -db /data/attendance.db \
+L0198 H197 -file /imports/badge-history-approved.csv
+L0199 H198 cd ~/Marcatempo
+L0200 H199 git status --short
+L0201 H200 git branch --show-current
+L0202 H201 git log -1 --oneline
+L0203 H202 docker compose config |
+L0204 H203 grep -E 'image:|BADGE_HISTORY_MODE|EMPLOYEE_ALIAS'
+L0205 H204 cd ~/Marcatempo
+L0206 H205 git status --short
+L0207 H206 git fetch origin dev
+L0208 H207 git status -sb
+L0209 H208 git --no-pager log --oneline HEAD..origin/dev
+L0210 H209 git --no-pager diff -- docker-compose.yml
+L0211 H210 TS=$(date +%Y%m%d_%H%M%S)
+L0212 H211 cp .env ".env.pre-badge-shadow-$TS"
+L0213 H212 sed -i '/^ANVIZ_HEALTHCHECK_ENABLED=/d;/^BADGE_HISTORY_MODE=/d' .env
+L0214 H213 printf '\nANVIZ_HEALTHCHECK_ENABLED=false\nBADGE_HISTORY_MODE=shadow\n' >> .env
+L0215 H214 git stash push -m "ferrara-healthcheck-pre-badge-shadow" -- docker-compose.yml
+L0216 H215 git pull --ff-only origin dev
+L0217 H216 git status -sb
+L0218 H217 docker compose config |
+L0219 H218 grep -E 'image:|BADGE_HISTORY_MODE|EMPLOYEE_ALIAS|ANVIZ_HEALTHCHECK_ENABLED'
+L0220 H219 mkdir -p runtime/imports
+L0221 H220 mv badge-inventory-ferrara.csv runtime/imports/
+L0222 H221 git status -sb
+L0223 H222 OLD_IMAGE=$(docker inspect marcatempo_app --format '{{.Image}}')
+L0224 H223 docker image tag "$OLD_IMAGE" zibola/marcatempo:pre-badge-shadow-ferrara-20260720
+L0225 H224 echo "Immagine precedente: $OLD_IMAGE"
+L0226 H225 docker compose build marcatempo
+L0227 H226 OLD_IMAGE=$(docker inspect marcatempo_app --format '{{.Image}}')
+L0228 H227 docker image tag "$OLD_IMAGE" zibola/marcatempo:pre-badge-shadow-ferrara-20260720
+L0229 H228 docker compose up -d --no-deps --force-recreate marcatempo
+L0230 H229 docker ps --filter name=marcatempo_app
+L0231 H230 docker inspect marcatempo_app \
+L0232 H231 --format 'Immagine={{.Config.Image}} stato={{.State.Status}}'
+L0233 H232 docker logs marcatempo_app 2>&1 |
+L0234 H233 grep 'BADGE_HISTORY_SHADOW'
+L0235 H234 cd ~/Marcatempo
+L0236 H235 set -e
+L0237 H236 TS=$(date +%Y%m%d_%H%M%S)
+L0238 H237 CURRENT_IMAGE=$(docker inspect marcatempo_app --format '{{.Image}}')
+L0239 H238 docker image tag "$CURRENT_IMAGE" \
+L0240 H239 "zibola/marcatempo:pre-badge-active-$TS"
+L0241 H240 cp .env ".env.pre-badge-active-$TS"
+L0242 H241 git pull --ff-only origin dev
+L0243 H242 docker compose build marcatempo
+L0244 H243 sed -i '/^BADGE_HISTORY_MODE=/d' .env
+L0245 H244 printf '\nBADGE_HISTORY_MODE=active\n' >> .env
+L0246 H245 docker compose up -d --no-deps --force-recreate marcatempo
+L0247 H246 docker ps --filter name=marcatempo_app
+L0248 H247 docker logs --since 5m marcatempo_app 2>&1 |
+L0249 H248 grep -E 'BADGE_HISTORY_ACTIVE|avvio annullato|panic|fatal'
+L0250 H249 cd ~/Marcatempo
+L0251 H250 FAIL_TS=$(date +%Y%m%d_%H%M%S)
+L0252 H251 docker logs marcatempo_app > "badge-active-failure-$FAIL_TS.log" 2>&1 || true
+L0253 H252 ENV_BACKUP=$(ls -1t .env.pre-badge-active-* | head -n 1)
+L0254 H253 ROLLBACK_IMAGE=$(docker images --format '{{.Repository}}:{{.Tag}}' |
+L0255 H254 grep '^zibola/marcatempo:pre-badge-active-' |
+L0256 H255 head -n 1)
+L0257 H256 echo "Env rollback: $ENV_BACKUP"
+L0258 H257 echo "Immagine rollback: $ROLLBACK_IMAGE"
+L0259 H258 test -n "$ENV_BACKUP"
+L0260 H259 test -n "$ROLLBACK_IMAGE"
+L0261 H260 cp "$ENV_BACKUP" .env
+L0262 H261 docker image tag "$ROLLBACK_IMAGE" zibola/marcatempo:latest
+L0263 H262 docker compose up -d --no-deps --force-recreate marcatempo
+L0264 H263 docker ps --filter name=marcatempo_app
+L0265 H264 docker logs --since 3m --tail 100 marcatempo_app
+L0266 H265 tail -n 150 "badge-active-failure-$FAIL_TS.log"
+L0267 H266 cd ~/Marcatempo
+L0268 H267 docker compose -f docker-compose.host.yml config |
+L0269 H268 grep -E 'network_mode|BADGE_HISTORY_MODE|image:'
+L0270 H269 docker compose -f docker-compose.host.yml up -d \
+L0271 H270 --no-deps --force-recreate marcatempo
+L0272 H271 docker inspect marcatempo_app \
+L0273 H272 --format 'rete={{.HostConfig.NetworkMode}} stato={{.State.Status}}'
+L0274 H273 docker logs --since 3m marcatempo_app 2>&1 |
+L0275 H274 grep -E 'BADGE_HISTORY_ACTIVE|BADGE_HISTORY_SHADOW|Server in ascolto|fatal|panic'
+L0276 H275 cd ~/Marcatempo
+L0277 H276 docker compose -f docker-compose.host.yml up -d \
+L0278 H277 --no-deps --force-recreate marcatempo
+L0279 H278 docker inspect marcatempo_app \
+L0280 H279 --format 'rete={{.HostConfig.NetworkMode}} stato={{.State.Status}}'
+L0281 H280 docker logs --since 5m marcatempo_app 2>&1 |
+L0282 H281 grep -E 'BADGE_HISTORY_ACTIVE|BADGE_HISTORY_SHADOW|Server in ascolto|fatal|panic'
+L0283 H282 wget -q -O /dev/null http://127.0.0.1:8080/ &&
+L0284 H283 echo "FERRARA RAGGIUNGIBILE"
+L0285 H284 docker inspect marcatempo_app \
+L0286 H285 --format '{{range .Config.Env}}{{println .}}{{end}}' |
+L0287 H286 grep '^BADGE_HISTORY_MODE='
+L0288 H287 docker logs --tail 100 marcatempo_app 2>&1 |
+L0289 H288 grep -E 'BADGE_HISTORY_ACTIVE|BADGE_HISTORY_SHADOW|Server in ascolto|fatal|panic'
+L0290 H289 docker inspect marcatempo_app \
+L0291 H290 --format 'stato={{.State.Status}} restart={{.RestartCount}} errore={{.State.Error}} log={{.HostConfig.LogConfig.Type}} immagine={{.Config.Image}}'
+L0292 H291 docker inspect marcatempo_app \
+L0293 H292 --format '{{range .Config.Env}}{{println .}}{{end}}' |
+L0294 H293 grep -E '^BADGE_HISTORY_MODE=|^PORT='
+L0295 H294 docker logs --tail 100 marcatempo_app 2>&1
+L0296 H295 docker top marcatempo_app
+L0297 H296 wget -S -O /dev/null http://127.0.0.1:8080/ 2>&1 |
+L0298 H297 head -n 15
+L0299 H298 cd ~/Marcatempo
+L0300 H299 git rev-parse --short HEAD
+L0301 H300 docker inspect marcatempo_app \
+L0302 H301 --format '{{range .Config.Env}}{{println .}}{{end}}' |
+L0303 H302 grep '^BADGE_HISTORY_MODE='
+L0304 H303 docker compose -f docker-compose.host.yml build marcatempo
+L0305 H304 docker image tag zibola/marcatempo:latest \
+L0306 H305 zibola/marcatempo:20260720-badge-active-ferrara
+L0307 H306 docker compose -f docker-compose.host.yml up -d \
+L0308 H307 --no-deps --force-recreate marcatempo
+L0309 H308 timeout 30 sh -c '
+L0310 H309 until docker logs marcatempo_app 2>&1 |
+L0311 H310 grep -q "Server in ascolto sulla porta 8080"
+L0312 H311 do
+L0313 H312 sleep 1
+L0314 H313 done
+L0315 H314 '
+L0316 H315 docker inspect marcatempo_app \
+L0317 H316 --format 'rete={{.HostConfig.NetworkMode}} immagine={{.Image}}'
+L0318 H317 docker logs marcatempo_app 2>&1 |
+L0319 H318 grep -E 'BADGE_HISTORY_ACTIVE|avvio annullato|Server in ascolto|panic|fatal' |
+L0320 H319 head -n 10
+L0321 H320 wget -q -O /dev/null http://127.0.0.1:8080/ &&
+L0322 H321 echo "FERRARA ACTIVE RAGGIUNGIBILE"
+L0323 H322 cd ~/Marcatempo
+L0324 H323 TS=$(date +%Y%m%d_%H%M%S)
+L0325 H324 cp .env ".env.pre-active-final-$TS"
+L0326 H325 sed -i '/^BADGE_HISTORY_MODE=/d' .env
+L0327 H326 printf '\nBADGE_HISTORY_MODE=active\n' >> .env
+L0328 H327 docker compose -f docker-compose.host.yml config |
+L0329 H328 grep -E 'BADGE_HISTORY_MODE|network_mode|image:'
+L0330 H329 docker compose -f docker-compose.host.yml up -d \
+L0331 H330 --no-deps --force-recreate marcatempo
+L0332 H331 timeout 30 sh -c '
+L0333 H332 until docker logs marcatempo_app 2>&1 |
+L0334 H333 grep -q "Server in ascolto sulla porta 8080"
+L0335 H334 do
+L0336 H335 sleep 1
+L0337 H336 done
+L0338 H337 '
+L0339 H338 docker inspect marcatempo_app \
+L0340 H339 --format '{{range .Config.Env}}{{println .}}{{end}}' |
+L0341 H340 grep '^BADGE_HISTORY_MODE='
+L0342 H341 docker logs marcatempo_app 2>&1 |
+L0343 H342 grep -E 'BADGE_HISTORY_ACTIVE|avvio annullato|Server in ascolto|panic|fatal' |
+L0344 H343 head -n 10
+L0345 H344 wget -q -O /dev/null http://127.0.0.1:8080/ &&
+L0346 H345 echo "FERRARA ACTIVE RAGGIUNGIBILE"
+L0347 H346 cd ~/marcatempo
+L0348 H347 sha256sum -c marcatempo-20260720-badge-active.tar.sha256
+L0349 H348 docker load -i marcatempo-20260720-badge-active.tar
+L0350 H349 docker image inspect zibola/marcatempo:20260720-badge-active \
+L0351 H350 --format 'immagine={{.Id}} arch={{.Architecture}}'
+L0352 H351 cd ~/Marcatempo
+L0353 H352 docker build -f Dockerfile.badge-admin \
+L0354 H353 -t zibola/marcatempo-badge-admin:20260720 .
+L0355 H354 docker run --rm --read-only --network none \
+L0356 H355 --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
+L0357 H356 -v "$PWD/runtime/data:/data:ro" \
+L0358 H357 zibola/marcatempo-badge-admin:20260720 \
+L0359 H358 -db /data/attendance.db \
+L0360 H359 -list-current > badge-current-ferrara-active.csv
+L0361 H360 wc -l badge-current-ferrara-active.csv
+L0362 H361 head -n 3 badge-current-ferrara-active.csv
+L0363 H362 cd ~/marcatempo
+L0364 H363 docker load -i marcatempo-badge-admin-20260720.tar
+L0365 H364 docker run --rm --read-only --network none \
+L0366 H365 --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
+L0367 H366 -v "$PWD/runtime/data:/data:ro" \
+L0368 H367 zibola/marcatempo-badge-admin:20260720 \
+L0369 H368 -db /data/attendance.db \
+L0370 H369 -list-current > badge-current-napoli-active.csv
+L0371 H370 wc -l badge-current-napoli-active.csv
+L0372 H371 docker run --rm --read-only --network none \
+L0373 H372 --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
+L0374 H373 -v "$PWD/runtime/data:/data:ro" \
+L0375 H374 zibola/marcatempo-badge-admin:20260720 \
+L0376 H375 -db /data/attendance.db \
+L0377 H376 -person-key [IDENTIFICATIVO_OMESSO] \
+L0378 H377 -anviz-id [IDENTIFICATIVO_OMESSO] \
+L0379 H378 -card-serial [IDENTIFICATIVO_OMESSO] \
+L0380 H379 -effective-at 2026-05-29T07:23:22Z \
+L0381 H380 -reason correction \
+L0382 H381 -actor verifica-produzione
+L0383 H382 date
+L0384 H383 time
+L0385 H384 date
+L0386 H385 cd Marcatempo
+L0387 H386 docker compose up -d --force-recreate marcatempo
+L0388 H387 grep '^EMPLOYEE_ALIAS_MAPPINGS=' .env
+L0389 H388 nano .env
+L0390 H389 cp .env ".env.bak.badge-$(date +%Y%m%d-%H%M%S)"
+L0391 H390 if ! grep '^EMPLOYEE_ALIAS_MAPPINGS=' .env | grep -q '[MAPPATURE_PERSONALE_OMESSE]'; then
+L0392 H391 if grep -q '^EMPLOYEE_ALIAS_MAPPINGS=' .env; then
+L0393 H392 sed -i '/^EMPLOYEE_ALIAS_MAPPINGS=/s/$/,[MAPPATURE_PERSONALE_OMESSE]/' .env
+L0394 H393 else
+L0395 H394 printf '%s\n' 'EMPLOYEE_ALIAS_MAPPINGS=[MAPPATURE_PERSONALE_OMESSE]' >> .env
+L0396 H395 fi
+L0397 H396 fi
+L0398 H397 grep '^EMPLOYEE_ALIAS_MAPPINGS=' .env
+L0399 H398 docker compose up -d --force-recreate marcatempo
+L0400 H399 docker compose exec -T marcatempo printenv EMPLOYEE_ALIAS_MAPPINGS
+L0401 H400 cd Marcatempo
+L0402 H401 docker compose exec -T marcatempo printenv BADGE_HISTORY_MODE
+L0403 H402 docker run --rm --read-only --network none \
+L0404 H403 --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
+L0405 H404 -v "$PWD/runtime/data:/data:ro" \
+L0406 H405 zibola/marcatempo-badge-admin:20260720 \
+L0407 H406 -db /data/attendance.db -list-current |
+L0408 H407 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L0409 H408 docker run --rm --network none \
+L0410 H409 -v "$PWD/runtime/data:/data:ro" \
+L0411 H410 keinos/sqlite3 sqlite3 /data/attendance.db \
+L0412 H411 "SELECT employee_id, COUNT(*), MIN(timestamp), MAX(timestamp) FROM records WHERE employee_id IN (29,65) GROUP BY employee_id;"
+L0413 H412 docker run --rm --read-only --network none \
+L0414 H413 --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
+L0415 H414 -v "$PWD/runtime/data:/data:ro" \
+L0416 H415 zibola/marcatempo-badge-admin:20260720 \
+L0417 H416 -db /data/attendance.db \
+L0418 H417 -person-key [IDENTIFICATIVO_OMESSO] \
+L0419 H418 -anviz-id [IDENTIFICATIVO_OMESSO] \
+L0420 H419 -card-serial [IDENTIFICATIVO_OMESSO] \
+L0421 H420 -effective-at 2026-10-01T00:00:00+02:00 \
+L0422 H421 -reason reassigned \
+L0423 H422 -actor operatore
+L0424 H423 if docker compose stop marcatempo; then
+L0425 H424 docker run --rm --read-only --network none \
+L0426 H425 --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
+L0427 H426 -v "$PWD/runtime/data:/data" \
+L0428 H427 zibola/marcatempo-badge-admin:20260720 \
+L0429 H428 -db /data/attendance.db \
+L0430 H429 -person-key [IDENTIFICATIVO_OMESSO] \
+L0431 H430 -anviz-id [IDENTIFICATIVO_OMESSO] \
+L0432 H431 -card-serial [IDENTIFICATIVO_OMESSO] \
+L0433 H432 -effective-at 2026-10-01T00:00:00+02:00 \
+L0434 H433 -reason reassigned \
+L0435 H434 -actor operatore \
+L0436 H435 -apply \
+L0437 H436 -backup "/data/backups/manual/badge-reassign-[PERSONA_OMESSA]-$(date +%Y%m%d_%H%M%S).db"
+L0438 H437 rc=$?
+L0439 H438 docker compose start marcatempo
+L0440 H439 echo "Esito riassegnazione: $rc"
+L0441 H440 fi
+L0442 H441 docker compose -f docker-compose.host.yml up -d --no-build --force-recreate marcatempo
+L0443 H442 docker compose -f docker-compose.host.yml ps
+L0444 H443 docker run --rm --read-only --network none \
+L0445 H444 --tmpfs /tmp:rw,size=128m -e TMPDIR=/tmp \
+L0446 H445 -v "$PWD/runtime/data:/data:ro" \
+L0447 H446 zibola/marcatempo-badge-admin:20260720 \
+L0448 H447 -db /data/attendance.db -list-current |
+L0449 H448 [CONTENUTO SU PERSONALE O BADGE OMESSO]
+L0450 H449 cd Marcatempo
+L0451 H450 docker compose -f docker-compose.host.yml stop
+L0452 H451 docker compose -f docker-compose.host.yml build --pull nginx
+L0453 H452 docker compose -f docker-compose.host.yml run --rm --no-deps nginx nginx -v
+L0454 H453 docker compose -f docker-compose.host.yml up -d --no-deps --no-build --pull never nginx
+L0455 H454 docker exec marcatempo_proxy nginx -v
+L0456 H455 docker-compose -f docker-compose.host.yml build --pull nginx
+L0457 H456 docker-compose -f docker-compose.host.yml run --rm --no-deps nginx nginx -v
+L0458 H457 docker start marcatempo_app
+L0459 H458 docker ps -a --filter name=marcatempo
+L0460 H459 docker logs --tail 60 marcatempo_app
+L0461 H460 docker-compose -f docker-compose.host.yml up -d --no-deps --no-build nginx
+L0462 H461 docker ps -a --filter name=marcatempo
+L0463 H462 docker exec marcatempo_proxy nginx -v
+L0464 H463 hostname
+L0465 H464 pwd
+L0466 H465 DOCKER-SRV04:~/Marcatempo# hostname
+L0467 H466 DOCKER-SRV04
+L0468 H467 DOCKER-SRV04:~/Marcatempo# pwd
+L0469 H468 /root/Marcatempo
+L0470 H469 hostname
+L0471 H470 pwd
+L0472 H471 df -h /root
+L0473 H472 docker inspect --format '{{.Name}} {{range .Mounts}}{{.Source}} -> {{.Destination}}; {{end}}' marcatempo_app marcatempo_proxy
+L0474 H473 DOCKER-SRV04:~/Marcatempo# df -h /root
+L0475 H474 Filesystem                Size      Used Available Use% Mounted on
+L0476 H475 /dev/sda3                54.2G     12.1G     39.3G  23% /
+L0477 H476 DOCKER-SRV04:~/Marcatempo# docker inspect --format '{{.Name}} {{range .Mounts}}{{.Source}} -> {{.Destination}}; {{end}}' marcatempo_app marcatempo_proxy
+L0478 H477 /marcatempo_app /root/Marcatempo/runtime/data -> /app/data;
+L0479 H478 /marcatempo_proxy /root/Marcatempo/runtime/certs -> /etc/nginx/certs; /root/Marcatempo/nginx.host.conf -> /etc/nginx/nginx.conf;
+L0480 H479 DOCKER-SRV04:~/Marcatempo#
+L0481 H480 mktemp -d /root/backup-ferrara-XXXXXX
+L0482 H481 umask 077 && docker inspect marcatempo_app marcatempo_proxy > /root/backup-ferrara-MkpHKI/configurazione-container.json && ls -lh /root/backup-ferrara-MkpHKI/configurazione-container.json
+L0483 H482 docker save -o /root/backup-ferrara-MkpHKI/immagini.tar "$(docker inspect -f '{{.Image}}' marcatempo_app)" "$(docker inspect -f '{{.Image}}' marcatempo_proxy)" && ls -lh /root/backup-ferrara-MkpHKI/immagini.tar
+L0484 H483 (
+L0485 H484 set -e
+L0486 H485 umask 077
+L0487 H486 mt_backup=/root/backup-ferrara-MkpHKI
+L0488 H487 docker inspect --format '{{.Name}} {{.State.Running}}' marcatempo_app marcatempo_proxy > "$mt_backup/stato-prima-copia.txt"
+L0489 H488 trap 'set +e; while read -r nome attivo; do if [ "$attivo" = true ]; then docker start "${nome#/}"; fi; done < "$mt_backup/stato-prima-copia.txt"' 0
+L0490 H489 docker stop --time 60 marcatempo_proxy marcatempo_app
+L0491 H490 docker cp -a marcatempo_app:/app/data "$mt_backup/dati"
+L0492 H491 docker cp -a marcatempo_proxy:/etc/nginx/certs "$mt_backup/certificati"
+L0493 H492 docker cp -a marcatempo_proxy:/etc/nginx/nginx.conf "$mt_backup/nginx.conf"
+L0494 H493 tar -czf "$mt_backup/progetto.tar.gz" -C /root Marcatempo
+L0495 H494 docker export -o "$mt_backup/filesystem-app.tar" marcatempo_app
+L0496 H495 docker export -o "$mt_backup/filesystem-proxy.tar" marcatempo_proxy
+L0497 H496 )
+L0498 H497 docker ps -a --filter name=marcatempo
+L0499 H498 ls -lh /root/backup-ferrara-MkpHKI
+L0500 H499 docker ps -a --filter name=marcatempo
+L0501 H500 ls -lh /root/backup-ferrara-MkpHKI/dati/attendance.db*
+L0502 H501 tar -tzf /root/backup-ferrara-MkpHKI/progetto.tar.gz >/dev/null && echo "Archivio progetto leggibile"
+L0503 H502 (
+L0504 H503 set -e
+L0505 H504 umask 077
+L0506 H505 cd /root
+L0507 H506 tar -czf backup-ferrara-MkpHKI.tar.gz backup-ferrara-MkpHKI
+L0508 H507 tar -tzf backup-ferrara-MkpHKI.tar.gz >/dev/null
+L0509 H508 sha256sum backup-ferrara-MkpHKI.tar.gz > backup-ferrara-MkpHKI.tar.gz.sha256
+L0510 H509 ls -lh backup-ferrara-MkpHKI.tar.gz*
+L0511 H510 )
+L0512 H511 echo "$SSH_CONNECTION"
+L0513 H512 DOCKER-SRV04:~/Marcatempo# echo "$SSH_CONNECTION"
+L0514 H513 10.0.100.133 49764 192.168.0.90 22
+L0515 H514 cat /etc/alpine-release
+L0516 H515 uname -m
+L0517 H516 cat /sys/class/dmi/id/product_name
+L0518 H517 cat /sys/class/dmi/id/sys_vendor
+L0519 H518 if grep -qw hypervisor /proc/cpuinfo; then echo "Hypervisor rilevato"; else echo "Flag hypervisor assente"; fi
+L0520 H519 cat /etc/apk/repositories
+L0521 H520 apk update && apk upgrade --simulate
+L0522 H521 apk add --upgrade apk-tools && apk upgrade --simulate
+L0523 H522 df -h /boot
+L0524 H523 apk upgrade
+L0525 H524 sshd -t && echo "Configurazione SSH valida"
+L0526 H525 rc-update show
+L0527 H526 docker inspect --format '{{.Name}} stato={{.State.Status}} riavvio={{.HostConfig.RestartPolicy.Name}}' marcatempo_app marcatempo_proxy
+L0528 H527 reboot
+L0529 H528 cat /etc/alpine-release
+L0530 H529 uname -r
+L0531 H530 docker ps -a --filter name=marcatempo
+L0532 H531 df -h / /usr /boot
+L0533 H532 apk info -e syslinux grub grub-bios grub-efi
+L0534 H533 if [ -d /sys/firmware/efi ]; then echo "Avvio UEFI"; else echo "Avvio BIOS"; fi
+L0535 H534 (
+L0536 H535 set -e
+L0537 H536 cp -p /etc/apk/repositories /root/backup-ferrara-MkpHKI/repositories-prima-3.24
+L0538 H537 sed -i 's|http://dl-cdn.alpinelinux.org/alpine/v3\.23/|https://dl-cdn.alpinelinux.org/alpine/v3.24/|g' /etc/apk/repositories
+L0539 H538 apk update
+L0540 H539 apk upgrade --available --simulate
+L0541 H540 )
+L0542 H541 rc-service nftables status
+L0543 H542 nft list ruleset
+L0544 H543 apk upgrade --available
+L0545 H544 sshd -t && echo "Configurazione SSH valida"
+L0546 H545 rc-update show
+L0547 H546 docker inspect --format '{{.Name}} stato={{.State.Status}} riavvio={{.HostConfig.RestartPolicy.Name}}' marcatempo_app marcatempo_proxy
+L0548 H547 reboot
+L0549 H548 cat /etc/alpine-release
+L0550 H549 uname -r
+L0551 H550 docker version --format 'Docker server: {{.Server.Version}}'
+L0552 H551 docker ps -a --filter name=marcatempo
+L0553 H552 cd /root/Marcatempo && docker-compose -f docker-compose.host.yml config --services
+L0554 H553 sha256sum /root/marcatempo-security-20261119-install.tar.gz
+L0555 H554 tar -xOzf /root/marcatempo-security-20261119-install.tar.gz marcatempo-security-20261119-linux-amd64.tar | docker load
+L0556 H555 tar -xOzf /root/marcatempo-security-20261119-install.tar.gz marcatempo-nginx-security-20261119-linux-amd64.tar | docker load
+L0557 H556 sed -n '/^[[:space:]]*image:/p' docker-compose.host.yml
+L0558 H557 (
+L0559 H558 set -e
+L0560 H559 umask 077
+L0561 H560 mt_rollback=$(mktemp -d /root/ripristino-ferrara-XXXXXX)
+L0562 H561 cp -p /root/Marcatempo/docker-compose.host.yml "$mt_rollback/docker-compose.host.yml"
+L0563 H562 if [ -f /root/Marcatempo/.env ]; then
+L0564 H563 cp -p /root/Marcatempo/.env "$mt_rollback/.env"
+L0565 H564 fi
+L0566 H565 docker inspect marcatempo_app marcatempo_proxy > "$mt_rollback/container-prima.json"
+L0567 H566 sed \
+L0568 H567 -e 's|^\([[:space:]]*image:[[:space:]]*\).*zibola/marcatempo:latest.*$|\1marcatempo:20261119-security|' \
+L0569 H568 -e 's|^\([[:space:]]*image:[[:space:]]*\).*zibola/marcatempo-nginx:latest.*$|\1marcatempo-nginx:20261119-security|' \
+L0570 H569 /root/Marcatempo/docker-compose.host.yml > "$mt_rollback/docker-compose.host.nuovo.yml"
+L0571 H570 docker-compose --project-directory /root/Marcatempo -f "$mt_rollback/docker-compose.host.nuovo.yml" config --images
+L0572 H571 echo "$mt_rollback"
+L0573 H572 )
+L0574 H573 (
+L0575 H574 set -e
+L0576 H575 umask 077
+L0577 H576 cd /root/Marcatempo
+L0578 H577 mt_rollback=/root/ripristino-ferrara-dinLJH
+L0579 H578 if [ -e "$mt_rollback/dati" ]; then
+L0580 H579 echo "La copia dati esiste già: fermarsi qui."
+L0581 H580 exit 1
+L0582 H581 fi
+L0583 H582 docker inspect --format '{{.Name}} {{.State.Running}}' marcatempo_app marcatempo_proxy > "$mt_rollback/stato-prima-cambio.txt"
+L0584 H583 trap 'set +e; while read -r nome attivo; do if [ "$attivo" = true ]; then docker start "${nome#/}"; fi; done < "$mt_rollback/stato-prima-cambio.txt"' 0
+L0585 H584 docker stop --timeout 60 marcatempo_proxy marcatempo_app
+L0586 H585 cp -a /root/Marcatempo/runtime/data "$mt_rollback/dati"
+L0587 H586 cp -p "$mt_rollback/docker-compose.host.nuovo.yml" docker-compose.host.yml
+L0588 H587 docker-compose -f docker-compose.host.yml up -d --no-build --pull never
+L0589 H588 )
+L0590 H589 docker ps -a --filter name=marcatempo
+L0591 H590 echo 'dc1eb335dc8100381e34b397fcd6c5beb25d32bce2ee348627fe664957ecdd50  /root/marcatempo-security-20261119-sorgenti-strumenti.tar.gz' | sha256sum -c - && mktemp -d /root/allineamento-ferrara-XXXXXX
+L0592 H591 (
+L0593 H592 set -e
+L0594 H593 umask 077
+L0595 H594 mt_stage=/root/allineamento-ferrara-aHIoJh
+L0596 H595 mt_rollback=/root/ripristino-ferrara-dinLJH
+L0597 H596 cd /root/Marcatempo
+L0598 H597 if [ -e "$mt_rollback/sorgenti-prima-allineamento.tar.gz" ]; then
+L0599 H598 echo "Il backup sorgenti esiste già: fermarsi qui."
+L0600 H599 exit 1
+L0601 H600 fi
+L0602 H601 tar -xzf /root/marcatempo-security-20261119-sorgenti-strumenti.tar.gz -C "$mt_stage"
+L0603 H602 for mt_config in docker-compose.host.yml docker-compose.yml nginx.conf nginx.host.conf .env; do
+L0604 H603 if [ -f "$mt_config" ]; then
+L0605 H604 sha256sum "$mt_config"
+L0606 H605 fi
+L0607 H606 done > "$mt_stage/configurazione-prima.sha256"
+L0608 H607 tar --exclude='./runtime' --exclude='./data' --exclude='./certs' --exclude='./.git' --exclude='./.gocache' --exclude='./.gomodcache' --exclude='./.gotmp' \
+L0609 H608 -czf "$mt_rollback/sorgenti-prima-allineamento.tar.gz" -C /root/Marcatempo .
+L0610 H609 cp -R "$mt_stage/payload/." /root/Marcatempo/
+L0611 H610 chmod 750 /root/Marcatempo/tools/replace_device_from_extract
+L0612 H611 sha256sum -c "$mt_stage/payload.sha256" > "$mt_stage/verifica-copia.txt"
+L0613 H612 sha256sum -c "$mt_stage/configurazione-prima.sha256" > "$mt_stage/verifica-configurazione.txt"
+L0614 H613 echo "Sorgenti verificati e configurazione della sede invariata"
+L0615 H614 ./tools/replace_device_from_extract -h
+L0616 H615 )
+L0617 H616 (
+L0618 H617 set -e
+L0619 H618 umask 077
+L0620 H619 cd /root
+L0621 H620 tar -czf ripristino-ferrara-dinLJH.tar.gz ripristino-ferrara-dinLJH
+L0622 H621 sha256sum ripristino-ferrara-dinLJH.tar.gz > ripristino-ferrara-dinLJH.tar.gz.sha256
+L0623 H622 ls -lh ripristino-ferrara-dinLJH.tar.gz*
+L0624 H623 )
+L0625 H624 history>>
+L0626 H625 history >>
+L0627 H626 history >> elenco comandi 20/11.txt
+L0628 H627 history >> elencocomandi20-11.txt

@@ -1,0 +1,20 @@
+[
+  {
+    "site": "Napoli",
+    "file": "elencoComandiNovembreNapoli.txt",
+    "bytes": 231580,
+    "lines": 3733,
+    "sha256": "7d5108a88de6d442d5e8a675e9f8076764e648b753caf5de93409307303d9add",
+    "numbered": 3733,
+    "redacted_lines_count": 803
+  },
+  {
+    "site": "Ferrara",
+    "file": "elencoComandiNovembreFerrara.txt",
+    "bytes": 28216,
+    "lines": 628,
+    "sha256": "046f7a88d521753235ed088d5611ebf5ba7a6d5b6e769a42255fc945a8575b33",
+    "numbered": 628,
+    "redacted_lines_count": 15
+  }
+]

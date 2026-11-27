@@ -1,5 +1,3 @@
-// oidc-check reads public discovery metadata with normal TLS verification.
-// It neither authenticates users nor creates or modifies provider resources.
 package main
 
 import (

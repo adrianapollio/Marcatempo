@@ -148,7 +148,6 @@ func (p *testOIDCProvider) serveHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		w.WriteHeader(p.canonicalStatus)
-		// ERP admin capabilities must never elevate Marcatempo privileges.
 		json.NewEncoder(w).Encode(map[string]any{"success": true, "data": map[string]any{
 			"appUserUuid": p.principal.AppUserUUID, "externalSubject": p.principal.ExternalSubject,
 			"canonicalStatus": p.principal.CanonicalStatus, "principalType": p.principal.PrincipalType,

@@ -22,7 +22,6 @@ func main() {
 	tsStr := os.Args[2]
 	action := os.Args[3]
 
-	// Mappa delle azioni in codici di stato Anviz (coerente con anviz_sync.go)
 	statusMap := map[string]int{
 		"In":      0,
 		"Out":     1,
@@ -39,7 +38,6 @@ func main() {
 		log.Fatalf("Azione non valida: %s. Azioni supportate: In, Out, I_pausa, F_pausa, U_trasf, R_trasf, I_break, F_break", action)
 	}
 
-	// Parsing del timestamp
 	ts, err := time.ParseInLocation("2006-01-02 15:04:05", tsStr, time.Local)
 	if err != nil {
 		log.Fatalf("Formato timestamp non valido: %v. Usa \"YYYY-MM-DD HH:MM:SS\"", err)
@@ -47,8 +45,6 @@ func main() {
 
 	dbPath := os.Getenv("DB_PATH")
 	if dbPath == "" {
-		// Prova diverse posizioni comuni per Marcatempo
-		// Priorità a data/ per allineamento con docker-compose
 		paths := []string{"data/attendance.db", "attendance.db", "../attendance.db"}
 		for _, p := range paths {
 			if _, err := os.Stat(p); err == nil {
@@ -58,7 +54,7 @@ func main() {
 		}
 	}
 	if dbPath == "" {
-		dbPath = "attendance.db" // Fallback
+		dbPath = "attendance.db"
 	}
 
 	db, err := sql.Open("sqlite", dbPath)
@@ -67,14 +63,12 @@ func main() {
 	}
 	defer db.Close()
 
-	// Recupera il nome dell'impiegato
 	var empName string
 	err = db.QueryRow("SELECT name FROM employees WHERE id = ?", empID).Scan(&empName)
 	if err != nil {
 		log.Fatalf("Errore nel recupero del dipendente ID %s: %v", empID, err)
 	}
 
-	// Inserimento del record con source = 'device'
 	query := `INSERT OR IGNORE INTO records (employee_id, employee_name, timestamp, action, status_code, source) VALUES (?, ?, ?, ?, ?, 'device')`
 	_, err = db.Exec(query, empID, empName, ts.Format(time.RFC3339), action, statusCode)
 	if err != nil {

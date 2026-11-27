@@ -1,22 +1,15 @@
-# Usa l'immagine ufficiale Go basata su Alpine Linux
-FROM golang:1.26-alpine AS builder
+FROM golang:1.26.11-alpine3.24@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab AS builder
 
-# Imposta la directory di lavoro
 WORKDIR /app
 
-# Copia i file delle dipendenze
 COPY go.mod go.sum ./
 
-# Scarica le dipendenze
 RUN go mod download
 
-# Copia il resto dell'applicazione
 COPY . .
 
-# Compila l'applicazione disabilitando CGO (visto che usi modernc.org/sqlite che non lo richiede)
 RUN CGO_ENABLED=0 GOOS=linux go build -o marcatempo .
 
-# Compila anche il tool per impostare l'admin
 RUN CGO_ENABLED=0 GOOS=linux go build -o make_admin scripts/make_admin.go
 RUN CGO_ENABLED=0 GOOS=linux go build -o make_system_admin scripts/make_system_admin.go
 RUN CGO_ENABLED=0 GOOS=linux go build -o identity_links ./cmd/identity-links
@@ -24,21 +17,29 @@ RUN CGO_ENABLED=0 GOOS=linux go build -o oidc_check ./cmd/oidc-check
 RUN CGO_ENABLED=0 GOOS=linux go build -o integration_schema ./cmd/integration-schema
 RUN CGO_ENABLED=0 GOOS=linux go build -o people_schema ./cmd/people-schema
 
-# Compila lo script per inserire marcature device-like
 RUN CGO_ENABLED=0 GOOS=linux go build -o insert_device_record scripts/insert_device_record.go
 RUN CGO_ENABLED=0 GOOS=linux go build -o import_anviz_extract scripts/import_anviz_extract.go
 RUN CGO_ENABLED=0 GOOS=linux go build -o fix_anviz_extract_dst scripts/fix_anviz_extract_dst.go
 
-# Crea l'immagine finale basata su Debian slim (molto più compatibile con modernc.org/sqlite)
-FROM debian:bookworm-slim
+FROM builder AS checks
+RUN go test -skip '^TestResolverValidationCopy' . ./internal/... ./cmd/...
+RUN go test ./scripts/migrate_badge_history.go ./scripts/migrate_badge_history_test.go \
+    && go test ./scripts/reassign_badge.go ./scripts/reassign_badge_test.go
+RUN cd scripts && go mod download \
+    && go test replace_device_from_extract.go replace_device_from_extract_test.go \
+    && go build -o /tmp/replace_device_from_extract replace_device_from_extract.go
 
-# Aggiorna i pacchetti e installa tzdata (necessario per i fusi orari) e ca-certificates
-RUN apt-get update && apt-get install -y tzdata ca-certificates && rm -rf /var/lib/apt/lists/*
+FROM checks AS security-audit
+RUN go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+
+RUN apk upgrade --no-cache \
+    && apk add --no-cache tzdata ca-certificates
 ENV TZ=Europe/Rome
 
 WORKDIR /app
 
-# Copia gli eseguibili compilati dallo stage precedente
 COPY --from=builder /app/marcatempo .
 COPY --from=builder /app/make_admin .
 COPY --from=builder /app/make_system_admin .
@@ -50,12 +51,9 @@ COPY --from=builder /app/insert_device_record .
 COPY --from=builder /app/import_anviz_extract .
 COPY --from=builder /app/fix_anviz_extract_dst .
 
-# Copia i file statici necessari per il frontend
 COPY admin.html admin.css index.html index.css system_admin.html system_admin.css ./
 COPY people_admin.html people_admin.css people_admin.js ./
 
-# Esponi la porta 8080
 EXPOSE 8080
 
-# Comando per avviare l'applicazione
 CMD ["./marcatempo"]

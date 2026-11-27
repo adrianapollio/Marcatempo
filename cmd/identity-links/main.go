@@ -1,4 +1,3 @@
-// identity-links is an explicit migration/delivery tool for ERP decisions.
 package main
 
 import (

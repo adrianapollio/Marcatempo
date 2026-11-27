@@ -39,7 +39,6 @@ services:
       - ADMIN_SYNTHETIC_ABSENCE_LOOKBACK_DAYS=${ADMIN_SYNTHETIC_ABSENCE_LOOKBACK_DAYS:-60}
       - EMPLOYEE_ALIAS_MAPPINGS=${EMPLOYEE_ALIAS_MAPPINGS:-}
       - EMPLOYEE_ALIAS_REPLACE=${EMPLOYEE_ALIAS_REPLACE:-false}
-      # off: alias legacy; shadow: sola verifica; active: risoluzione temporale per persona
       - BADGE_HISTORY_MODE=${BADGE_HISTORY_MODE:-off}
       - PEOPLE_ONBOARDING_ENABLED=${PEOPLE_ONBOARDING_ENABLED:-false}
       - DEFAULT_SYSTEM_ADMIN_PASSWORD=${DEFAULT_SYSTEM_ADMIN_PASSWORD:-}
@@ -48,7 +47,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.nginx
-    image: zibola/marcatempo-nginx:latest
+    image: ${MARCATEMPO_NGINX_IMAGE:-zibola/marcatempo-nginx:latest}
     container_name: marcatempo_proxy
     network_mode: host
     volumes:

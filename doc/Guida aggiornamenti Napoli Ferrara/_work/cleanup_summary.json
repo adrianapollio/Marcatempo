@@ -1,0 +1,55 @@
+{
+  "Napoli": {
+    "original_lines": 3733,
+    "categories": {
+      "VERIFICA": 335,
+      "CONTESTO": 203,
+      "CONFIGURAZIONE": 79,
+      "DATI_BADGE": 343,
+      "SISTEMA": 46,
+      "FRAMMENTO": 255,
+      "ERRORE": 24,
+      "UPDATE": 718,
+      "RISCHIO": 62,
+      "RUMORE": 34,
+      "CONTAMINAZIONE": 15,
+      "OUTPUT": 881,
+      "BACKUP": 80,
+      "CODICE_DATI": 556,
+      "SFTP_CRON": 102
+    },
+    "decisions": {
+      "CONSERVATO": 420,
+      "ESCLUSO": 2277,
+      "ACCORPATO": 1013,
+      "CONTINUAZIONE": 23
+    },
+    "retained_units": 420,
+    "redacted_lines": 859
+  },
+  "Ferrara": {
+    "original_lines": 628,
+    "categories": {
+      "VERIFICA": 114,
+      "RUMORE": 9,
+      "CONTESTO": 60,
+      "ERRORE": 6,
+      "FRAMMENTO": 97,
+      "CONFIGURAZIONE": 35,
+      "SISTEMA": 28,
+      "UPDATE": 49,
+      "BACKUP": 56,
+      "DATI_BADGE": 141,
+      "CONTAMINAZIONE": 26,
+      "OUTPUT": 7
+    },
+    "decisions": {
+      "CONSERVATO": 200,
+      "ESCLUSO": 290,
+      "ACCORPATO": 122,
+      "CONTINUAZIONE": 16
+    },
+    "retained_units": 200,
+    "redacted_lines": 23
+  }
+}

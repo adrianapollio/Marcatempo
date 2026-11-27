@@ -1,5 +1,3 @@
-# Opt-in overlay: add to the existing normal OR host-network Compose stack.
-# The default stack does not enable OIDC or require these files.
 services:
   marcatempo:
     environment:

@@ -1,5 +1,3 @@
-// Package identitylink stores a local projection of confirmed ERP identity
-// decisions. It never creates people, assigns badges, or rewrites attendance.
 package identitylink
 
 import (
@@ -46,8 +44,6 @@ type Link struct {
 	Version     int64
 }
 
-// Migrate is called only by the dedicated operator command, never at startup.
-// Existing tables and identifiers are left untouched.
 func Migrate(ctx context.Context, db *sql.DB, scope Scope) error {
 	if scope.Environment == "" || scope.SourceID == "" || scope.Issuer == "" {
 		return errors.New("environment, sourceId and issuer are required")
@@ -176,8 +172,6 @@ func validateDecision(d Decision) error {
 	return nil
 }
 
-// Apply accepts only explicit decisions from the identity owner. Receipt and
-// projection update commit together. Duplicate deliveries are idempotent.
 func Apply(ctx context.Context, db *sql.DB, scope Scope, manifest Manifest) (int, error) {
 	if manifest.Scope != scope || len(manifest.Decisions) > 1000 {
 		return 0, errors.New("manifest scope or size does not match this instance")

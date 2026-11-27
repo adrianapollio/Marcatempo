@@ -101,7 +101,7 @@ func main() {
 	flag.Parse()
 
 	if strings.TrimSpace(filePath) == "" || deviceID <= 0 {
-		fmt.Println(`Uso: go run fix_anviz_extract_dst.go -file "data\excels\estratto245.xlsx" -device-id 1 -min-time 10:30`)
+		fmt.Println(`Uso: go run ./scripts/fix_anviz_extract_dst.go -file runtime/imports/estratto.xlsx -device-id 1 -db runtime/data/attendance.db -dry-run`)
 		os.Exit(2)
 	}
 

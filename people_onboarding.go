@@ -196,8 +196,6 @@ func handlePeopleOnboarding(w http.ResponseWriter, r *http.Request) {
 	peopleJSON(w, result)
 }
 
-// Local sessions are bound to their person when this feature is enabled. An
-// old badge or an existing session cannot silently follow a change of owner.
 func localPeopleBinding(employeeID int) (string, bool) {
 	if peopleOnboarding == nil {
 		return "", true

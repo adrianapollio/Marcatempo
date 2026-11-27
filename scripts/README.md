@@ -1,9 +1,9 @@
 # Strumenti operativi
 
-Aggiornato al **12 novembre 2026**. Ogni file Go operativo è un comando autonomo:
-non eseguire `go run .` o `go test ./...` dentro questa cartella, che contiene
-più `main` e helper omonimi. Il modulo separato conserva le dipendenze degli
-strumenti, incluso Excelize per il riallineamento da Excel.
+Ogni file Go operativo è un comando autonomo. Eseguire `go run` e `go test`
+indicando i file del singolo comando, perché la cartella contiene più `main`
+e helper omonimi. Il modulo separato conserva le dipendenze degli strumenti,
+incluso Excelize per il riallineamento da Excel.
 
 Gli esempi seguenti partono dalla **root del repository**, salvo indicazione;
 i comandi Docker usano shell Linux e percorsi runtime di esempio. Indicare
@@ -17,7 +17,7 @@ una correzione ricavata soltanto da un vecchio esempio.
 | Tool | Funzione e disponibilità |
 |---|---|
 | `make_admin.go`, `make_system_admin.go` | Privilegi HR legacy e recovery tecnico; inclusi nell'immagine principale, usano `DB_PATH` |
-| `insert_device_record.go` | Inserimento manutentivo di marcature device-like; incluso nell'immagine, scrive senza dry-run |
+| `insert_device_record.go` | Strumento legacy incluso nell'immagine. Scrive direttamente il solo record finale con origine `device`, senza dry-run |
 | `import_anviz_extract.go` | Import estratti xlsx/csv/txt/tsv con metadati device; incluso, richiede `-dry-run` per non scrivere |
 | `fix_anviz_extract_dst.go` | Rettifica timestamp/ora legale guidata da estratto; incluso, richiede `-dry-run` per non scrivere |
 | `audit_badge_migration.go` | Inventario read-only e CSV storico; immagine separata `Dockerfile.audit` |
@@ -26,12 +26,38 @@ una correzione ricavata soltanto da un vecchio esempio.
 | `replace_device_from_extract.go` | Sostituisce raw e finali di un device nel range Excel; modulo `scripts`, dry-run salvo `-apply` |
 | `shift_device_records.go` | Correzione mirata timestamp e metadati; manuale, usare `-dry-run` |
 | `generate_self_signed_certs.sh` | Certificati locali di prova; specificare `runtime/certs` come output |
+| `backup_docker.sh` | Backup di progetto, immagini, rootfs e tutti i bind mount/volumi dei container indicati; fermo temporaneo e ripristino dello stato di avvio precedente |
+| `maintenance_inventory.sh` | Inventario dell'host Docker prima della manutenzione. Procedura nella [guida deploy](../doc/DEPLOYMENT_GUIDE.md#manutenzione-di-sicurezza-e-host-alpine) |
 
 Gli strumenti inclusi si compilano nel [Dockerfile principale](../Dockerfile).
 I comandi `identity_links`, `oidc_check`, `integration_schema` e
 `people_schema` provengono invece da [cmd/](../cmd): vedere le guide
 [SSO](../doc/AUTENTICAZIONE_SSO.md), [API](../doc/API_INTEGRAZIONE.md) e
 [persone/badge](../doc/GESTIONE_PERSONE_BADGE.md).
+
+## Backup Docker
+
+Per un backup Docker eseguire come root dalla directory del progetto, con
+una destinazione nuova esterna al progetto e ai mount (il parent deve esistere):
+
+```sh
+sh scripts/backup_docker.sh "/root/backup-marcatempo-$(date +%Y%m%d-%H%M%S)"
+```
+
+I container predefiniti sono `marcatempo_app` e `marcatempo_proxy`; eventuali
+nomi diversi si aggiungono dopo la destinazione. Lo script salva prima le
+immagini in uso per ID, poi ferma i container attivi e copia progetto,
+filesystem e contenuti di tutti i mount persistenti. Non eseguire altri
+scrittori del DB o deployment durante la copia. Ripristina soltanto i
+container che erano attivi e crea `.tar.gz` e relativo `.sha256`.
+Un lock in `/run` impedisce due backup contemporanei sullo stesso host.
+
+Controllare lo spazio disponibile per staging e archivio finale. Il backup
+contiene anche `.env`, certificati e configurazioni riservate: proteggerlo
+e copiarlo su PC/NAS prima dell'upgrade. `docker export` da solo non include
+i volumi. Questo backup applicativo non sostituisce quello della VM/host;
+un ripristino completo va provato separatamente. Gli ID e la configurazione
+salvati servono a ricreare tag, rete e mount, non soltanto a importare un rootfs.
 
 ## Audit e prima migrazione badge
 
@@ -128,8 +154,7 @@ l'esito e l'audit prima del riavvio. La ripetizione identica è idempotente.
 
 ## Import e rettifiche
 
-L'importatore attuale sostituisce il vecchio recupero Excel, che scriveva
-soltanto finali senza metadati device. Prima validare il file:
+Per importare un estratto Anviz con i metadati del terminale, prima validare il file:
 
 ```sh
 go run scripts/import_anviz_extract.go -file runtime/imports/estratto.xlsx -device-id 3 -db runtime/data/attendance.db -dry-run
@@ -164,10 +189,23 @@ gli altri comandi omonimi:
 go test ./scripts/migrate_badge_history.go ./scripts/migrate_badge_history_test.go
 go test ./scripts/reassign_badge.go ./scripts/reassign_badge_test.go
 node --test scripts/people_admin_test.cjs
+node --test scripts/pdf_export_test.cjs
 ```
 
-L'ultimo comando richiede `jsdom` risolvibile dall'ambiente Node, eventualmente
+Il test `people_admin_test.cjs` richiede `jsdom` risolvibile dall'ambiente Node, eventualmente
 tramite `NODE_PATH`; non è una dipendenza vendorizzata nel repository.
+I test PDF usano le build browser locali e non richiedono npm.
+Il modulo degli strumenti richiede Go 1.26.11. Il test Excel si esegue dalla
+directory `scripts`, indicando i soli file del comando:
+
+```sh
+go test replace_device_from_extract.go replace_device_from_extract_test.go
+```
+
+Excelize è aggiornato a 2.11.1. L'import legge i valori memorizzati senza
+calcolare formule e limita la decompressione a 256 MiB complessivi. Gli
+avvisi del 12–17 novembre sulle formule e `GetShapes` restano da seguire
+per la futura 2.11.2: queste API non sono usate dal comando corrente.
 I test usano dati sintetici; non sostituiscono il collaudo dell'immagine
 e dei dataset delle sedi. Non versionare binari, cache, CSV con dati reali
 o output delle manutenzioni.

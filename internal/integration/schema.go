@@ -1,5 +1,3 @@
-// Package integration implements the opt-in, read-only ERP API. Migrations are
-// explicit operator actions; serving requests never creates or rewrites data.
 package integration
 
 import (
@@ -21,8 +19,6 @@ var baseQueries = []string{
 	"SELECT id,date,description FROM custom_holidays LIMIT 0",
 }
 
-// Migrate adds only export metadata, indexes and revision/validation triggers.
-// Existing identifiers, badge assignments and attendance rows are preserved.
 func Migrate(ctx context.Context, db *sql.DB, scope Scope) error {
 	if err := validateScopeConfig(scope); err != nil {
 		return err
@@ -79,7 +75,6 @@ func Migrate(ctx context.Context, db *sql.DB, scope Scope) error {
 	if err != nil {
 		return err
 	}
-	// The index compares instants, including legacy RFC3339 values with offsets.
 	_, err = tx.ExecContext(ctx, `CREATE INDEX IF NOT EXISTS integration_records_time ON records(CAST(strftime('%s',timestamp) AS INTEGER),id);
 	 CREATE INDEX IF NOT EXISTS integration_badge_lookup ON person_badge_history(anviz_employee_id,valid_from_utc,valid_to_utc) WHERE voided_at_utc IS NULL;
 	 CREATE TRIGGER IF NOT EXISTS integration_records_validate_insert BEFORE INSERT ON records
@@ -104,15 +99,12 @@ func Migrate(ctx context.Context, db *sql.DB, scope Scope) error {
 				return err
 			}
 			addedTriggers = addedTriggers || existing == 0
-			// Only fixed identifiers from this package are interpolated.
 			q := fmt.Sprintf(`CREATE TRIGGER IF NOT EXISTS integration_revision_%s_%s AFTER %s ON %s BEGIN UPDATE integration_metadata SET data_revision=data_revision+1 WHERE id=1; END;`, table, event, event, table)
 			if _, err = tx.ExecContext(ctx, q); err != nil {
 				return err
 			}
 		}
 	}
-	// Adding identity projection tracking (or repairing a missing trigger) changes
-	// the export contract of an existing snapshot and must invalidate old cursors.
 	if addedTriggers {
 		if _, err = tx.ExecContext(ctx, "UPDATE integration_metadata SET data_revision=data_revision+1 WHERE id=1"); err != nil {
 			return err
@@ -145,8 +137,6 @@ func projectionAvailable(ctx context.Context, q queryer, scope Scope) (bool, err
 	if actual != scope || version != 1 {
 		return false, errors.New("identity projection scope mismatch")
 	}
-	// Export may be enabled before identity delivery; incomplete attribution is
-	// returned explicitly and must not prevent consulting inactive people.
 	return true, nil
 }
 
@@ -201,7 +191,6 @@ func Validate(ctx context.Context, db *sql.DB, scope Scope) error {
 	return tx.Commit()
 }
 
-// RotateEpoch invalidates cursors/cache after a restore. It does not touch data.
 func RotateEpoch(ctx context.Context, db *sql.DB, scope Scope) error {
 	if err := Validate(ctx, db, scope); err != nil {
 		return err

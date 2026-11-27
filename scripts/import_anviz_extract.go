@@ -94,8 +94,8 @@ func main() {
 
 	if strings.TrimSpace(filePath) == "" || deviceID <= 0 {
 		fmt.Println("Uso:")
-		fmt.Println(`  go run import_anviz_extract.go -file "data\\excels\\estratto245.xlsx" -device-id 1`)
-		fmt.Println(`  go run import_anviz_extract.go -file "data\\excels\\estratto246.csv" -device-id 2 -db "C:\\path\\attendance.db"`)
+		fmt.Println(`  go run ./scripts/import_anviz_extract.go -file runtime/imports/estratto.xlsx -device-id 1 -db runtime/data/attendance.db -dry-run`)
+		fmt.Println(`  go run ./scripts/import_anviz_extract.go -file runtime/imports/estratto.csv -device-id 2 -db runtime/data/attendance.db -dry-run`)
 		os.Exit(2)
 	}
 

@@ -1,5 +1,3 @@
-// Package onboarding manages local people and temporal badge assignments.
-// It has no dependency on Keycloak or on the ERP identity projection.
 package onboarding
 
 import (
@@ -105,8 +103,6 @@ type Observation struct {
 	Version     int64  `json:"version"`
 }
 
-// Observe records only an observation. It never guesses the owner or assignment
-// start date, and unchanged repeated downloads do not create new identities.
 func (s *Service) Observe(ctx context.Context, device uint32, employee int, name string, card uint32) error {
 	if employee <= 0 || len(name) > 200 {
 		return invalid("Profilo Anviz non valido")

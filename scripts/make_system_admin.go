@@ -31,7 +31,6 @@ func main() {
 	}
 	defer db.Close()
 
-	// Assicurati che la tabella esista (nel caso InitDB non sia stato ancora eseguito dal server)
 	_, _ = db.Exec(`CREATE TABLE IF NOT EXISTS system_admins (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
 		username TEXT UNIQUE NOT NULL,

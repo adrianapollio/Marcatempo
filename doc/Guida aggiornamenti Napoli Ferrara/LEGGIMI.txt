@@ -1,0 +1,10 @@
+﻿MARCATEMPO — GUIDA UPDATE NAPOLI E FERRARA
+
+Aprire la guida Word oppure la copia HTML nel browser.
+Per i comandi usare Comandi_procedura_comune.txt fase per fase.
+Le history bonificate sono repertori storici, non script eseguibili.
+Registro_bonifica.csv collega tutte le 4361 righe alle decisioni di bonifica.
+Manifest_fonti_e_consegna.txt riporta provenienza, impronte e limiti.
+
+Gli originali non sono stati modificati. Le configurazioni attuali e gli esiti
+non presenti negli estratti devono essere confermati prima di intervenire.

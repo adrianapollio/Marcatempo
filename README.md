@@ -18,7 +18,6 @@ collegata al gestionale e al realm Keycloak aziendale.
 | Futuro confronto nel gestionale | [Confronto timesheet](doc/CONFRONTO_TIMESHEET.md) |
 | Protezioni presenti e interventi residui | [Sicurezza](doc/SICUREZZA.md) |
 | Comandi di manutenzione e migrazione | [Script operativi](scripts/README.md) |
-| Esito della revisione dei file del 12 novembre 2026 | [Pulizia del progetto](doc/PULIZIA_PROGETTO.md) |
 
 I contratti API versionati sono in [api/openapi](api/openapi) e vengono
 incorporati nel backend. Nelle guide, **implementato** significa presente
@@ -38,13 +37,23 @@ attiva sui server. La tabella nella roadmap distingue questi stati.
 
 ## Sviluppo
 
-Il modulo principale richiede Go 1.26. Dalla root del repository, compilare
+Il modulo principale richiede Go 1.26.11 o successivo. Dalla root del repository, compilare
 senza avviare il servizio ed eseguire i test dei moduli indipendenti:
 
 ```sh
 go build -o runtime/build/marcatempo .
 go test ./internal/... ./cmd/...
 ```
+
+Per verificare la release in Linux con dati sintetici e provare gli export PDF:
+
+```sh
+docker build --target checks -t marcatempo:checks .
+node --test scripts/pdf_export_test.cjs
+```
+
+Le librerie browser sono incorporate nel binario da `web/vendor`, con
+versioni fissate, licenze e hash in `web/vendor/manifest.json`.
 
 Su Windows aggiungere `.exe` al nome del binario. I test del pacchetto
 principale `TestResolverValidationCopy*` richiedono una copia storica in
@@ -55,3 +64,7 @@ del pannello persone vedere gli [script operativi](scripts/README.md).
 Le prove non devono puntare al database o ai terminali di produzione.
 L'avvio del backend può creare o normalizzare dati e tentare acquisizioni;
 per l'ambiente usare [`.env.example`](.env.example) e la guida deploy.
+
+## Storico delle revisioni
+
+[Revisione dei file del 12 novembre 2026](doc/PULIZIA_PROGETTO.md).

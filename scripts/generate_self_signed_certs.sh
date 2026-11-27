@@ -1,15 +1,15 @@
- #!/bin/sh
+#!/bin/sh
 
 set -eu
 
 usage() {
   cat <<'EOF'
 Uso:
-  ./scripts/generate_self_signed_certs.sh <ip-o-hostname> [output-dir]
+  sh scripts/generate_self_signed_certs.sh <ip-o-hostname> [output-dir]
 
 Esempi:
-  ./scripts/generate_self_signed_certs.sh 192.168.1.106
-  ./scripts/generate_self_signed_certs.sh marcatempo.local ./certs
+  sh scripts/generate_self_signed_certs.sh 192.0.2.10 ./runtime/certs
+  sh scripts/generate_self_signed_certs.sh marcatempo.local ./runtime/certs
 
 Variabili opzionali:
   CERT_DAYS=825            Durata del certificato in giorni

@@ -1,0 +1,101 @@
+[
+  {
+    "page": 1,
+    "characters": 1927,
+    "first_lines": [
+      "Marcatempo  |  Guida aggiornamenti  |  23 novembre 2026     Pagina 1 ",
+      "Guida agli aggiornamenti di Marcatempo  ",
+      "Napoli e Ferrara  "
+    ]
+  },
+  {
+    "page": 2,
+    "characters": 2210,
+    "first_lines": [
+      "Marcatempo  |  Guida aggiornamenti  |  23 novembre 2026     Pagina 2 ",
+      "Differenze fra le due sedi ",
+      "Conserviamo le differenze che descrivono l’installazione e rendiamo comune la procedura. H indica il numero "
+    ]
+  },
+  {
+    "page": 3,
+    "characters": 2238,
+    "first_lines": [
+      "Marcatempo  |  Guida aggiornamenti  |  23 novembre 2026     Pagina 3 ",
+      "Che cosa abbiamo bonificato ",
+      "Le fonti contengono 3.733 righe Napoli e 628 Ferrara, per un totale di 4.361. Il nome “Novembre” descrive gli "
+    ]
+  },
+  {
+    "page": 4,
+    "characters": 2476,
+    "first_lines": [
+      "Marcatempo  |  Guida aggiornamenti  |  23 novembre 2026     Pagina 4 ",
+      "Il percorso comune di aggiornamento ",
+      "Usiamo una release identificata da manifest, checksum attesi, immagini e compatibilità dello schema dati. La "
+    ]
+  },
+  {
+    "page": 5,
+    "characters": 2355,
+    "first_lines": [
+      "Marcatempo  |  Guida aggiornamenti  |  23 novembre 2026     Pagina 5 ",
+      "Profilo e controlli prima del fermo ",
+      "Compiliamo una scheda per sede e la conserviamo con il registro del rilascio. Il comando Compose deve "
+    ]
+  },
+  {
+    "page": 6,
+    "characters": 2615,
+    "first_lines": [
+      "Marcatempo  |  Guida aggiornamenti  |  23 novembre 2026     Pagina 6 ",
+      "Preparazione della release e dei backup ",
+      "Prima del fermo "
+    ]
+  },
+  {
+    "page": 7,
+    "characters": 2430,
+    "first_lines": [
+      "Marcatempo  |  Guida aggiornamenti  |  23 novembre 2026     Pagina 7 ",
+      "Attivazione e accettazione del rilascio ",
+      "Eseguiamo F4 soltanto quando candidato, configurazione e backup hanno superato i controlli. I comandi sono "
+    ]
+  },
+  {
+    "page": 8,
+    "characters": 2639,
+    "first_lines": [
+      "Marcatempo  |  Guida aggiornamenti  |  23 novembre 2026     Pagina 8 ",
+      "Ripristino e gestione di un insuccesso ",
+      "Il piano di ritorno si decide prima dell’avvio del candidato. Le history conservano immagini e file env, ma "
+    ]
+  },
+  {
+    "page": 9,
+    "characters": 2314,
+    "first_lines": [
+      "Marcatempo  |  Guida aggiornamenti  |  23 novembre 2026     Pagina 9 ",
+      "Aggiornamenti Alpine Docker e avvio ",
+      "L’aggiornamento dell’host è un change separato dall’applicazione. Richiede un recupero dell’intera macchina "
+    ]
+  },
+  {
+    "page": 10,
+    "characters": 2684,
+    "first_lines": [
+      "Marcatempo  |  Guida aggiornamenti  |  23 novembre 2026     Pagina 10 ",
+      "Sorgenti dati e manutenzioni da separare ",
+      "Sorgenti e strumenti del rilascio "
+    ]
+  },
+  {
+    "page": 11,
+    "characters": 2382,
+    "first_lines": [
+      "Marcatempo  |  Guida aggiornamenti  |  23 novembre 2026     Pagina 11 ",
+      "Verifiche residue e riferimenti ",
+      "Da chiudere sul server prima del primo uso "
+    ]
+  }
+]

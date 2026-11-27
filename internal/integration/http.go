@@ -441,7 +441,6 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}{m, items, next, more})
 }
 
-// ReadCursorKey accepts one base64-encoded, 32-byte file-backed secret.
 func ReadCursorKey(r io.Reader) ([]byte, error) {
 	data, err := io.ReadAll(io.LimitReader(r, 4097))
 	if err != nil || len(data) > 4096 {

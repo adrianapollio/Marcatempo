@@ -1,4 +1,3 @@
-// Run with node --test scripts/people_admin_test.cjs; requires jsdom in NODE_PATH.
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');

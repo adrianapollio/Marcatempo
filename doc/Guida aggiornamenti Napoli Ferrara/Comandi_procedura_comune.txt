@@ -1,0 +1,336 @@
+MARCATEMPO — COMANDI DELLA PROCEDURA COMUNE
+Revisione 23 novembre 2026
+
+Documento di consultazione, non script da eseguire in blocco.
+Ogni fase richiede il controllo dell'esito prima di proseguire. Le fasi R e OS
+sono alternative o interventi separati. Non sono stati contattati i server.
+Usare una sessione sh dedicata sul server corretto; non incollare prompt,
+numeri H, output, backtick Markdown o comandi PowerShell nella shell Linux.
+I valori DA_CONFERMARE sono parametri obbligatori, non valori operativi.
+Le variabili e la funzione mt_dc restano valide nella medesima sessione.
+Se la sessione si interrompe, recuperare il percorso esatto del change dal
+registro e rileggere lo stato: non scegliere l'ultimo backup con ls/head.
+
+F0 — Identificazione della sede e del progetto esistente
+I percorsi provengono dalle history; confermarli contro i mount effettivi.
+Compilare MT_SITE con napoli oppure ferrara. Non rinominare le directory.
+
+```sh
+MT_SITE=DA_CONFERMARE
+case "$MT_SITE" in
+  napoli) MT_ROOT=/root/marcatempo; MT_BASE=docker-compose.yml ;;
+  ferrara) MT_ROOT=/root/Marcatempo; MT_BASE=docker-compose.host.yml ;;
+  *) echo 'Selezionare esplicitamente napoli oppure ferrara'; exit 1 ;;
+esac
+MT_COMPOSE="$MT_ROOT/$MT_BASE"
+MT_ENV="$MT_ROOT/.env"
+MT_ACTIVE_OVERRIDE=''
+# Compilare con l override immagini gia attivo, se presente nel registro.
+# La stringa vuota e valida soltanto se il file base governa gia il rilascio.
+cd "$MT_ROOT" || exit 1
+test -r "$MT_COMPOSE" && test -r "$MT_ENV" || exit 1
+hostname
+pwd
+docker context show
+docker info --format 'Docker host={{.Name}}'
+docker version
+MT_PROJECT=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project"}}' marcatempo_app) || exit 1
+MT_PROXY_PROJECT=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project"}}' marcatempo_proxy) || exit 1
+test -n "$MT_PROJECT" && test "$MT_PROJECT" != '<no value>' || exit 1
+test "$MT_PROJECT" = "$MT_PROXY_PROJECT" || exit 1
+if docker compose version >/dev/null 2>&1; then
+  MT_CLI=plugin
+elif docker-compose version >/dev/null 2>&1; then
+  MT_CLI=standalone
+else
+  echo 'Compose non disponibile'; exit 1
+fi
+mt_dc() {
+  if [ -n "$MT_ACTIVE_OVERRIDE" ]; then
+    test -r "$MT_ACTIVE_OVERRIDE" || return 1
+    set -- -f "$MT_ACTIVE_OVERRIDE" "$@"
+  fi
+  set -- --project-directory "$MT_ROOT" -p "$MT_PROJECT" \
+    --env-file "$MT_ENV" -f "$MT_COMPOSE" "$@"
+  if [ "$MT_CLI" = plugin ]; then
+    docker compose "$@"
+  else
+    docker-compose "$@"
+  fi
+}
+mt_dc version
+mt_dc config -q || exit 1
+mt_dc config --services || exit 1
+mt_dc config --images || exit 1
+mt_dc up --help | grep -q -- '--pull' || exit 1
+docker inspect --format '{{.Name}} rete={{.HostConfig.NetworkMode}} {{range .Mounts}}{{.Type}}:{{.Source}} -> {{.Destination}}; {{end}}' marcatempo_app marcatempo_proxy
+MT_DATA_TYPE=$(docker inspect --format '{{range .Mounts}}{{if eq .Destination "/app/data"}}{{.Type}}{{end}}{{end}}' marcatempo_app) || exit 1
+MT_DATA=$(docker inspect --format '{{range .Mounts}}{{if eq .Destination "/app/data"}}{{.Source}}{{end}}{{end}}' marcatempo_app) || exit 1
+test "$MT_DATA_TYPE" = bind && test -n "$MT_DATA" || exit 1
+test -s "$MT_DATA/attendance.db" || exit 1
+df -h "$MT_ROOT" /root
+```
+
+STOP F0: verificare a video sede, progetto, immagini, rete e tutti i mount.
+Il progetto rilevato deve essere quello autorizzato. Se manca un container,
+un'etichetta o il mount bind, fermarsi e completare l'inventario; non creare
+una nuova istanza o una directory dati vuota. La scelta automatica della CLI
+non certifica la versione: la baseline comune proposta e Compose V2 con le
+opzioni usate qui. La presenza del trattino nel comando non identifica V1.
+Usare una shell senza export residui che prevalgano sui valori del file env.
+MT_ENV=.env e la scelta proposta dall'ultima parte delle history: se il
+file effettivamente governato e diverso, aggiornare il profilo prima di F0.
+Questa baseline ammette un file base e un eventuale override contenente
+soltanto le immagini di app/proxy. Altri override, profili o servizi richiedono
+di completare il profilo e l'elenco ordinato dei file prima di proseguire.
+
+F1 — Cartella di change e conservazione della versione precedente
+Eseguire con spazio sufficiente. Gli inspect e i file env possono contenere
+segreti: mantenere privata la cartella, non allegarli a un ticket condiviso.
+
+```sh
+umask 077
+MT_CHANGE=$(mktemp -d "/root/aggiornamento-${MT_SITE}-XXXXXX") || exit 1
+MT_ID=$(basename "$MT_CHANGE")
+printf '%s\n' "$MT_CHANGE"
+MT_START_UTC=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+docker inspect marcatempo_app marcatempo_proxy > "$MT_CHANGE/container-prima.json" || exit 1
+mt_dc config > "$MT_CHANGE/compose-risolto-prima.yml" || exit 1
+cp -p "$MT_COMPOSE" "$MT_CHANGE/$MT_BASE" || exit 1
+cp -p "$MT_ENV" "$MT_CHANGE/env-prima" || exit 1
+if [ -n "$MT_ACTIVE_OVERRIDE" ]; then
+  cp -p "$MT_ACTIVE_OVERRIDE" "$MT_CHANGE/compose.attivo-prima.yml" || exit 1
+fi
+for MT_FILE in nginx.conf nginx.host.conf; do
+  if [ -f "$MT_ROOT/$MT_FILE" ]; then
+    cp -p "$MT_ROOT/$MT_FILE" "$MT_CHANGE/$MT_FILE" || exit 1
+  fi
+done
+MT_OLD_APP=$(docker inspect -f '{{.Image}}' marcatempo_app) || exit 1
+MT_OLD_PROXY=$(docker inspect -f '{{.Image}}' marcatempo_proxy) || exit 1
+MT_ROLLBACK_APP="local/marcatempo:rollback-$MT_ID"
+MT_ROLLBACK_PROXY="local/marcatempo-nginx:rollback-$MT_ID"
+docker image tag "$MT_OLD_APP" "$MT_ROLLBACK_APP" || exit 1
+docker image tag "$MT_OLD_PROXY" "$MT_ROLLBACK_PROXY" || exit 1
+docker image save -o "$MT_CHANGE/immagini-prima.tar" \
+  "$MT_ROLLBACK_APP" "$MT_ROLLBACK_PROXY" || exit 1
+sha256sum "$MT_CHANGE/immagini-prima.tar" > "$MT_CHANGE/immagini-prima.sha256" || exit 1
+cat > "$MT_CHANGE/compose.rollback.yml" <<EOF
+services:
+  marcatempo:
+    image: '$MT_ROLLBACK_APP'
+  nginx:
+    image: '$MT_ROLLBACK_PROXY'
+EOF
+printf '%s\n' "sede=$MT_SITE" "root=$MT_ROOT" "project=$MT_PROJECT" \
+  "compose=$MT_COMPOSE" "env=$MT_ENV" "data=$MT_DATA" \
+  "override_precedente=$MT_ACTIVE_OVERRIDE" \
+  "old_app=$MT_OLD_APP" "old_proxy=$MT_OLD_PROXY" \
+  "inizio_utc=$MT_START_UTC" > "$MT_CHANGE/registro.txt" || exit 1
+```
+
+F2 — Preparazione del candidato senza fermare i servizi
+Il pacchetto deve arrivare da una fonte approvata con checksum atteso
+ricevuto tramite un canale fidato. Compilare tutti i parametri.
+Esempio storico comune: archivio marcatempo-security-20261119-install.tar.gz;
+membri marcatempo-security-20261119-linux-amd64.tar e
+marcatempo-nginx-security-20261119-linux-amd64.tar;
+immagini marcatempo:20261119-security e marcatempo-nginx:20261119-security.
+Questi nomi descrivono il rilascio presente nelle history, non l'ultima
+versione disponibile e non un'autorizzazione a reinstallarlo.
+
+```sh
+MT_RELEASE_DIR=/root/DA_CONFERMARE
+MT_ARCHIVE=DA_CONFERMARE-install.tar.gz
+MT_APP_MEMBER=DA_CONFERMARE-app.tar
+MT_PROXY_MEMBER=DA_CONFERMARE-proxy.tar
+MT_NEW_APP=DA_CONFERMARE
+MT_NEW_PROXY=DA_CONFERMARE
+case "$MT_RELEASE_DIR:$MT_ARCHIVE:$MT_APP_MEMBER:$MT_PROXY_MEMBER:$MT_NEW_APP:$MT_NEW_PROXY" in
+  *DA_CONFERMARE*) echo 'Compilare i parametri del rilascio'; exit 1 ;;
+esac
+(cd "$MT_RELEASE_DIR" && sha256sum -c SHA256SUMS) || exit 1
+tar -tzf "$MT_RELEASE_DIR/$MT_ARCHIVE" || exit 1
+tar -xOzf "$MT_RELEASE_DIR/$MT_ARCHIVE" "$MT_APP_MEMBER" \
+  > "$MT_CHANGE/candidato-app.tar" || exit 1
+tar -xOzf "$MT_RELEASE_DIR/$MT_ARCHIVE" "$MT_PROXY_MEMBER" \
+  > "$MT_CHANGE/candidato-proxy.tar" || exit 1
+docker image load -i "$MT_CHANGE/candidato-app.tar" || exit 1
+docker image load -i "$MT_CHANGE/candidato-proxy.tar" || exit 1
+docker image inspect "$MT_NEW_APP" "$MT_NEW_PROXY" \
+  --format '{{.RepoTags}} {{.Id}} {{.Os}}/{{.Architecture}}' || exit 1
+cat > "$MT_CHANGE/compose.release.yml" <<EOF
+services:
+  marcatempo:
+    image: '$MT_NEW_APP'
+  nginx:
+    image: '$MT_NEW_PROXY'
+EOF
+mt_dc -f "$MT_CHANGE/compose.release.yml" config -q || exit 1
+mt_dc -f "$MT_CHANGE/compose.release.yml" config --images || exit 1
+mt_dc -f "$MT_CHANGE/compose.release.yml" config \
+  > "$MT_CHANGE/compose-risolto-candidato.yml" || exit 1
+```
+
+STOP F2: confrontare Image ID con il manifest della release, architettura
+con il server, e differenza fra i due Compose risolti. Nessuna variazione
+non prevista a mount, reti, porte, env, certificati o servizi aggiuntivi.
+L'override resta nella cartella di change e fa parte della definizione
+operativa del rilascio. Non eseguire in seguito un up con il solo file base.
+Registrare base+override come combinazione attiva; consolidarla nel file
+governato richiede una revisione esplicita e le stesse verifiche.
+Nel profilo del prossimo aggiornamento, MT_ACTIVE_OVERRIDE deve indicare
+questo nuovo file di sole immagini: sostituisce il precedente override
+immagini, non ne richiede l'accumulo. Conservare la cartella del change.
+Evitare tar | docker load: senza pipefail un errore del primo comando puo
+essere mascherato. Qui estrazione e caricamento sono verificati separatamente.
+
+F3 — Finestra di manutenzione e copia coerente dei dati
+Prima di fermare: informare gli utilizzatori, sospendere altri writer,
+import, job e sincronizzazioni che potrebbero scrivere nello stesso archivio.
+I passi seguenti assumono il bind /app/data confermato in F0; inventariare
+e salvare anche ogni altro mount persistente. Certificati/configurazioni
+fuori dal progetto richiedono una copia aggiuntiva esplicita.
+
+```sh
+docker inspect --format '{{.Name}} {{.State.Running}}' \
+  marcatempo_app marcatempo_proxy > "$MT_CHANGE/stato-prima-stop.txt" || exit 1
+docker stop --time 60 marcatempo_proxy marcatempo_app || exit 1
+test "$(docker inspect -f '{{.State.Running}}' marcatempo_app)" = false || exit 1
+test "$(docker inspect -f '{{.State.Running}}' marcatempo_proxy)" = false || exit 1
+test ! -e "$MT_CHANGE/dati" || exit 1
+cp -a "$MT_DATA" "$MT_CHANGE/dati" || exit 1
+test -s "$MT_CHANGE/dati/attendance.db" || exit 1
+docker cp -a marcatempo_proxy:/etc/nginx/certs \
+  "$MT_CHANGE/certificati" || exit 1
+docker cp -a marcatempo_proxy:/etc/nginx/nginx.conf \
+  "$MT_CHANGE/nginx-effettivo-prima.conf" || exit 1
+tar -czf "$MT_CHANGE/dati-prima.tar.gz" -C "$MT_CHANGE" dati || exit 1
+tar -tzf "$MT_CHANGE/dati-prima.tar.gz" >/dev/null || exit 1
+sha256sum "$MT_CHANGE/dati-prima.tar.gz" > "$MT_CHANGE/dati-prima.sha256" || exit 1
+sha256sum -c "$MT_CHANGE/dati-prima.sha256" || exit 1
+```
+
+STOP F3: prima di attivare il candidato verificare la copia SQLite con uno
+strumento approvato (PRAGMA quick_check, risultato esattamente ok), su una
+seconda copia di lavoro del backup. Non modificare il backup originale.
+Conservare db, eventuali -wal/-shm e tutta la directory. Non cancellare WAL
+per sbloccare l'avvio. Una copia del solo db a processo attivo non e un
+backup coerente. docker export non comprende i volumi: non lo sostituisce.
+Se un passo fallisce, restare in manutenzione e decidere esplicitamente se
+riavviare la vecchia versione; nessuna trap di riavvio indiscriminato.
+
+F4 — Attivazione e verifiche tecniche
+Prima di avviare devono essere tutti verdi i controlli F0-F3. Entrambi i
+servizi risultavano attivi nell'uso ordinario: se lo stato preesistente era
+diverso, fermarsi e concordare quali servizi devono partire.
+
+```sh
+mt_dc -f "$MT_CHANGE/compose.release.yml" up -d \
+  --no-build --pull never --force-recreate marcatempo nginx || exit 1
+mt_dc -f "$MT_CHANGE/compose.release.yml" ps || exit 1
+docker inspect --format '{{.Name}} image={{.Image}} stato={{.State.Status}} restart={{.RestartCount}} rete={{.HostConfig.NetworkMode}}' \
+  marcatempo_app marcatempo_proxy || exit 1
+docker exec marcatempo_proxy nginx -t || exit 1
+docker exec marcatempo_proxy nginx -v || exit 1
+docker logs --since "$MT_START_UTC" --tail 150 marcatempo_app
+docker logs --since "$MT_START_UTC" --tail 100 marcatempo_proxy
+```
+
+STOP F4: Image ID in esecuzione uguali al candidato; niente restart loop,
+errori SQLite o migrazioni fallite. Running non equivale ad applicazione sana.
+Controllare i log della nuova partenza, non una vecchia riga di avvio.
+--no-deps e ammesso soltanto per un servizio isolato con dipendenze gia sane;
+non e necessario nella ricetta generale che aggiorna app e proxy insieme.
+
+F5 — Collaudo per sede e accettazione
+Non eseguire entrambi i controlli di rete indistintamente. Confermare prima
+il modello rilevato in F0 e l'upstream Nginx effettivo.
+
+Napoli, solo se app e proxy condividono una rete Compose con DNS marcatempo:
+```sh
+docker exec marcatempo_proxy wget -q -O /dev/null http://marcatempo:8080/
+```
+
+Ferrara, solo se il servizio applicativo usa realmente network_mode host:
+```sh
+wget -q -O /dev/null http://127.0.0.1:8080/
+```
+
+Questi test provano solo il percorso interno. Verificare anche l'indirizzo
+HTTPS usato dagli operatori, con hostname e CA corretti, senza -k o
+--no-check-certificate. Non e stato dimostrato un endpoint /health.
+Effettuare il collaudo funzionale di consultazione presenze e report su
+un periodo noto, accessi/ruoli, dati attesi e connessione ai device della
+sede senza import o correzioni manuali aggiuntivi. Verificare backup e job.
+Confermare che env, alias, BADGE_HISTORY_MODE, sincronizzazioni e certificati
+abbiano i valori approvati per quella sede; non copiarli dall'altra.
+Registrare esito e responsabile. Se un controllo obbligatorio fallisce,
+il rilascio resta non accettato e si applica il piano R.
+
+R — Ripristino alternativo dopo un rilascio non accettato
+Non e il passo successivo di un rilascio riuscito. Usare MT_CHANGE esatto.
+Prima bloccare gli accessi e tutti i writer; conservare log e dati prodotti
+dal candidato. Stabilire se il vecchio programma e compatibile con lo
+schema attuale. Il ripristino del backup dati richiede una decisione
+esplicita sulle scritture successive all'aggiornamento: possono andare perse.
+Non mettere in servizio una vecchia app contro uno schema incompatibile.
+
+```sh
+docker stop --time 60 marcatempo_proxy marcatempo_app || exit 1
+sha256sum -c "$MT_CHANGE/immagini-prima.sha256" || exit 1
+docker image load -i "$MT_CHANGE/immagini-prima.tar" || exit 1
+cp -p "$MT_CHANGE/$MT_BASE" "$MT_COMPOSE" || exit 1
+cp -p "$MT_CHANGE/env-prima" "$MT_ENV" || exit 1
+for MT_FILE in nginx.conf nginx.host.conf; do
+  if [ -f "$MT_CHANGE/$MT_FILE" ]; then
+    cp -p "$MT_CHANGE/$MT_FILE" "$MT_ROOT/$MT_FILE" || exit 1
+  fi
+done
+mt_dc -f "$MT_CHANGE/compose.rollback.yml" config -q || exit 1
+```
+
+Solo se e stato deciso il ripristino dati, e soltanto per il bind verificato:
+verificare l'archivio F3, conservare la directory corrente con un nome nuovo
+non esistente e ripristinare la copia coerente allo stesso percorso con
+proprietario e permessi corretti. Non cancellare la directory corrente e
+non mescolare un db vecchio con WAL/shm della versione fallita. Per volumi
+Docker o mount differenti occorre un piano specifico, non questa ricetta.
+Il ripristino completo di host/boot non e coperto dal solo backup applicativo.
+
+Dopo la decisione su dati/schema e i controlli di integrita:
+```sh
+mt_dc -f "$MT_CHANGE/compose.rollback.yml" up -d \
+  --no-build --pull never --force-recreate marcatempo nginx || exit 1
+```
+
+Ripetere F4 e F5 usando le vecchie immagini attese. Mantenere nel registro
+base+override di rollback come combinazione operativa attiva. Non cercare
+backup o immagini con latest, ls -t | head o un tag scelto casualmente.
+
+OS — Aggiornamenti Alpine e Docker in intervento separato
+Prima: snapshot/immagine ripristinabile dell'host, console di recupero,
+backup applicativo, spazio su root/boot/EFI e finestra con riavvio prevista.
+Per il solo inventario e la simulazione nella release Alpine corrente:
+```sh
+cat /etc/alpine-release
+uname -r
+uname -m
+cat /etc/apk/repositories
+df -h / /boot
+rc-update show
+sshd -t
+apk update
+apk upgrade --simulate
+```
+
+La simulazione non applica l'upgrade, ma apk update aggiorna gli indici.
+L'aggiornamento di apk-tools e un cambiamento reale: non confonderlo con
+una simulazione. Dopo revisione della simulazione, patching e riavvio sono
+un lotto autorizzato distinto; verificare poi SSH, rete, Docker e F4-F5.
+Il passaggio a un'altra release Alpine richiede repository main/community
+coerenti, note della release di destinazione e controllo del bootloader.
+Non riusare in automatico sed v3.23 -> v3.24, apk upgrade --available,
+grub-install o la copia di bootx64.efi presenti nella history Napoli.
+Napoli contiene evidenza UEFI e di un percorso fallback; Ferrara non contiene
+gli esiti necessari a certificare una configurazione di avvio equivalente.

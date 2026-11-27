@@ -1,19 +1,15 @@
-# Runtime database artifacts
 *.db
 *.db-wal
 *.db-shm
 
-# Runtime data must stay out of Git
 data/*
 !data/README.md
 runtime/
 runtime.*/
 
-# SSL certificates and keys are deploy artifacts, not source files
 certs/*
 !certs/README.md
 
-# Binaries and build artifacts
 marcatempo
 *.exe
 *.exe~
@@ -26,11 +22,9 @@ debug_156_output.txt
 tmp_audit_out.txt
 scripts/docker-out/
 
-# Offline release archives belong under runtime/releases/.
 /marcatempo*.tar
 /marcatempo*.tar.sha256
 
-# Environment variables
 .env
 .env.*
 !.env.example

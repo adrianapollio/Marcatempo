@@ -25,8 +25,6 @@ func validateScopeConfig(s Scope) error {
 	return nil
 }
 
-// HTTPSClient always verifies TLS; a missing corporate CA never enables an
-// insecure fallback. Tests supply a separate client trusting their synthetic CA.
 func HTTPSClient(caFile string) (*http.Client, error) {
 	roots, err := x509.SystemCertPool()
 	if err != nil {

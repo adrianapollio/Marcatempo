@@ -92,8 +92,6 @@ func semanticAction(s string) string {
 	return "unknown"
 }
 
-// Scalar lookups deliberately avoid multiplying rows when imported identity
-// data contains duplicate links. Conflict is explicit and no arbitrary UUID leaks.
 func linkColumns(linked bool, person string) string {
 	if !linked {
 		return "0,NULL,NULL,0"
