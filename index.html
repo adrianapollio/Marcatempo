@@ -117,7 +117,7 @@
             <div id="dashboardScreen">
                 <div class="welcome">
                     <h3 id="welcomeName">Bentornato!</h3>
-                    <p style="margin:5px 0 0; color: #666; font-size:18px;">Registra la tua presenza</p>
+                    <p>Richiedi una marcatura</p>
                 </div>
 
                 <div class="actions-grid">
@@ -152,23 +152,9 @@
                             </svg></span>
                         Fine Pausa
                     </button>
-                    <button class="btn-inizio-trasferta" onclick="clock('inizio_trasferta')">
-                        <span class="btn-icon"><svg viewBox="0 0 24 24">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg></span>
-                        Inizio Trasf.
-                    </button>
-                    <button class="btn-ritorno-trasferta" onclick="clock('ritorno_trasferta')">
-                        <span class="btn-icon"><svg viewBox="0 0 24 24">
-                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                            </svg></span>
-                        Ritorno Trasf.
-                    </button>
                 </div>
 
-                <p id="clockStatus"></p>
+                <p id="clockStatus" role="status"></p>
 
                 <div class="section-title">Registro Presenze Mensile</div>
 
@@ -249,6 +235,28 @@
             </div>
         </div>
     </div>
+
+    <dialog class="clock-request-dialog" id="clockRequestDialog" aria-labelledby="clockRequestTitle"
+        aria-describedby="clockRequestMessage">
+        <form id="clockRequestForm">
+            <h3 id="clockRequestTitle" tabindex="-1" autofocus></h3>
+            <p id="clockRequestMessage" class="clock-request-hint">L’orario della marcatura sarà quello di invio della richiesta.</p>
+            <div id="clockRequestFields">
+                <label for="clockRequestReason">Motivazione <span class="clock-request-optional">(facoltativa)</span></label>
+                <textarea id="clockRequestReason" rows="3" maxlength="1000"></textarea>
+                <p id="clockRequestError" class="clock-request-error" role="alert" hidden></p>
+                <div class="clock-request-actions">
+                    <button type="button" class="clock-request-cancel" id="clockRequestCancel">Annulla</button>
+                    <button type="submit" class="btn-primary" id="clockRequestSubmit">Invia richiesta</button>
+                </div>
+            </div>
+            <div id="clockRequestConfirmation" hidden>
+                <div class="clock-request-actions">
+                    <button type="button" class="btn-primary" id="clockRequestClose">Chiudi</button>
+                </div>
+            </div>
+        </form>
+    </dialog>
 
     <div class="modal-overlay" id="indexDetailModal" onclick="closeIndexDetailModal()">
         <div class="modal-content index-detail-modal" onclick="event.stopPropagation()">
@@ -513,80 +521,123 @@
             window.location.href = '/admin';
         }
 
-        async function clock(action) {
-            const statusEl = document.getElementById('clockStatus');
-            statusEl.textContent = 'Rilevamento GPS...';
-            statusEl.className = '';
+        const clockActionLabels = {
+            entrata: 'Entrata',
+            uscita: 'Uscita',
+            inizio_pausa: 'Inizio pausa',
+            fine_pausa: 'Fine pausa'
+        };
+        const clockRequestDialog = document.getElementById('clockRequestDialog');
+        const clockRequestTitle = document.getElementById('clockRequestTitle');
+        const clockRequestMessage = document.getElementById('clockRequestMessage');
+        const clockRequestTimeHint = clockRequestMessage.textContent;
+        const clockRequestFields = document.getElementById('clockRequestFields');
+        const clockRequestConfirmation = document.getElementById('clockRequestConfirmation');
+        const clockRequestSubmit = document.getElementById('clockRequestSubmit');
+        const clockRequestCancel = document.getElementById('clockRequestCancel');
+        const clockRequestError = document.getElementById('clockRequestError');
+        const clockRequestRetryMessage = 'Conferma di invio non disponibile. Riprova da questa finestra.';
+        let requestedClockAction = '';
+        let clockSubmissionKey = '';
 
-            if (!navigator.geolocation) {
-                sendTimbratura(action, null, null);
-                return;
-            }
-
-            navigator.geolocation.getCurrentPosition(
-                (position) => {
-                    sendTimbratura(action, position.coords.latitude, position.coords.longitude);
-                },
-                (error) => {
-                    console.warn('GPS Error:', error.message);
-                    sendTimbratura(action, null, null);
-                },
-                { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
-            );
+        function clock(action) {
+            requestedClockAction = action;
+            clockSubmissionKey = Array.from(crypto.getRandomValues(new Uint8Array(16)),
+                byte => byte.toString(16).padStart(2, '0')).join('');
+            clockRequestTitle.textContent = 'Richiedi marcatura · ' + clockActionLabels[action];
+            clockRequestMessage.textContent = clockRequestTimeHint;
+            clockRequestFields.hidden = false;
+            clockRequestConfirmation.hidden = true;
+            document.getElementById('clockRequestReason').value = '';
+            document.getElementById('clockRequestReason').readOnly = false;
+            clockRequestSubmit.textContent = 'Invia richiesta';
+            clockRequestError.hidden = true;
+            clockRequestDialog.showModal();
         }
 
-        async function sendTimbratura(action, lat, lon) {
-            const statusEl = document.getElementById('clockStatus');
-            statusEl.textContent = 'Invio timbratura...';
+        function getClockPosition() {
+            if (!navigator.geolocation) return Promise.resolve(null);
+            return new Promise(resolve => {
+                navigator.geolocation.getCurrentPosition(
+                    position => resolve(position.coords),
+                    () => resolve(null),
+                    { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+                );
+            });
+        }
+
+        clockRequestCancel.addEventListener('click', () => clockRequestDialog.close());
+        document.getElementById('clockRequestClose').addEventListener('click', () => clockRequestDialog.close());
+        clockRequestDialog.addEventListener('cancel', event => {
+            if (clockRequestSubmit.disabled) event.preventDefault();
+        });
+
+        document.getElementById('clockRequestForm').addEventListener('submit', async event => {
+            event.preventDefault();
+            if (clockRequestSubmit.disabled || clockRequestFields.hidden) return;
+
+            const action = requestedClockAction;
+            const reasonField = document.getElementById('clockRequestReason');
+            const reason = reasonField.value.trim();
+            clockRequestSubmit.disabled = true;
+            clockRequestCancel.disabled = true;
+            reasonField.readOnly = true;
+            clockRequestSubmit.textContent = 'Invio in corso…';
+            clockRequestError.hidden = true;
+            let retrySameRequest = false;
 
             try {
+                const coords = await getClockPosition();
                 const response = await fetch('/api/clock', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        employeeId: parseInt(currentEmpId),
+                        employeeId: parseInt(currentEmpId, 10),
                         pin: currentPin,
-                        action: action,
-                        latitude: lat,
-                        longitude: lon
+                        action,
+                        reason,
+                        submissionKey: clockSubmissionKey,
+                        latitude: coords?.latitude ?? null,
+                        longitude: coords?.longitude ?? null
                     })
                 });
 
-                if (response.status === 401) { logout(); return; }
-
-                if (response.ok) {
-                    const result = await response.json();
-                    const actionLabels = {
-                        'entrata': '🟢 Entrata',
-                        'inizio_pausa': '⏸️ Inizio Pausa',
-                        'fine_pausa': '▶️ Fine Pausa',
-                        'uscita': '🔴 Uscita',
-                        'inizio_trasferta': '🚗 Inizio Trasferta',
-                        'ritorno_trasferta': '🏠 Ritorno Trasferta'
-                    };
-                    if (result.status === 'pending') {
-                        statusEl.textContent = (actionLabels[action] || action) + ' — In attesa di approvazione admin';
-                        statusEl.className = '';
-                        statusEl.style.color = 'var(--warning)';
-                        setTimeout(() => { statusEl.textContent = ''; statusEl.style.color = ''; }, 5000);
-                    } else {
-                        statusEl.textContent = (actionLabels[action] || action) + ' Registrata!';
-                        statusEl.className = 'success';
-                        showToast((actionLabels[action] || action) + ' Registrata!', 'success');
-                        setTimeout(() => { statusEl.textContent = ''; }, 3000);
-                        loadMonthlyAttendances();
-                    }
-                } else {
-                    statusEl.textContent = 'Errore dal Server';
-                    statusEl.className = 'error';
-                    showToast('Errore durante la timbratura dal server.', 'error');
+                if (response.status === 401) {
+                    clockRequestDialog.close();
+                    logout();
+                    return;
                 }
+                if (!response.ok) {
+                    retrySameRequest = response.status >= 500;
+                    let message = 'Impossibile inviare la richiesta di marcatura.';
+                    if (retrySameRequest) {
+                        message = clockRequestRetryMessage;
+                    } else if (response.status === 400) {
+                        message = (await response.text()).trim() || message;
+                    }
+                    clockRequestError.textContent = message;
+                    clockRequestError.hidden = false;
+                    return;
+                }
+
+                const result = await response.json();
+                clockRequestTitle.textContent = response.status === 200 ? 'Richiesta già ricevuta' : 'Richiesta inviata';
+                clockRequestMessage.textContent = clockActionLabels[action] + ' · ' + result.message;
+                document.getElementById('clockStatus').textContent = clockRequestTitle.textContent + ' · ' + clockRequestMessage.textContent;
+                clockRequestFields.hidden = true;
+                clockRequestConfirmation.hidden = false;
+                clockRequestTitle.focus();
             } catch (error) {
-                statusEl.textContent = 'Errore di connessione.';
-                statusEl.className = 'error';
-                showToast('Errore di connessione durante la timbratura.', 'error');
+                retrySameRequest = true;
+                clockRequestError.textContent = clockRequestRetryMessage;
+                clockRequestError.hidden = false;
+            } finally {
+                clockRequestSubmit.disabled = false;
+                clockRequestCancel.disabled = false;
+                reasonField.readOnly = retrySameRequest;
+                clockRequestSubmit.textContent = retrySameRequest ? 'Riprova' : 'Invia richiesta';
             }
-        }
+        });
 
         function changeMonth(delta) {
             customRangeStart = null;

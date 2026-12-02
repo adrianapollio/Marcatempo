@@ -164,13 +164,11 @@ func setupOIDCTest(t *testing.T) (*testOIDCProvider, identitylink.Decision) {
 	db := openBadgeHistoryActiveTestDB(t)
 	withActiveBadgeHistoryDB(t, db)
 	_, err := db.Exec(`ALTER TABLE employees ADD COLUMN pin TEXT;
-		UPDATE employees SET is_admin=0, pin='synthetic-pin';
-		CREATE TABLE pending_validations (
-			id INTEGER PRIMARY KEY AUTOINCREMENT, employee_id INTEGER, employee_name TEXT,
-			timestamp TEXT, action TEXT, status_code INTEGER, latitude REAL, longitude REAL,
-			status TEXT DEFAULT 'pending', created_at TEXT, reviewed_by INTEGER, reviewed_at TEXT
-		);`)
+		UPDATE employees SET is_admin=0, pin='synthetic-pin';`)
 	if err != nil {
+		t.Fatal(err)
+	}
+	if err := migrateClockRequests(db); err != nil {
 		t.Fatal(err)
 	}
 	cfg := oidcConfig{Enabled: true, Scope: identitylink.Scope{Environment: "test", SourceID: "napoli-prod", Issuer: provider.server.URL},

@@ -1924,3 +1924,418 @@ button:active {
         top: 76px;
     }
 }
+
+.validation-section {
+    margin-bottom: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.validation-section summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 16px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.validation-section summary::-webkit-details-marker {
+    display: none;
+}
+
+.validation-section summary::after {
+    content: "";
+    flex: 0 0 8px;
+    height: 8px;
+    margin: -4px 2px 0 4px;
+    border: solid var(--text-secondary);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.validation-section[open] summary::after {
+    margin-top: 4px;
+    transform: rotate(225deg);
+}
+
+.validation-section summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -3px;
+    border-radius: 12px;
+}
+
+.validation-section-title {
+    flex: 1;
+    font-weight: 700;
+}
+
+.validation-section-body {
+    padding: 0 16px 16px;
+}
+
+.validation-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+
+.validation-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+}
+
+.validation-toolbar select,
+.validation-dialog textarea {
+    padding: 8px 10px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--input-text);
+    font: inherit;
+}
+
+.validation-toolbar select {
+    width: auto;
+    min-height: 40px;
+}
+
+.validation-toolbar button,
+.validation-open {
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 500;
+    text-transform: none;
+}
+
+.validation-list-status {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.validation-table {
+    min-width: 0;
+}
+
+.validation-table thead th {
+    background: var(--bg);
+}
+
+.validation-table tbody td {
+    padding: 10px 16px;
+}
+
+@media (min-width: 769px) {
+    .validation-table .validation-employee-heading {
+        min-width: 8.5rem;
+    }
+}
+
+.validation-employee {
+    display: block;
+    font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.validation-mobile-summary {
+    display: none;
+}
+
+.validation-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: var(--bg);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.validation-status[data-status="pending"] {
+    background: var(--warning-light);
+    color: var(--text-dark);
+    border: 1px solid var(--warning);
+}
+
+.validation-status[data-status="approved"] {
+    background: color-mix(in srgb, var(--success) 9%, var(--card-bg));
+    border: 1px solid var(--success);
+}
+
+.validation-status[data-status="rejected"] {
+    background: color-mix(in srgb, var(--danger) 9%, var(--card-bg));
+    border: 1px solid var(--danger);
+}
+
+.validation-reason-preview {
+    display: -webkit-box;
+    min-width: 80px;
+    max-width: 360px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.validation-pagination {
+    padding: 12px 0 0;
+    gap: 10px;
+    border: 0;
+}
+
+.validation-pagination button {
+    width: auto;
+    height: auto;
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font: inherit;
+    text-transform: none;
+}
+
+.validation-section :is(button, select):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.validation-section [hidden],
+.validation-dialog [hidden] {
+    display: none;
+}
+
+.validation-dialog {
+    width: min(530px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text-dark);
+    box-shadow: var(--shadow-xl);
+}
+
+.validation-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.validation-dialog .modal-title {
+    margin-top: 0;
+}
+
+.validation-dialog .modal-title:focus {
+    outline: none;
+}
+
+.validation-dialog-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.validation-dialog-summary {
+    margin: 2px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.validation-details {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.validation-details dt {
+    font-weight: 600;
+}
+
+.validation-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.validation-dialog textarea {
+    display: block;
+    width: 100%;
+    resize: vertical;
+}
+
+.validation-dialog .form-group {
+    margin-bottom: 14px;
+}
+
+.validation-dialog .form-group label {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: normal;
+}
+
+.validation-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.validation-confirmation {
+    justify-content: flex-end;
+}
+
+.validation-confirmation p {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.validation-action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.validation-action-group .modal-btn {
+    min-height: 40px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    text-transform: none;
+}
+
+.validation-save {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.validation-danger {
+    border: 1px solid var(--danger);
+    background: var(--card-bg);
+    color: var(--danger);
+}
+
+.validation-approve {
+    background: var(--success);
+    color: white;
+}
+
+.validation-save:hover,
+.validation-dialog .modal-btn.cancel:hover {
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.validation-danger:hover {
+    background: color-mix(in srgb, var(--danger) 8%, var(--card-bg));
+}
+
+.validation-approve:hover {
+    background: color-mix(in srgb, var(--success) 88%, black);
+}
+
+.validation-dialog :is(button, textarea):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.validation-dialog-actions button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.validation-error {
+    color: var(--danger);
+    margin: 0 0 12px;
+}
+
+@media (max-width: 768px) {
+    .validation-section summary {
+        padding-inline: 10px;
+    }
+
+    .validation-section-body {
+        padding-inline: 10px;
+    }
+
+    .validation-table {
+        table-layout: fixed;
+    }
+
+    .validation-table :is(th, td):first-child {
+        position: static;
+        min-width: 0;
+        max-width: none;
+        white-space: normal;
+    }
+
+    .validation-table thead th:first-child {
+        background: var(--bg);
+    }
+
+    .validation-table .validation-desktop-column {
+        display: none;
+    }
+
+    .validation-table .validation-status-heading {
+        width: 90px;
+    }
+
+    .validation-table .validation-actions-heading {
+        width: 86px;
+    }
+
+    .validation-table :is(thead th, tbody td) {
+        padding: 8px 6px;
+    }
+
+    .validation-mobile-summary {
+        display: flex;
+        flex-direction: column;
+        margin-top: 2px;
+        color: var(--text-secondary);
+        line-height: 1.4;
+    }
+
+    .validation-section button,
+    .validation-action-group .modal-btn,
+    .validation-toolbar select {
+        min-height: 44px;
+    }
+
+    .validation-dialog textarea {
+        font-size: max(16px, 1rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .validation-dialog {
+        padding: 16px;
+    }
+
+    .validation-action-group {
+        width: 100%;
+    }
+
+    .validation-action-group .modal-btn {
+        flex: 1;
+    }
+}

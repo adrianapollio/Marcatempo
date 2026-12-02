@@ -62,21 +62,6 @@ type SystemAdminBootstrapStatus struct {
 	RecoveryCommand             string `json:"recovery_command"`
 }
 
-type PendingValidation struct {
-	ID           int        `json:"id"`
-	EmployeeID   int        `json:"employee_id"`
-	EmployeeName string     `json:"employee_name"`
-	Timestamp    time.Time  `json:"timestamp"`
-	Action       string     `json:"action"`
-	StatusCode   int        `json:"status_code"`
-	Latitude     *float64   `json:"latitude"`
-	Longitude    *float64   `json:"longitude"`
-	Status       string     `json:"status"`
-	CreatedAt    time.Time  `json:"created_at"`
-	ReviewedBy   *int       `json:"reviewed_by"`
-	ReviewedAt   *time.Time `json:"reviewed_at"`
-}
-
 type DeviceAggregate struct {
 	DeviceID             int        `json:"device_id"`
 	RawCount             int        `json:"raw_count"`
@@ -182,20 +167,6 @@ func InitDB() {
 		created_at DATETIME NOT NULL,
 		UNIQUE(alias_employee_id)
 	);
-	CREATE TABLE IF NOT EXISTS pending_validations (
-		id INTEGER PRIMARY KEY AUTOINCREMENT,
-		employee_id INTEGER NOT NULL,
-		employee_name TEXT NOT NULL DEFAULT '',
-		timestamp DATETIME NOT NULL,
-		action TEXT NOT NULL,
-		status_code INTEGER NOT NULL DEFAULT 0,
-		latitude REAL,
-		longitude REAL,
-		status TEXT NOT NULL DEFAULT 'pending',
-		created_at DATETIME NOT NULL,
-		reviewed_by INTEGER,
-		reviewed_at DATETIME
-	);
 	CREATE TABLE IF NOT EXISTS device_raw_records (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
 		device_id INTEGER NOT NULL,
@@ -222,6 +193,9 @@ func InitDB() {
 	_, err = DB.Exec(createTableQuery)
 	if err != nil {
 		log.Fatalf("Impossibile creare le tabelle: %v", err)
+	}
+	if err := migrateClockRequests(DB); err != nil {
+		log.Fatalf("Impossibile aggiornare le richieste di marcatura: %v", err)
 	}
 
 	_, _ = DB.Exec("ALTER TABLE records ADD COLUMN status_code INTEGER NOT NULL DEFAULT 0")
@@ -1949,64 +1923,6 @@ func GetEmployeeRangeRecords(employeeID int, startDate string, endDate string) (
 	return filtered, nil
 }
 
-func InsertPendingValidation(employeeID int, employeeName string, timestamp time.Time, action string, statusCode int, lat, lon *float64) error {
-	query := `INSERT INTO pending_validations (employee_id, employee_name, timestamp, action, status_code, latitude, longitude, status, created_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)`
-	_, err := DB.Exec(query, employeeID, employeeName, timestamp.Format(time.RFC3339), action, statusCode, lat, lon, time.Now().Format(time.RFC3339))
-	return err
-}
-
-func GetPendingValidations(status string) ([]PendingValidation, error) {
-	query := `SELECT id, employee_id, employee_name, timestamp, action, status_code, latitude, longitude, status, created_at, reviewed_by, reviewed_at
-		FROM pending_validations`
-	var args []interface{}
-
-	if status != "" {
-		query += " WHERE status = ?"
-		args = append(args, status)
-	}
-	query += " ORDER BY created_at DESC"
-
-	rows, err := DB.Query(query, args...)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-
-	var validations []PendingValidation
-	for rows.Next() {
-		var v PendingValidation
-		var timestampStr, createdAtStr string
-		var reviewedAtStr sql.NullString
-		var reviewedBy sql.NullInt64
-
-		err := rows.Scan(&v.ID, &v.EmployeeID, &v.EmployeeName, &timestampStr, &v.Action, &v.StatusCode,
-			&v.Latitude, &v.Longitude, &v.Status, &createdAtStr, &reviewedBy, &reviewedAtStr)
-		if err != nil {
-			return nil, err
-		}
-
-		if t, e := time.Parse(time.RFC3339, timestampStr); e == nil {
-			v.Timestamp = t
-		}
-		if t, e := time.Parse(time.RFC3339, createdAtStr); e == nil {
-			v.CreatedAt = t
-		}
-		if reviewedBy.Valid {
-			val := int(reviewedBy.Int64)
-			v.ReviewedBy = &val
-		}
-		if reviewedAtStr.Valid {
-			if t, e := time.Parse(time.RFC3339, reviewedAtStr.String); e == nil {
-				v.ReviewedAt = &t
-			}
-		}
-
-		validations = append(validations, v)
-	}
-	return validations, nil
-}
-
 func GetRecordByID(id int) (Record, error) {
 	query := `SELECT id, employee_id, employee_name, timestamp, action, status_code, source, latitude, longitude FROM records WHERE id = ?`
 	var r Record
@@ -2093,56 +2009,6 @@ func GetRecordHasDeviceEquivalent(employeeID int, timestamp time.Time, action st
 		}
 	}
 	return false
-}
-
-func ApproveValidation(validationID int, adminID int) error {
-	var v PendingValidation
-	var timestampStr string
-	err := DB.QueryRow(`SELECT id, employee_id, employee_name, timestamp, action, status_code, latitude, longitude, status
-		FROM pending_validations WHERE id = ?`, validationID).Scan(
-		&v.ID, &v.EmployeeID, &v.EmployeeName, &timestampStr, &v.Action, &v.StatusCode, &v.Latitude, &v.Longitude, &v.Status)
-	if err != nil {
-		return fmt.Errorf("validazione non trovata: %w", err)
-	}
-	if v.Status != "pending" {
-		return fmt.Errorf("la validazione è già stata gestita (stato: %s)", v.Status)
-	}
-
-	if t, e := time.Parse(time.RFC3339, timestampStr); e == nil {
-		v.Timestamp = t
-	}
-
-	inserted, err := InsertRecord(v.EmployeeID, v.EmployeeName, v.Timestamp, v.Action, v.StatusCode, "web", v.Latitude, v.Longitude)
-	if errors.Is(err, ErrDuplicateRecord) {
-		return fmt.Errorf("esiste gia una marcatura web/manuale con gli stessi dati")
-	}
-	if err != nil {
-		return fmt.Errorf("errore inserimento record approvato: %w", err)
-	}
-	if !inserted {
-		return fmt.Errorf("esiste gia una marcatura web/manuale con gli stessi dati")
-	}
-
-	now := time.Now().Format(time.RFC3339)
-	_, err = DB.Exec(`UPDATE pending_validations SET status = 'approved', reviewed_by = ?, reviewed_at = ? WHERE id = ?`,
-		adminID, now, validationID)
-	return err
-}
-
-func RejectValidation(validationID int, adminID int) error {
-	var status string
-	err := DB.QueryRow(`SELECT status FROM pending_validations WHERE id = ?`, validationID).Scan(&status)
-	if err != nil {
-		return fmt.Errorf("validazione non trovata: %w", err)
-	}
-	if status != "pending" {
-		return fmt.Errorf("la validazione è già stata gestita (stato: %s)", status)
-	}
-
-	now := time.Now().Format(time.RFC3339)
-	_, err = DB.Exec(`UPDATE pending_validations SET status = 'rejected', reviewed_by = ?, reviewed_at = ? WHERE id = ?`,
-		adminID, now, validationID)
-	return err
 }
 
 type CustomHoliday struct {

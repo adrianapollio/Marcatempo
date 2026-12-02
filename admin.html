@@ -27,6 +27,67 @@
         </div>
     </div>
 
+    <dialog class="validation-dialog" id="validationDialog" aria-labelledby="validationDialogTitle">
+        <form id="validationForm">
+            <h2 class="modal-title" id="validationDialogTitle" tabindex="-1" autofocus>Richiesta di marcatura</h2>
+            <div class="validation-dialog-heading">
+                <div>
+                    <strong id="validationDialogEmployee"></strong>
+                    <p class="validation-dialog-summary" id="validationDialogSummary"></p>
+                </div>
+                <span class="validation-status" id="validationDialogStatus"></span>
+            </div>
+            <dl class="validation-details">
+                <div>
+                    <dt>Motivazione del dipendente</dt>
+                    <dd id="validationReason"></dd>
+                </div>
+                <div id="validationDuplicateInfo" hidden>
+                    <dt>Duplicato</dt>
+                    <dd>Esiste già una marcatura con gli stessi dati.</dd>
+                </div>
+                <div id="validationLocation" hidden>
+                    <dt>Posizione GPS</dt>
+                    <dd><a id="validationMap" target="_blank" rel="noopener noreferrer">Apri mappa</a></dd>
+                </div>
+                <div id="validationReview" hidden>
+                    <dt>Decisione registrata</dt>
+                    <dd id="validationReviewer"></dd>
+                </div>
+            </dl>
+            <div class="form-group">
+                <label for="validationNotes">Annotazioni</label>
+                <textarea id="validationNotes" rows="2" maxlength="1000"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="validationJustification">Giustificativo</label>
+                <textarea id="validationJustification" rows="2" maxlength="1000"></textarea>
+            </div>
+            <p class="validation-error" id="validationDialogError" role="alert" hidden></p>
+            <div class="validation-dialog-actions" id="validationDetailsActions">
+                <div class="validation-action-group">
+                    <button type="button" class="modal-btn cancel" id="validationClose">Chiudi</button>
+                    <button type="submit" class="modal-btn validation-save" value="save">Salva dettagli</button>
+                </div>
+                <div class="validation-action-group" id="validationDecisionActions">
+                    <button type="button" class="modal-btn validation-danger" data-decision="reject">Rifiuta</button>
+                    <button type="button" class="modal-btn validation-danger" id="validationDiscardDuplicate"
+                        data-decision="discard-duplicate" hidden>Elimina duplicato</button>
+                    <button type="button" class="modal-btn validation-approve" id="validationApprove"
+                        data-decision="approve">Approva</button>
+                </div>
+            </div>
+            <div class="validation-dialog-actions validation-confirmation" id="validationConfirmation" hidden>
+                <p id="validationConfirmationMessage" role="status"></p>
+                <div class="validation-action-group">
+                    <button type="button" class="modal-btn cancel" id="validationBackToDetails"
+                        aria-describedby="validationConfirmationMessage">Indietro</button>
+                    <button type="submit" class="modal-btn" id="validationConfirmDecision"></button>
+                </div>
+            </div>
+        </form>
+    </dialog>
+
     <div class="modal-overlay" id="manualClockModal">
         <div class="modal-content">
             <div class="modal-title">Aggiungi Marcatura Manuale</div>
@@ -273,6 +334,48 @@
 
             <div id="dashboardScreen" class="active-screen">
 
+                <details class="validation-section" id="validationSection">
+                    <summary>
+                        <span class="validation-section-title">Richieste di marcatura</span>
+                        <span id="validationCountBadge" class="validation-status" data-status="pending" hidden></span>
+                    </summary>
+                    <div class="validation-section-body">
+                        <div class="validation-toolbar">
+                            <div class="validation-filter">
+                                <label for="validationStatusFilter">Stato</label>
+                                <select id="validationStatusFilter">
+                                    <option value="">Tutte</option>
+                                    <option value="pending">In attesa</option>
+                                    <option value="approved">Approvate</option>
+                                    <option value="rejected">Rifiutate</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn-secondary" id="validationRefresh">Aggiorna</button>
+                        </div>
+                        <p id="validationListStatus" class="validation-list-status" role="status">Caricamento delle richieste…</p>
+                        <div class="table-container" id="validationTableContainer" hidden>
+                            <table class="attendance-table validation-table" aria-label="Richieste di marcatura" id="validationTable">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="validation-employee-heading">Dipendente</th>
+                                        <th scope="col" class="validation-desktop-column">Data e ora</th>
+                                        <th scope="col" class="validation-desktop-column">Marcatura</th>
+                                        <th scope="col" class="validation-status-heading">Stato</th>
+                                        <th scope="col" class="validation-desktop-column">Motivazione</th>
+                                        <th scope="col" class="validation-actions-heading">Azioni</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="validationBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="pagination validation-pagination" id="validationPagination" hidden>
+                            <button type="button" id="validationPrev">Precedente</button>
+                            <span id="validationPage"></span>
+                            <button type="button" id="validationNext">Successiva</button>
+                        </div>
+                    </div>
+                </details>
+
                 <div class="filters-bar">
                     <div class="filters-primary-row">
                         <div class="filter-item filter-item-period">
@@ -369,41 +472,6 @@
 
                         <button class="btn-secondary" onclick="resetFilters()" style="white-space: nowrap;">Reset
                             Filtri</button>
-                    </div>
-                </div>
-
-                <div class="validation-section" id="validationSection"
-                    style="display: none; margin-bottom: 25px; background: var(--warning-light); border: 1px solid var(--warning); border-radius: 8px; padding: 20px;">
-                    <div
-                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                        <h3 style="margin: 0; color: var(--warning); display: flex; align-items: center; gap: 8px;">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path
-                                    d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
-                                </path>
-                                <line x1="12" y1="9" x2="12" y2="13"></line>
-                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                            </svg>
-                            Richieste di Validazione Pendenti
-                            <span id="validationCountBadge"
-                                style="background: var(--warning); color: white; border-radius: 12px; padding: 2px 8px; font-size: 14px; margin-left: 10px;">0</span>
-                        </h3>
-                    </div>
-                    <div class="table-container" style="border-color: var(--warning); background: var(--card-bg);">
-                        <table class="attendance-table" id="validationTable">
-                            <thead style="background: rgba(237, 108, 2, 0.05);">
-                                <tr>
-                                    <th>Dipendente</th>
-                                    <th>Data e Ora</th>
-                                    <th>Tipo Marcatura</th>
-                                    <th>Posizione GPS</th>
-                                    <th style="text-align: right;">Azioni</th>
-                                </tr>
-                            </thead>
-                            <tbody id="validationBody">
-                            </tbody>
-                        </table>
                     </div>
                 </div>
 
@@ -1032,76 +1100,316 @@
 
 
 
-        async function loadPendingValidations() {
+        const validationStatusLabels = {
+            pending: 'In attesa',
+            approved: 'Approvata',
+            rejected: 'Rifiutata'
+        };
+        const validationDecisionCopy = {
+            approve: {
+                label: 'Conferma approvazione',
+                message: 'La marcatura comparirà nel registro presenze.'
+            },
+            reject: {
+                label: 'Conferma rifiuto',
+                message: 'La richiesta sarà archiviata come rifiutata.'
+            },
+            'discard-duplicate': {
+                label: 'Conferma eliminazione',
+                message: 'La richiesta duplicata sarà rimossa dallo storico.'
+            }
+        };
+        const validationActionLabels = {
+            entrata: 'Entrata',
+            uscita: 'Uscita',
+            inizio_pausa: 'Inizio pausa',
+            fine_pausa: 'Fine pausa',
+            inizio_trasferta: 'Inizio trasferta',
+            ritorno_trasferta: 'Ritorno trasferta'
+        };
+        const validationDateFormat = new Intl.DateTimeFormat('it-IT', {
+            dateStyle: 'short', timeStyle: 'medium', timeZone: 'Europe/Rome'
+        });
+        const validationCompactDateFormat = new Intl.DateTimeFormat('it-IT', {
+            dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Rome'
+        });
+        const validationFilter = document.getElementById('validationStatusFilter');
+        const validationBody = document.getElementById('validationBody');
+        const validationPrev = document.getElementById('validationPrev');
+        const validationNext = document.getElementById('validationNext');
+        const validationDialog = document.getElementById('validationDialog');
+        const validationForm = document.getElementById('validationForm');
+        const validationNotes = document.getElementById('validationNotes');
+        const validationJustification = document.getElementById('validationJustification');
+        const validationDialogError = document.getElementById('validationDialogError');
+        const validationDetailsActions = document.getElementById('validationDetailsActions');
+        const validationDecisionActions = document.getElementById('validationDecisionActions');
+        const validationConfirmation = document.getElementById('validationConfirmation');
+        const validationConfirmDecision = document.getElementById('validationConfirmDecision');
+        const validationBackToDetails = document.getElementById('validationBackToDetails');
+        let validationRequests = [];
+        let validationPageCursors = [0];
+        let validationNextCursor = 0;
+        let validationListKey = '';
+        let validationLoadVersion = 0;
+        let validationRowsMarkup = '';
+        let selectedValidation = null;
+        let validationDecisionTrigger = null;
+        let updatingValidation = false;
+
+        function validationActionLabel(action) {
+            const normalized = normalizeAttendanceAction(action);
+            return Object.hasOwn(validationActionLabels, normalized) ? validationActionLabels[normalized] : action;
+        }
+
+        function validationStatusLabel(status) {
+            return Object.hasOwn(validationStatusLabels, status) ? validationStatusLabels[status] : status;
+        }
+
+        function showValidationDuplicate(duplicate) {
+            document.getElementById('validationDuplicateInfo').hidden = !duplicate;
+            document.getElementById('validationDiscardDuplicate').hidden = !duplicate;
+            document.getElementById('validationApprove').hidden = Boolean(duplicate);
+        }
+
+        function renderClockRequestRow(request) {
+            const employee = escapeHtml(request.employee_name || ('ID ' + request.employee_id));
+            const action = escapeHtml(validationActionLabel(request.action));
+            const timestamp = new Date(request.timestamp);
+            const formattedDate = validationDateFormat.format(timestamp);
+            const compactDate = validationCompactDateFormat.format(timestamp);
+            return `
+                <tr>
+                    <td>
+                        <span class="validation-employee">${employee}</span>
+                        <small class="validation-mobile-summary">
+                            <span>${action}</span>
+                            <time datetime="${escapeHtml(request.timestamp)}">${compactDate}</time>
+                        </small>
+                    </td>
+                    <td class="validation-desktop-column">${formattedDate}</td>
+                    <td class="validation-desktop-column">${action}</td>
+                    <td><span class="validation-status" data-status="${escapeHtml(request.status)}">${escapeHtml(validationStatusLabel(request.status))}</span></td>
+                    <td class="validation-desktop-column"><span class="validation-reason-preview">${escapeHtml(request.reason || '—')}</span></td>
+                    <td><button type="button" class="btn-secondary validation-open" data-id="${request.id}"
+                        aria-label="Dettagli per ${employee}, ${action}, ${formattedDate}">Dettagli</button></td>
+                </tr>
+            `;
+        }
+
+        async function loadClockRequests() {
+            const version = ++validationLoadVersion;
+            const params = new URLSearchParams({ status: validationFilter.value });
+            const cursor = validationPageCursors[validationPageCursors.length - 1];
+            if (cursor) params.set('before_id', cursor);
+            const listStatus = document.getElementById('validationListStatus');
+            const listKey = params.toString();
+            if (listKey !== validationListKey) {
+                validationListKey = listKey;
+                document.getElementById('validationTableContainer').hidden = true;
+                document.getElementById('validationPagination').hidden = true;
+                listStatus.textContent = 'Caricamento delle richieste…';
+                listStatus.hidden = false;
+            }
+            validationPrev.disabled = true;
+            validationNext.disabled = true;
+
             try {
-                const res = await fetch('/api/admin/pending-validations?status=pending');
-
+                const res = await fetch('/api/admin/clock-requests?' + params);
+                if (version !== validationLoadVersion) return;
                 if (res.status === 401) { logout(); return; }
-                const validations = await res.json() || [];
+                if (!res.ok) throw new Error('Impossibile caricare le richieste di marcatura.');
+                const data = await res.json();
+                if (version !== validationLoadVersion) return;
 
-                const section = document.getElementById('validationSection');
-                const badge = document.getElementById('validationCountBadge');
-                const tbody = document.getElementById('validationBody');
-
-                if (validations.length === 0) {
-                    section.style.display = 'none';
+                if (!data.requests.length && validationPageCursors.length > 1) {
+                    validationPageCursors.pop();
+                    loadClockRequests();
                     return;
                 }
 
-                section.style.display = 'block';
-                badge.textContent = validations.length;
-
-                const actionLabels = {
-                    'entrata': 'Entrata',
-                    'inizio_pausa': 'Inizio Pausa',
-                    'fine_pausa': 'Fine Pausa',
-                    'uscita': 'Uscita',
-                    'inizio_trasferta': 'Inizio Trasferta',
-                    'ritorno_trasferta': 'Ritorno Trasferta'
-                };
-
-                const dateRenderer = new Intl.DateTimeFormat('it-IT', {
-                    day: '2-digit', month: '2-digit', year: 'numeric',
-                    hour: '2-digit', minute: '2-digit', second: '2-digit'
-                });
-
-                tbody.innerHTML = validations.map(v => {
-                    const actionName = actionLabels[v.action] || v.action;
-                    const dateObj = new Date(v.timestamp);
-                    const formattedDate = dateRenderer.format(dateObj);
-
-                    let gpsText = 'Non disponibile';
-                    if (v.latitude != null && v.longitude != null) {
-                        gpsText = `<a href="https://maps.google.com/?q=${v.latitude},${v.longitude}" target="_blank" style="color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 4px;">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                            Mappa
-                        </a>`;
+                const badge = document.getElementById('validationCountBadge');
+                badge.hidden = data.pending_count === 0;
+                badge.textContent = data.pending_count + ' in attesa';
+                validationRequests = data.requests;
+                if (validationDialog.open && selectedValidation) {
+                    const currentRequest = validationRequests.find(request => request.id === selectedValidation.id);
+                    if (currentRequest) {
+                        validationDecisionActions.hidden = currentRequest.status !== 'pending';
+                        showValidationDuplicate(currentRequest.duplicate);
                     }
-
-                    return `
-                        <tr>
-                            <td style="font-weight: 500;">${v.employee_name || 'ID: ' + v.employee_id}</td>
-                            <td>${formattedDate}</td>
-                            <td><span style="background: var(--bg); padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border); font-size: 12px; font-weight: 500;">${actionName}</span></td>
-                            <td>${gpsText}</td>
-                            <td style="text-align: right;">
-                                <div style="display: flex; gap: 8px; justify-content: flex-end;">
-                                    <button style="background: var(--success); color: white; padding: 6px 12px; border-radius: 4px; border: none; font-size: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 4px;" onclick="handleValidationAction(${v.id}, 'approve')">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Approva
-                                    </button>
-                                    <button style="background: var(--danger); color: white; padding: 6px 12px; border-radius: 4px; border: none; font-size: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 4px;" onclick="handleValidationAction(${v.id}, 'reject')">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Rifiuta
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    `;
-                }).join('');
-
-            } catch (err) {
-                console.error("Errore recupero validazioni:", err);
+                }
+                validationNextCursor = data.next_before_id;
+                const rowsMarkup = validationRequests.map(renderClockRequestRow).join('');
+                if (rowsMarkup !== validationRowsMarkup) {
+                    const focusedId = validationBody.contains(document.activeElement) ? document.activeElement.dataset.id : null;
+                    validationRowsMarkup = rowsMarkup;
+                    validationBody.innerHTML = rowsMarkup;
+                    if (focusedId) {
+                        const button = validationBody.querySelector(`button[data-id="${focusedId}"]`) || validationFilter;
+                        button.focus({ preventScroll: true });
+                    }
+                }
+                document.getElementById('validationTableContainer').hidden = !validationRequests.length;
+                document.getElementById('validationPagination').hidden = validationPageCursors.length === 1 && !validationNextCursor;
+                document.getElementById('validationPage').textContent = 'Pagina ' + validationPageCursors.length;
+                validationPrev.disabled = validationPageCursors.length === 1;
+                validationNext.disabled = !validationNextCursor;
+                listStatus.textContent = validationRequests.length ? '' : 'Nessuna richiesta per lo stato selezionato.';
+                listStatus.hidden = Boolean(validationRequests.length);
+            } catch (error) {
+                if (version !== validationLoadVersion) return;
+                listStatus.textContent = 'Impossibile caricare le richieste di marcatura. Premi Aggiorna per riprovare.';
+                listStatus.hidden = false;
             }
         }
+
+        validationFilter.addEventListener('change', () => {
+            validationPageCursors = [0];
+            loadClockRequests();
+        });
+        document.getElementById('validationRefresh').addEventListener('click', loadClockRequests);
+        validationPrev.addEventListener('click', () => {
+            validationPageCursors.pop();
+            loadClockRequests();
+        });
+        validationNext.addEventListener('click', () => {
+            validationPageCursors.push(validationNextCursor);
+            loadClockRequests();
+        });
+
+        validationBody.addEventListener('click', event => {
+            const button = event.target.closest('button[data-id]');
+            if (!button) return;
+            selectedValidation = validationRequests.find(request => request.id === Number(button.dataset.id));
+            if (!selectedValidation) return;
+
+            const request = selectedValidation;
+            document.getElementById('validationDialogEmployee').textContent = request.employee_name || ('ID ' + request.employee_id);
+            document.getElementById('validationDialogSummary').textContent = [
+                validationActionLabel(request.action),
+                validationDateFormat.format(new Date(request.timestamp))
+            ].join(' · ');
+            const status = document.getElementById('validationDialogStatus');
+            status.dataset.status = request.status;
+            status.textContent = validationStatusLabel(request.status);
+            document.getElementById('validationReason').textContent = request.reason || 'Nessuna motivazione';
+
+            const hasPosition = request.latitude != null && request.longitude != null;
+            document.getElementById('validationLocation').hidden = !hasPosition;
+            if (hasPosition) {
+                document.getElementById('validationMap').href =
+                    'https://maps.google.com/?q=' + encodeURIComponent(request.latitude + ',' + request.longitude);
+            }
+            document.getElementById('validationReview').hidden = !request.reviewed_at;
+            if (request.reviewed_at) {
+                const reviewer = request.reviewed_by === 0 ? 'Amministratore di sistema'
+                    : request.reviewer_name || (request.reviewed_by ? 'ID ' + request.reviewed_by : '');
+                document.getElementById('validationReviewer').textContent =
+                    [reviewer, validationDateFormat.format(new Date(request.reviewed_at))].filter(Boolean).join(' · ');
+            }
+
+            validationNotes.value = request.admin_notes;
+            validationJustification.value = request.justification;
+            validationDecisionActions.hidden = request.status !== 'pending';
+            showValidationDuplicate(request.duplicate);
+            validationDetailsActions.hidden = false;
+            validationConfirmation.hidden = true;
+            validationDecisionTrigger = null;
+            validationDialogError.hidden = true;
+            validationDialog.showModal();
+        });
+
+        validationDecisionActions.addEventListener('click', event => {
+            const button = event.target.closest('button[data-decision]');
+            if (!button) return;
+
+            const action = button.dataset.decision;
+            const approving = action === 'approve';
+            const copy = validationDecisionCopy[action];
+            validationDecisionTrigger = button;
+            validationConfirmDecision.value = action;
+            validationConfirmDecision.textContent = copy.label;
+            validationConfirmDecision.classList.toggle('validation-approve', approving);
+            validationConfirmDecision.classList.toggle('validation-danger', !approving);
+            document.getElementById('validationConfirmationMessage').textContent = copy.message;
+            validationDetailsActions.hidden = true;
+            validationConfirmation.hidden = false;
+            validationBackToDetails.focus();
+        });
+
+        function returnToValidationDetails() {
+            validationConfirmation.hidden = true;
+            validationDetailsActions.hidden = false;
+            validationDecisionTrigger?.focus();
+            validationDecisionTrigger = null;
+        }
+
+        validationBackToDetails.addEventListener('click', returnToValidationDetails);
+        document.getElementById('validationClose').addEventListener('click', () => validationDialog.close());
+        validationDialog.addEventListener('cancel', event => {
+            if (updatingValidation) {
+                event.preventDefault();
+            } else if (!validationConfirmation.hidden) {
+                event.preventDefault();
+                returnToValidationDetails();
+            }
+        });
+
+        validationForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (updatingValidation || !selectedValidation) return;
+
+            const action = event.submitter?.value || 'save';
+            if (action !== 'save' && validationConfirmation.hidden) return;
+            const savingNotes = action === 'save';
+            const request = selectedValidation;
+            const payload = { id: request.id };
+            if (validationNotes.value !== request.admin_notes) payload.admin_notes = validationNotes.value;
+            if (validationJustification.value !== request.justification) payload.justification = validationJustification.value;
+            const buttons = [...validationForm.querySelectorAll('button')];
+            updatingValidation = true;
+            buttons.forEach(button => { button.disabled = true; });
+            validationNotes.readOnly = true;
+            validationJustification.readOnly = true;
+            validationDialogError.hidden = true;
+
+            try {
+                const endpoint = savingNotes ? '/api/admin/clock-request-notes' : '/api/admin/' + action + '-validation';
+                const res = await fetch(endpoint, {
+                    method: savingNotes ? 'PATCH' : 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.status === 401) { logout(); return; }
+                if (!res.ok) {
+                    validationDialogError.textContent = [400, 404, 409].includes(res.status)
+                        ? (await res.text()).trim()
+                        : 'Impossibile aggiornare la richiesta di marcatura.';
+                    validationDialogError.hidden = false;
+                    if (res.status === 409) {
+                        returnToValidationDetails();
+                        loadClockRequests();
+                    }
+                    return;
+                }
+
+                const result = await res.json();
+                validationDialog.close();
+                showToast(result.message, 'success');
+                loadClockRequests();
+                if (action === 'approve') loadAdminAttendances();
+            } catch (error) {
+                validationDialogError.textContent = 'Errore di connessione durante il salvataggio.';
+                validationDialogError.hidden = false;
+            } finally {
+                updatingValidation = false;
+                validationNotes.readOnly = false;
+                validationJustification.readOnly = false;
+                buttons.forEach(button => { button.disabled = false; });
+            }
+        });
 
         let pendingValidationAction = null;
         let pendingCancelAction = null;
@@ -1129,48 +1437,6 @@
             }
             pendingValidationAction = null;
             pendingCancelAction = null;
-        }
-
-        async function handleValidationAction(id, action) {
-            const isApprove = action === 'approve';
-
-            showCustomConfirm(
-                `Sei sicuro di voler ${isApprove ? 'approvare' : 'rifiutare'} questa marcatura?`,
-                isApprove ? "Approva Marcatura" : "Rifiuta Marcatura",
-                isApprove ? "Approva" : "Rifiuta",
-                isApprove ? "var(--success)" : "var(--danger)",
-                async () => {
-                    const endpoint = `/api/admin/${action}-validation`;
-
-                    try {
-                        const res = await fetch(endpoint, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json'
-                            },
-                            body: JSON.stringify({
-                                id: id,
-                                adminId: parseInt(storedAdminId) || 0
-                            })
-                        });
-
-                        if (res.status === 401) { logout(); return; }
-
-                        if (res.ok) {
-                            showToast(isApprove ? "Marcatura approvata!" : "Marcatura rifiutata!", "success");
-                            loadPendingValidations();
-                            if (action === 'approve') {
-                                loadAdminAttendances();
-                            }
-                        } else {
-                            const data = await res.json();
-                            showToast("Errore: " + (data.message || res.statusText), "error");
-                        }
-                    } catch (err) {
-                        showToast("Errore di connessione al server", "error");
-                    }
-                }
-            );
         }
 
         function openManualClockModal() {
@@ -3163,13 +3429,13 @@
 
             updateMonthDisplay();
             loadAdminAttendances();
-            loadPendingValidations();
+            loadClockRequests();
             await pollManualSyncStatus(false);
             if (isManualSyncRunning) {
                 startManualSyncPolling();
             }
 
-            setInterval(loadPendingValidations, 30000);
+            setInterval(loadClockRequests, 30000);
         });
         let editDateInstance = null;
         let editTimeInstance = null;

@@ -6,7 +6,6 @@
     --danger: #d32f2f;
     --warning: #ed6c02;
     --info: #0288d1;
-    --travel: #6f42c1;
 
     --text-dark: #1a1c1e;
     --text-secondary: #42474e;
@@ -320,9 +319,15 @@ button:active {
     font-size: 24px;
 }
 
+.welcome p {
+    margin: 5px 0 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+}
+
 .actions-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: 1fr;
     gap: 12px;
     margin-top: 25px;
@@ -362,90 +367,151 @@ button:active {
     transform: scale(1.1);
 }
 
-.btn-entrata {
-    border-left: 5px solid var(--success) !important;
-    color: #1e7e34 !important;
-}
-
-.btn-entrata:hover {
-    background: #f0fdf4 !important;
-}
-
-.btn-entrata .btn-icon {
+.actions-grid .btn-entrata {
+    border-left: 5px solid var(--success);
     color: #1e7e34;
 }
 
-.btn-inizio-pausa {
-    border-left: 5px solid var(--warning) !important;
-    color: #c67c00 !important;
+.actions-grid .btn-entrata:hover {
+    background: #f0fdf4;
 }
 
-.btn-inizio-pausa:hover {
-    background: #fffbeb !important;
+.actions-grid .btn-inizio-pausa {
+    border-left: 5px solid var(--warning);
+    color: #8a5700;
 }
 
-.btn-inizio-pausa .btn-icon {
-    color: #c67c00;
+.actions-grid .btn-inizio-pausa:hover {
+    background: #fffbeb;
 }
 
-.btn-fine-pausa {
-    border-left: 5px solid #e8a735 !important;
-    color: #b57d1d !important;
+.actions-grid .btn-fine-pausa {
+    border-left: 5px solid #e8a735;
+    color: #80540d;
 }
 
-.btn-fine-pausa:hover {
-    background: #fffcf0 !important;
+.actions-grid .btn-fine-pausa:hover {
+    background: #fffcf0;
 }
 
-.btn-fine-pausa .btn-icon {
-    color: #b57d1d;
-}
-
-.btn-uscita {
-    border-left: 5px solid var(--danger) !important;
-    color: #bd2130 !important;
-}
-
-.btn-uscita:hover {
-    background: #fef2f2 !important;
-}
-
-.btn-uscita .btn-icon {
+.actions-grid .btn-uscita {
+    border-left: 5px solid var(--danger);
     color: #bd2130;
 }
 
-.btn-inizio-trasferta {
-    border-left: 5px solid var(--travel) !important;
-    color: #5a32a3 !important;
-}
-
-.btn-inizio-trasferta:hover {
-    background: #f5f3ff !important;
-}
-
-.btn-inizio-trasferta .btn-icon {
-    color: #5a32a3;
-}
-
-.btn-ritorno-trasferta {
-    border-left: 5px solid #8b5fd4 !important;
-    color: #7048ac !important;
-}
-
-.btn-ritorno-trasferta:hover {
-    background: #faf5ff !important;
-}
-
-.btn-ritorno-trasferta .btn-icon {
-    color: #7048ac;
+.actions-grid .btn-uscita:hover {
+    background: #fef2f2;
 }
 
 #clockStatus {
-    text-align: center;
-    font-size: 18px;
-    margin-bottom: 15px;
-    font-weight: bold;
-    min-height: 24px;
+    margin: 0;
+}
+
+#clockStatus:not(:empty) {
+    margin-bottom: 18px;
+    padding: 9px 14px;
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+.clock-request-dialog {
+    width: min(440px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card-bg);
+    color: var(--text-dark);
+    box-shadow: var(--shadow-xl);
+}
+
+.clock-request-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.clock-request-dialog h3 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.clock-request-dialog h3:focus {
+    outline: none;
+}
+
+.clock-request-hint {
+    margin: 4px 0 16px;
+    color: var(--text-secondary);
+}
+
+.clock-request-dialog label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.clock-request-optional {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.clock-request-dialog textarea {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--text-dark);
+    font: inherit;
+    resize: vertical;
+}
+
+.clock-request-dialog :is(textarea, button):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.clock-request-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.clock-request-cancel {
+    background: var(--bg);
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+}
+
+.clock-request-cancel:hover {
+    border-color: var(--primary);
+}
+
+.clock-request-actions button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.clock-request-error {
+    color: var(--danger);
+    margin: 8px 0 0;
+}
+
+@media (max-width: 480px) {
+    .clock-request-dialog {
+        padding: 16px;
+    }
+
+    .clock-request-actions button {
+        flex: 1;
+        min-height: 44px;
+        padding-inline: 10px;
+    }
 }
 
 .error {
@@ -596,7 +662,6 @@ button:active {
 
 @media (max-width: 920px) {
     .actions-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 14px;
     }
 
@@ -1040,7 +1105,7 @@ button:active {
     }
 
     .actions-grid button {
-        font-size: 13px;
+        font-size: 14px;
         padding: 12px 8px;
         gap: 4px;
         min-height: 102px;
@@ -1209,7 +1274,6 @@ button:active {
     }
 
     .actions-grid button {
-        font-size: 12px;
         min-height: 94px;
         padding: 10px 7px;
     }

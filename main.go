@@ -12,14 +12,18 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/google/uuid"
 )
 
 type ClockData struct {
-	EmployeeID int      `json:"employeeId"`
-	PIN        string   `json:"pin,omitempty"`
-	Action     string   `json:"action"`
-	Latitude   *float64 `json:"latitude"`
-	Longitude  *float64 `json:"longitude"`
+	EmployeeID    int      `json:"employeeId"`
+	PIN           string   `json:"pin,omitempty"`
+	Action        string   `json:"action"`
+	Latitude      *float64 `json:"latitude"`
+	Longitude     *float64 `json:"longitude"`
+	Reason        string   `json:"reason"`
+	SubmissionKey string   `json:"submissionKey,omitempty"`
 }
 
 type ManualClockData struct {
@@ -470,29 +474,70 @@ func handleClock(w http.ResponseWriter, r *http.Request) {
 	if !authenticated {
 		return
 	}
-	data.EmployeeID = employeeID
-
 	statusCode := 0
-	if data.Action == "out" {
+	action := actionGroup(data.Action)
+	switch action {
+	case "uscita", "fine_pausa":
 		statusCode = 1
+	case "entrata", "inizio_pausa":
+	default:
+		http.Error(w, "Tipo di marcatura non consentito", http.StatusBadRequest)
+		return
+	}
+	reason := strings.TrimSpace(data.Reason)
+	if !validClockRequestText(reason) {
+		http.Error(w, fmt.Sprintf("La motivazione può avere al massimo %d caratteri", clockRequestTextLimit), http.StatusBadRequest)
+		return
+	}
+	submissionKey := strings.TrimSpace(data.SubmissionKey)
+	if submissionKey != "" {
+		key, err := uuid.Parse(submissionKey)
+		if err != nil {
+			http.Error(w, "Identificativo di invio non valido", http.StatusBadRequest)
+			return
+		}
+		submissionKey = key.String()
 	}
 
-	employeeName := GetEmployeeName(data.EmployeeID)
+	employeeName := GetEmployeeName(employeeID)
 	if employeeName == "" {
-		employeeName = fmt.Sprintf("Utente %d", data.EmployeeID)
+		employeeName = fmt.Sprintf("Utente %d", employeeID)
 	}
 
-	err := InsertPendingValidation(data.EmployeeID, employeeName, time.Now(), data.Action, statusCode, data.Latitude, data.Longitude)
+	status, created, err := insertClockRequest(clockRequest{
+		EmployeeID:   employeeID,
+		EmployeeName: employeeName,
+		Timestamp:    time.Now(),
+		Action:       action,
+		StatusCode:   statusCode,
+		Latitude:     data.Latitude,
+		Longitude:    data.Longitude,
+		Reason:       reason,
+	}, submissionKey)
 	if err != nil {
 		log.Printf("Errore creazione richiesta validazione (Web): %v", err)
 		http.Error(w, "Errore salvataggio nel database", http.StatusInternalServerError)
 		return
 	}
 
-	w.WriteHeader(http.StatusCreated)
-	json.NewEncoder(w).Encode(map[string]string{
-		"status":  "pending",
-		"message": "Richiesta di validazione inviata. In attesa di approvazione admin.",
+	responseCode := http.StatusOK
+	if created {
+		responseCode = http.StatusCreated
+	}
+	message := "La richiesta è in attesa di approvazione."
+	switch status {
+	case "approved":
+		message = "La richiesta è stata approvata."
+	case "rejected":
+		message = "La richiesta è stata rifiutata."
+	case clockRequestDiscarded:
+		message = "La richiesta è stata eliminata come duplicato."
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(responseCode)
+	_ = json.NewEncoder(w).Encode(map[string]string{
+		"status":  status,
+		"message": message,
 	})
 }
 
@@ -1025,91 +1070,6 @@ func handleEmployeeRangeAttendances(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(records)
 }
 
-func handlePendingValidations(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
-		return
-	}
-
-	if _, ok := requireAdminSession(w, r); !ok {
-		return
-	}
-
-	status := r.URL.Query().Get("status")
-	validations, err := GetPendingValidations(status)
-	if err != nil {
-		log.Printf("Errore lettura validazioni: %v", err)
-		http.Error(w, "Errore estrazione dati", http.StatusInternalServerError)
-		return
-	}
-
-	if validations == nil {
-		validations = []PendingValidation{}
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(validations)
-}
-
-type ValidationAction struct {
-	ID      int `json:"id"`
-	AdminID int `json:"adminId"`
-}
-
-func handleApproveValidation(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
-		return
-	}
-
-	session, ok := requireAdminSession(w, r)
-	if !ok {
-		return
-	}
-
-	var data ValidationAction
-	if err := json.NewDecoder(r.Body).Decode(&data); err != nil {
-		http.Error(w, "Errore payload JSON", http.StatusBadRequest)
-		return
-	}
-
-	if err := ApproveValidation(data.ID, sessionActorAdminID(session)); err != nil {
-		log.Printf("Errore approvazione validazione %d: %v", data.ID, err)
-		http.Error(w, err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]string{"status": "approved", "message": "Marcatura approvata e registrata"})
-}
-
-func handleRejectValidation(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
-		return
-	}
-
-	session, ok := requireAdminSession(w, r)
-	if !ok {
-		return
-	}
-
-	var data ValidationAction
-	if err := json.NewDecoder(r.Body).Decode(&data); err != nil {
-		http.Error(w, "Errore payload JSON", http.StatusBadRequest)
-		return
-	}
-
-	if err := RejectValidation(data.ID, sessionActorAdminID(session)); err != nil {
-		log.Printf("Errore rifiuto validazione %d: %v", data.ID, err)
-		http.Error(w, err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]string{"status": "rejected", "message": "Marcatura rifiutata"})
-}
-
 func handleAdminManualClock(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Metodo non consentito", http.StatusMethodNotAllowed)
@@ -1480,8 +1440,11 @@ func main() {
 	http.HandleFunc("/api/employees", handleEmployees)
 	http.HandleFunc("/api/admin/ui-config", handleAdminUIConfig)
 	http.HandleFunc("/api/admin/pending-validations", handlePendingValidations)
+	http.HandleFunc("/api/admin/clock-requests", handleClockRequests)
+	http.HandleFunc("/api/admin/clock-request-notes", handleClockRequestNotes)
 	http.HandleFunc("/api/admin/approve-validation", handleApproveValidation)
 	http.HandleFunc("/api/admin/reject-validation", handleRejectValidation)
+	http.HandleFunc("/api/admin/discard-duplicate-validation", handleDiscardDuplicateValidation)
 	http.HandleFunc("/api/admin/sync-status", handleSyncStatus)
 	http.HandleFunc("/api/admin/manual-clock", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPost {
